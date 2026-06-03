@@ -9863,3 +9863,320 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+.combinedCoresStack {
+  display: grid;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.combinedCoreDashboard,
+.combinedModalPanel {
+  border-radius: 34px;
+  padding: 28px;
+  overflow: hidden;
+  position: relative;
+}
+
+.combinedCoreDashboard::before,
+.combinedModalPanel::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(34,211,238,0.16), transparent 18%),
+    radial-gradient(circle at 70% 25%, rgba(168,85,247,0.12), transparent 20%),
+    radial-gradient(circle at 48% 84%, rgba(34,197,94,0.12), transparent 18%),
+    radial-gradient(circle at 84% 76%, rgba(251,113,133,0.10), transparent 16%);
+  animation: combinedAurora 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes combinedAurora {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) rotate(7deg);
+  }
+}
+
+.combinedCoreDashboard > *,
+.combinedModalPanel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.combinedCoreHeader {
+  display: grid;
+  grid-template-columns: 1fr 250px;
+  gap: 22px;
+  align-items: center;
+}
+
+.combinedCoreHeader h2,
+.combinedModalPanel h3 {
+  font-size: clamp(1.8rem, 4vw, 4rem);
+  background: linear-gradient(135deg, #22d3ee, #a78bfa, #22c55e, #f59e0b);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.combinedCoreHeader p,
+.combinedModalPanel p {
+  line-height: 1.7;
+  opacity: 0.84;
+}
+
+.combinedCoreOrb {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  color: white;
+  margin-inline: auto;
+  text-align: center;
+  position: relative;
+  background: radial-gradient(circle at 30% 25%, #fff, #22d3ee 24%, #8b5cf6 58%, #020617);
+  box-shadow: 0 0 0 18px rgba(34,211,238,0.06), 0 18px 60px rgba(0,0,0,0.25);
+  animation: combinedOrbPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes combinedOrbPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.combinedCoreOrb strong {
+  font-size: 1.35rem;
+}
+
+.combinedCoreOrb span {
+  font-size: 0.76rem;
+  opacity: 0.84;
+}
+
+.combinedCoreRing {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(34,211,238,0.32);
+}
+
+.combinedCoreRing.ringA {
+  width: 210px;
+  height: 210px;
+  animation: combinedRingSpin 15s linear infinite;
+}
+
+.combinedCoreRing.ringB {
+  width: 255px;
+  height: 255px;
+  border-color: rgba(168,85,247,0.28);
+  animation: combinedRingSpin 22s linear reverse infinite;
+}
+
+@keyframes combinedRingSpin {
+  from {
+    transform: rotate(0deg) scaleX(1.12);
+  }
+  to {
+    transform: rotate(360deg) scaleX(1.12);
+  }
+}
+
+.combinedPrinciple {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 18px 0;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(34,211,238,0.09);
+  border: 1px solid rgba(34,211,238,0.16);
+}
+
+.combinedPrinciple svg {
+  color: #22d3ee;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.combinedPrinciple p {
+  margin: 0;
+  font-weight: 750;
+}
+
+.combinedMetricGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 13px;
+  margin-top: 18px;
+}
+
+.combinedMetricGrid div {
+  padding: 15px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.light .combinedMetricGrid div {
+  background: rgba(15,23,42,0.055);
+  border-color: rgba(15,23,42,0.08);
+}
+
+.combinedMetricGrid svg {
+  color: #22d3ee;
+}
+
+.combinedMetricGrid strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 1rem;
+}
+
+.combinedMetricGrid span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  opacity: 0.72;
+}
+
+.combinedListGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.combinedListGrid.compact {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.combinedListBox {
+  padding: 16px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.light .combinedListBox {
+  background: rgba(15,23,42,0.055);
+  border-color: rgba(15,23,42,0.08);
+}
+
+.combinedListBox h3,
+.combinedListBox h4 {
+  color: #22d3ee;
+  margin-bottom: 10px;
+}
+
+.combinedLine {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 8px;
+  border-radius: 13px;
+  margin-bottom: 7px;
+  background: rgba(34,211,238,0.07);
+  border: 1px solid rgba(34,211,238,0.11);
+}
+
+.combinedLine svg {
+  color: #22c55e;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.combinedLine span {
+  line-height: 1.35;
+  font-size: 0.86rem;
+}
+
+.combinedFlow {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.combinedFlow div {
+  padding: 12px;
+  border-radius: 17px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.light .combinedFlow div {
+  background: rgba(15,23,42,0.055);
+  border-color: rgba(15,23,42,0.08);
+}
+
+.combinedFlow span {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: white;
+  border-radius: 10px;
+  font-weight: 950;
+  background: linear-gradient(135deg, #22d3ee, #8b5cf6);
+}
+
+.combinedFlow p {
+  margin: 9px 0 0;
+  line-height: 1.32;
+  font-size: 0.8rem;
+}
+
+.combined-rose .combinedPrinciple,
+.combined-rose .combinedLine {
+  background: rgba(251,113,133,0.09);
+  border-color: rgba(251,113,133,0.15);
+}
+
+.combined-amber .combinedPrinciple,
+.combined-amber .combinedLine {
+  background: rgba(245,158,11,0.09);
+  border-color: rgba(245,158,11,0.16);
+}
+
+.combined-violet .combinedPrinciple,
+.combined-violet .combinedLine {
+  background: rgba(168,85,247,0.09);
+  border-color: rgba(168,85,247,0.16);
+}
+
+.combined-blue .combinedPrinciple,
+.combined-blue .combinedLine {
+  background: rgba(59,130,246,0.09);
+  border-color: rgba(59,130,246,0.16);
+}
+
+@media (max-width: 1400px) {
+  .combinedMetricGrid,
+  .combinedListGrid,
+  .combinedFlow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .combinedCoreHeader {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .combinedMetricGrid,
+  .combinedListGrid,
+  .combinedListGrid.compact,
+  .combinedFlow {
+    grid-template-columns: 1fr;
+  }
+}
