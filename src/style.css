@@ -7355,3 +7355,220 @@ textarea {
     height: 62px;
   }
 }
+
+.commissionCommandDashboard {
+  border-radius: 34px;
+  padding: 28px;
+  margin-bottom: 22px;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.commissionCommandDashboard h2 {
+  font-size: clamp(2rem, 4vw, 4.2rem);
+  background: linear-gradient(135deg, #22d3ee, #a78bfa, #22c55e);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.commissionCommandDashboard p {
+  line-height: 1.7;
+  opacity: 0.82;
+}
+
+.commissionDashboardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.commissionDashboardGrid div {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(34,211,238,0.08);
+  border: 1px solid rgba(34,211,238,0.16);
+}
+
+.commissionDashboardGrid svg {
+  color: #22d3ee;
+}
+
+.commissionDashboardGrid strong {
+  display: block;
+  margin-top: 14px;
+  font-size: 1.1rem;
+}
+
+.commissionDashboardGrid span {
+  display: block;
+  margin-top: 4px;
+  opacity: 0.72;
+  font-size: 0.84rem;
+}
+
+.commissionMiniFlow {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.commissionMiniFlow div {
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.light .commissionMiniFlow div {
+  background: rgba(15,23,42,0.055);
+  border-color: rgba(15,23,42,0.08);
+}
+
+.commissionMiniFlow span {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: white;
+  font-weight: 950;
+  background: linear-gradient(135deg, #22d3ee, #8b5cf6);
+}
+
+.commissionMiniFlow p {
+  margin: 10px 0 0;
+  line-height: 1.45;
+  font-size: 0.9rem;
+}
+
+.commissionSpecialBox {
+  margin-top: 18px;
+  padding: 22px;
+  border-radius: 26px;
+  background:
+    linear-gradient(135deg, rgba(34,211,238,0.12), rgba(139,92,246,0.10)),
+    rgba(255,255,255,0.06);
+  border: 1px solid rgba(34,211,238,0.22);
+}
+
+.commissionSpecialBox h3 {
+  color: #22d3ee;
+  font-size: 1.6rem;
+}
+
+.commissionSpecialBox p {
+  line-height: 1.65;
+  opacity: 0.84;
+}
+
+.commissionColumns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.commissionColumns > div {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.light .commissionColumns > div {
+  background: rgba(15,23,42,0.055);
+  border-color: rgba(15,23,42,0.08);
+}
+
+.commissionColumns h4,
+.commissionFlow h4 {
+  color: #22d3ee;
+  margin-bottom: 10px;
+}
+
+.commissionLine {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 9px;
+  border-radius: 13px;
+  background: rgba(34,211,238,0.07);
+  margin-bottom: 8px;
+}
+
+.commissionLine svg {
+  color: #22c55e;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.commissionLine span {
+  line-height: 1.35;
+  font-size: 0.88rem;
+}
+
+.commissionFlow {
+  margin-top: 18px;
+}
+
+.commissionFlow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.commissionFlow h4 {
+  grid-column: 1 / -1;
+}
+
+.commissionFlow div {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(251,113,133,0.09);
+  border: 1px solid rgba(251,113,133,0.16);
+}
+
+.commissionFlow span {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: white;
+  border-radius: 10px;
+  font-weight: 950;
+  background: linear-gradient(135deg, #fb7185, #8b5cf6);
+}
+
+.commissionFlow p {
+  margin: 8px 0 0;
+  line-height: 1.35;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 1200px) {
+  .commissionCommandDashboard,
+  .commissionColumns {
+    grid-template-columns: 1fr;
+  }
+
+  .commissionDashboardGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .commissionMiniFlow,
+  .commissionFlow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .commissionDashboardGrid,
+  .commissionMiniFlow,
+  .commissionFlow {
+    grid-template-columns: 1fr;
+  }
+}

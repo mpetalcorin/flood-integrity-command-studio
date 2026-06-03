@@ -2517,6 +2517,62 @@ const constructionQualityChecks = [
   "Post-storm damage inspection"
 ];
 
+
+const commissionOperatingModel = {
+  title: "Independent Flood Control Integrity Commission",
+  purpose:
+    "A time-limited, independent body that is not another political hearing, but an evidence-driven, technical, legal, audit, and citizen-observer mechanism for national flood-control accountability.",
+  authority: [
+    "Subpoena-enabled investigation",
+    "Project-level forensic audit",
+    "Independent engineering review",
+    "GIS and satellite verification",
+    "COA audit integration",
+    "Asset recovery referral",
+    "Prosecution recommendation",
+    "Public dashboard publication"
+  ],
+  expertComposition: [
+    "Forensic accountants",
+    "Hydrologists",
+    "Civil engineers",
+    "Procurement lawyers",
+    "COA auditors",
+    "GIS specialists",
+    "Citizen observers",
+    "Whistleblower protection officers"
+  ],
+  mandate: [
+    "Audit all flood-control projects from 2016 to 2026.",
+    "Identify ghost, duplicate, overpriced, unfinished, and substandard projects.",
+    "Recover stolen funds.",
+    "Recommend prosecution.",
+    "Publish project-level findings online."
+  ],
+  publicDashboard: [
+    "Project",
+    "Location",
+    "Contractor",
+    "Budget",
+    "Status",
+    "Photos",
+    "Audit score",
+    "Responsible officials"
+  ],
+  caseFlow: [
+    "Register project",
+    "Collect documents",
+    "Subpoena missing records",
+    "Verify location",
+    "Inspect physical works",
+    "Score audit risk",
+    "Trace payments",
+    "Identify responsible actors",
+    "Refer recovery or prosecution",
+    "Publish public finding"
+  ]
+};
+
 const reformBlueprint = [
   {
     id: 1,
@@ -4202,6 +4258,40 @@ ${name},note,connect to production backend for live data`;
               <div key={item}>
                 <CheckCircle2 size={17} />
                 <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="commissionCommandDashboard glass">
+          <div>
+            <p className="eyebrow">Module 1 operational core</p>
+            <h2>{commissionOperatingModel.title}</h2>
+            <p>{commissionOperatingModel.purpose}</p>
+          </div>
+
+          <div className="commissionDashboardGrid">
+            {[
+              ["Audit scope", "2016-2026", Landmark],
+              ["Investigative power", "Subpoena", Scale],
+              ["Technical team", "Engineers + hydrologists", Activity],
+              ["Evidence layer", "GIS + photos + audit", MapPinned],
+              ["Recovery route", "Funds + assets", Database],
+              ["Public output", "Project findings", Eye]
+            ].map(([label, value, Icon]) => (
+              <div key={label}>
+                <Icon size={20} />
+                <strong>{value}</strong>
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="commissionMiniFlow">
+            {commissionOperatingModel.mandate.map((item, index) => (
+              <div key={item}>
+                <span>{index + 1}</span>
+                <p>{item}</p>
               </div>
             ))}
           </div>
@@ -8204,6 +8294,56 @@ Launch field inspection, freeze payment if physical evidence is missing, and pre
                   ))}
                 </div>
               </div>
+
+              {modalModule.id === 1 && (
+                <div className="commissionSpecialBox">
+                  <p className="eyebrow">Independent Commission Design</p>
+                  <h3>{commissionOperatingModel.title}</h3>
+                  <p>{commissionOperatingModel.purpose}</p>
+
+                  <div className="commissionColumns">
+                    <div>
+                      <h4>Expert composition</h4>
+                      {commissionOperatingModel.expertComposition.map((item) => (
+                        <div className="commissionLine" key={item}>
+                          <Users size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Core mandate</h4>
+                      {commissionOperatingModel.mandate.map((item) => (
+                        <div className="commissionLine" key={item}>
+                          <CheckCircle2 size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Public dashboard fields</h4>
+                      {commissionOperatingModel.publicDashboard.map((item) => (
+                        <div className="commissionLine" key={item}>
+                          <Database size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="commissionFlow">
+                    <h4>Commission case flow</h4>
+                    {commissionOperatingModel.caseFlow.map((step, index) => (
+                      <div key={step}>
+                        <span>{index + 1}</span>
+                        <p>{step}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {reformBlueprint.find((b) => b.id === modalModule.id) && (
                 <div className="modalBlueprintBox">
