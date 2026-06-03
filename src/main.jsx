@@ -2521,6 +2521,160 @@ const constructionQualityChecks = [
 
 
 
+
+const technicalBudgetOperatingModel = {
+  title: "Ban Political Insertions Without Technical Justification",
+  principle:
+    "Flood-control budgets should be ranked by national flood-risk modelling, not treated as congressional projects.",
+  purpose:
+    "This module prevents flood-control funds from being directed by political influence alone. It forces every proposed project to pass a transparent technical justification test based on risk, exposure, vulnerability, climate adaptation, cost-benefit value, and maintenance feasibility.",
+  policyRule:
+    "A barangay with high flood mortality risk should outrank a politically connected district.",
+  fundingCriteria: [
+    "Flood hazard.",
+    "Population exposed.",
+    "Poverty vulnerability.",
+    "Agricultural and food-security risk.",
+    "Critical infrastructure risk.",
+    "Cost-benefit analysis.",
+    "Climate adaptation value.",
+    "Maintenance feasibility."
+  ],
+  budgetDecisionRoutes: [
+    {
+      route: "Fund now",
+      threshold: "High flood hazard, high exposure, strong technical design, high climate value, feasible maintenance.",
+      action: "Approve funding with live audit and public dashboard.",
+      colour: "success"
+    },
+    {
+      route: "Redesign before funding",
+      threshold: "Real flood risk exists but design, cost-benefit, or maintenance plan is weak.",
+      action: "Return to technical board for redesign.",
+      colour: "warning"
+    },
+    {
+      route: "Reject insertion",
+      threshold: "Low hazard, weak hydrology, politically concentrated district, or no technical justification.",
+      action: "Remove from budget and publish reason.",
+      colour: "danger"
+    },
+    {
+      route: "Maintenance first",
+      threshold: "Flooding is mainly caused by blocked drainage, siltation, pump failure, or poor upkeep.",
+      action: "Shift from new construction to maintenance and lifecycle monitoring.",
+      colour: "info"
+    }
+  ],
+  technicalScoreFormula: [
+    "Flood hazard, 20%",
+    "Population exposed, 18%",
+    "Poverty vulnerability, 14%",
+    "Agricultural and food-security risk, 12%",
+    "Critical infrastructure risk, 12%",
+    "Cost-benefit value, 10%",
+    "Climate adaptation value, 9%",
+    "Maintenance feasibility, 5%"
+  ],
+  insertionDetectors: [
+    "Project lacks hydrological justification.",
+    "Project appears in politically connected district despite lower flood-risk score.",
+    "New budget requested for an already completed project.",
+    "Project cost is high but exposed population is low.",
+    "No maintenance plan despite repeated flooding.",
+    "No LGU disaster-risk clearance.",
+    "Budget item has vague project description or missing coordinates.",
+    "Project bypasses national flood-risk ranking."
+  ],
+  rerankFlow: [
+    "Collect proposed budget items",
+    "Attach flood hazard model",
+    "Estimate population exposed",
+    "Score poverty vulnerability",
+    "Score food-security and agricultural risk",
+    "Check critical infrastructure exposure",
+    "Calculate cost-benefit value",
+    "Score climate adaptation value",
+    "Check maintenance feasibility",
+    "Detect political insertion signals",
+    "Rerank or reject projects"
+  ]
+};
+
+const technicalBudgetVisualProjects = [
+  {
+    area: "Barangay A, high flood mortality zone",
+    floodHazard: 94,
+    exposed: 88,
+    poverty: 76,
+    foodSecurity: 82,
+    criticalInfra: 79,
+    costBenefit: 74,
+    climate: 86,
+    maintenance: 68,
+    insertionRisk: 18,
+    decision: "Fund now",
+    colour: "success",
+    reason: "High hazard, high exposed population, strong climate value"
+  },
+  {
+    area: "Politically connected District B",
+    floodHazard: 42,
+    exposed: 37,
+    poverty: 44,
+    foodSecurity: 31,
+    criticalInfra: 38,
+    costBenefit: 29,
+    climate: 36,
+    maintenance: 41,
+    insertionRisk: 91,
+    decision: "Reject insertion",
+    colour: "danger",
+    reason: "High political insertion risk with weak technical justification"
+  },
+  {
+    area: "Agricultural floodplain C",
+    floodHazard: 82,
+    exposed: 63,
+    poverty: 71,
+    foodSecurity: 92,
+    criticalInfra: 58,
+    costBenefit: 70,
+    climate: 84,
+    maintenance: 55,
+    insertionRisk: 32,
+    decision: "Fund with redesign",
+    colour: "warning",
+    reason: "High food-security risk, but maintenance and design need strengthening"
+  },
+  {
+    area: "Urban drainage basin D",
+    floodHazard: 77,
+    exposed: 90,
+    poverty: 59,
+    foodSecurity: 42,
+    criticalInfra: 88,
+    costBenefit: 76,
+    climate: 72,
+    maintenance: 33,
+    insertionRisk: 45,
+    decision: "Maintenance first",
+    colour: "info",
+    reason: "Flood risk is high, but blockage and maintenance failure dominate"
+  }
+];
+
+const technicalBudgetCriteriaRadar = [
+  { criterion: "Flood hazard", value: 92, political: 41 },
+  { criterion: "Population exposed", value: 86, political: 38 },
+  { criterion: "Poverty", value: 74, political: 44 },
+  { criterion: "Food security", value: 81, political: 31 },
+  { criterion: "Critical infra", value: 79, political: 37 },
+  { criterion: "Cost-benefit", value: 76, political: 29 },
+  { criterion: "Climate value", value: 84, political: 35 },
+  { criterion: "Maintenance", value: 66, political: 40 }
+];
+
 const geotaggedProofOperatingModel = {
   title: "Geotagged Proof Before Payment",
   principle:
@@ -4986,6 +5140,141 @@ ${name},note,connect to production backend for live data`;
           <div className="geoProofMaterialWarning">
             <AlertTriangle size={22} />
             <p>{geotaggedProofOperatingModel.materialRisk}</p>
+          </div>
+        </div>
+
+        <div className="technicalBudgetCommandDashboard glass">
+          <div className="technicalBudgetCommandHeader">
+            <div>
+              <p className="eyebrow">Module 5 operational core</p>
+              <h2>{technicalBudgetOperatingModel.title}</h2>
+              <p>{technicalBudgetOperatingModel.purpose}</p>
+            </div>
+
+            <div className="technicalBudgetCore">
+              <div className="technicalBudgetRing ringOne"></div>
+              <div className="technicalBudgetRing ringTwo"></div>
+              <div className="technicalBudgetRing ringThree"></div>
+              <div className="technicalBudgetCoreInner">
+                <Landmark size={32} />
+                <strong>Risk First</strong>
+                <span>Not political insertion</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="technicalBudgetPolicyRule">
+            <AlertTriangle size={22} />
+            <p>{technicalBudgetOperatingModel.policyRule}</p>
+          </div>
+
+          <div className="technicalBudgetVisualGrid">
+            {technicalBudgetVisualProjects.map((item, index) => {
+              const technicalScore = Math.round(
+                item.floodHazard * 0.2 +
+                item.exposed * 0.18 +
+                item.poverty * 0.14 +
+                item.foodSecurity * 0.12 +
+                item.criticalInfra * 0.12 +
+                item.costBenefit * 0.1 +
+                item.climate * 0.09 +
+                item.maintenance * 0.05
+              );
+
+              return (
+                <motion.div
+                  className={`technicalBudgetVisualCard ${item.colour}`}
+                  key={item.area}
+                  whileHover={{ y: -8, rotateX: 3, rotateY: -3 }}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.06 }}
+                >
+                  <div className="technicalBudgetVisualTop">
+                    <span>{item.decision}</span>
+                    <b>{technicalScore}</b>
+                  </div>
+
+                  <h3>{item.area}</h3>
+                  <p>{item.reason}</p>
+
+                  <div className="technicalBudgetCompare">
+                    <div>
+                      <span>Technical score</span>
+                      <strong>{technicalScore}</strong>
+                    </div>
+                    <div>
+                      <span>Insertion risk</span>
+                      <strong>{item.insertionRisk}</strong>
+                    </div>
+                  </div>
+
+                  <div className="technicalBudgetBars">
+                    <label>Flood hazard <strong>{item.floodHazard}</strong></label>
+                    <div className="bar"><i style={{ width: `${item.floodHazard}%` }}></i></div>
+
+                    <label>Population exposed <strong>{item.exposed}</strong></label>
+                    <div className="bar"><i style={{ width: `${item.exposed}%` }}></i></div>
+
+                    <label>Poverty vulnerability <strong>{item.poverty}</strong></label>
+                    <div className="bar"><i style={{ width: `${item.poverty}%` }}></i></div>
+
+                    <label>Food security <strong>{item.foodSecurity}</strong></label>
+                    <div className="bar"><i style={{ width: `${item.foodSecurity}%` }}></i></div>
+
+                    <label>Climate value <strong>{item.climate}</strong></label>
+                    <div className="bar"><i style={{ width: `${item.climate}%` }}></i></div>
+
+                    <label>Maintenance feasibility <strong>{item.maintenance}</strong></label>
+                    <div className="bar"><i style={{ width: `${item.maintenance}%` }}></i></div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          <div className="technicalBudgetChartGrid">
+            <div className="technicalBudgetChartCard">
+              <h3>Risk-based model versus political allocation</h3>
+              <ResponsiveContainer width="100%" height={310}>
+                <RadarChart data={technicalBudgetCriteriaRadar}>
+                  <PolarGrid />
+                  <PolarAngleAxis dataKey="criterion" />
+                  <PolarRadiusAxis angle={30} domain={[0, 100]} />
+                  <Radar name="Risk-based priority" dataKey="value" stroke="#22d3ee" fill="#22d3ee" fillOpacity={0.28} />
+                  <Radar name="Political allocation signal" dataKey="political" stroke="#fb7185" fill="#fb7185" fillOpacity={0.18} />
+                  <Legend />
+                  <Tooltip />
+                </RadarChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="technicalBudgetChartCard">
+              <h3>Decision routes</h3>
+              <div className="technicalBudgetDecisionRouteGrid">
+                {technicalBudgetOperatingModel.budgetDecisionRoutes.map((route) => (
+                  <div className={`technicalBudgetDecisionRoute ${route.colour}`} key={route.route}>
+                    <strong>{route.route}</strong>
+                    <p>{route.action}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="technicalBudgetRerankFlow">
+            {technicalBudgetOperatingModel.rerankFlow.map((step, index) => (
+              <motion.div
+                key={step}
+                className="technicalBudgetFlowStep"
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.04, type: "spring", stiffness: 130 }}
+              >
+                <span>{index + 1}</span>
+                <p>{step}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
 
@@ -9192,6 +9481,64 @@ Launch field inspection, freeze payment if physical evidence is missing, and pre
                   <div className="geoProofRiskNote">
                     <AlertTriangle size={18} />
                     <p>{geotaggedProofOperatingModel.materialRisk}</p>
+                  </div>
+                </div>
+              )}
+
+              {modalModule.id === 5 && (
+                <div className="technicalBudgetSpecialBox">
+                  <p className="eyebrow">Technical Budget Prioritisation Design</p>
+                  <h3>{technicalBudgetOperatingModel.title}</h3>
+                  <p>{technicalBudgetOperatingModel.purpose}</p>
+
+                  <div className="technicalBudgetPrincipleBanner">
+                    <Landmark size={22} />
+                    <div>
+                      <strong>{technicalBudgetOperatingModel.policyRule}</strong>
+                      <span>Funding must follow public-risk need, not political connection.</span>
+                    </div>
+                  </div>
+
+                  <div className="technicalBudgetColumns">
+                    <div>
+                      <h4>Funding priority criteria</h4>
+                      {technicalBudgetOperatingModel.fundingCriteria.map((item) => (
+                        <div className="technicalBudgetLine" key={item}>
+                          <CheckCircle2 size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Political insertion detectors</h4>
+                      {technicalBudgetOperatingModel.insertionDetectors.map((item) => (
+                        <div className="technicalBudgetLine dangerTechnicalBudgetLine" key={item}>
+                          <AlertTriangle size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Technical score formula</h4>
+                      {technicalBudgetOperatingModel.technicalScoreFormula.map((item, index) => (
+                        <div className="technicalBudgetFlowMini" key={item}>
+                          <span>{index + 1}</span>
+                          <p>{item}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="technicalBudgetDecisionCards">
+                    {technicalBudgetOperatingModel.budgetDecisionRoutes.map((route) => (
+                      <div className={`technicalBudgetDecisionCard ${route.colour}`} key={route.route}>
+                        <strong>{route.route}</strong>
+                        <span>{route.threshold}</span>
+                        <p>{route.action}</p>
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}
