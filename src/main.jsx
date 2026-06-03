@@ -1,42 +1,4 @@
 import React, { useMemo, useState } from "react";
-import { createRoot } from "react-dom/client";
-import {
-  AlertTriangle,
-  ShieldCheck,
-  MapPinned,
-  FileText,
-  Eye,
-  Users,
-  Scale,
-  Database,
-  Satellite,
-  Landmark,
-  Activity,
-  Building2,
-  Download,
-  LockKeyhole,
-  Siren,
-  Waves,
-  Brain,
-  GanttChart,
-  ClipboardCheck,
-  Network,
-  Leaf,
-  ChevronRight,
-  Search,
-  Filter,
-  Send,
-  CheckCircle2,
-  XCircle,
-  Gauge,
-  BarChart3,
-  Menu,
-  X,
-  Home,
-  TableProperties,
-  MessageSquareWarning,
-  BriefcaseBusiness
-} from "lucide-react";
 import {
   ResponsiveContainer,
   BarChart,
@@ -49,7 +11,7 @@ import {
   PolarGrid,
   PolarAngleAxis,
   PolarRadiusAxis,
-  Radar as ReRadar,
+  Radar,
   Line,
   AreaChart,
   Area,
@@ -5728,7 +5690,7 @@ ${name},note,connect to production backend for live data`;
                 <PolarGrid />
                 <PolarAngleAxis dataKey="subject" />
                 <PolarRadiusAxis angle={30} domain={[0, 100]} />
-                <ReRadar dataKey="A" stroke="#22d3ee" fill="#22d3ee" fillOpacity={0.35} />
+                <Radar dataKey="A" stroke="#22d3ee" fill="#22d3ee" fillOpacity={0.35} />
               </RadarChart>
             </ResponsiveContainer>
           </div>
