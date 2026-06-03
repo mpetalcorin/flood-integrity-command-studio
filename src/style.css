@@ -10180,3 +10180,324 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+.contractorIntegrityCoreDashboard {
+  border-radius: 34px;
+  padding: 28px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  position: relative;
+}
+
+.contractorIntegrityCoreDashboard::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(251,146,60,0.18), transparent 18%),
+    radial-gradient(circle at 72% 24%, rgba(34,211,238,0.15), transparent 19%),
+    radial-gradient(circle at 48% 84%, rgba(34,197,94,0.12), transparent 18%),
+    radial-gradient(circle at 84% 76%, rgba(251,113,133,0.12), transparent 16%);
+  animation: contractorIntegrityAurora 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes contractorIntegrityAurora {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-25px, 18px, 0) rotate(-7deg);
+  }
+}
+
+.contractorIntegrityCoreDashboard > * {
+  position: relative;
+  z-index: 1;
+}
+
+.contractorIntegrityHeader {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 22px;
+  align-items: center;
+}
+
+.contractorIntegrityHeader h2 {
+  font-size: clamp(2rem, 4.4vw, 4.5rem);
+  background: linear-gradient(135deg, #fb923c, #f59e0b, #22d3ee, #22c55e);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.contractorIntegrityHeader p {
+  line-height: 1.7;
+  opacity: 0.84;
+}
+
+.contractorIntegrityOrb {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  color: white;
+  margin-inline: auto;
+  text-align: center;
+  position: relative;
+  background: radial-gradient(circle at 30% 25%, #fff, #fb923c 24%, #8b5cf6 58%, #020617);
+  box-shadow: 0 0 0 18px rgba(251,146,60,0.07), 0 18px 60px rgba(0,0,0,0.25);
+  animation: contractorIntegrityOrbPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes contractorIntegrityOrbPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.contractorIntegrityOrb strong {
+  font-size: 1.2rem;
+}
+
+.contractorIntegrityOrb span {
+  font-size: 0.76rem;
+  opacity: 0.84;
+}
+
+.contractorIntegrityRing {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(251,146,60,0.32);
+}
+
+.contractorIntegrityRing.one {
+  width: 210px;
+  height: 210px;
+  animation: contractorIntegrityRingSpin 15s linear infinite;
+}
+
+.contractorIntegrityRing.two {
+  width: 255px;
+  height: 255px;
+  border-color: rgba(34,211,238,0.28);
+  animation: contractorIntegrityRingSpin 22s linear reverse infinite;
+}
+
+@keyframes contractorIntegrityRingSpin {
+  from {
+    transform: rotate(0deg) scaleX(1.12);
+  }
+  to {
+    transform: rotate(360deg) scaleX(1.12);
+  }
+}
+
+.contractorIntegrityPrinciple {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 18px 0;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(251,113,133,0.10);
+  border: 1px solid rgba(251,113,133,0.18);
+}
+
+.contractorIntegrityPrinciple svg {
+  color: #fb7185;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.contractorIntegrityPrinciple p {
+  margin: 0;
+  line-height: 1.6;
+  font-weight: 750;
+}
+
+.contractorScorecardGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  perspective: 1200px;
+}
+
+.contractorScorecard {
+  min-height: 455px;
+  border-radius: 26px;
+  padding: 18px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 22px 70px rgba(0,0,0,0.13);
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.light .contractorScorecard {
+  background: rgba(15,23,42,0.04);
+  border-color: rgba(15,23,42,0.08);
+}
+
+.contractorScorecard::before {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  opacity: 0.22;
+  animation: contractorScorePulse 4.4s ease-in-out infinite;
+}
+
+@keyframes contractorScorePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.18;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.32;
+  }
+}
+
+.contractorScorecard.danger::before { background: #fb7185; }
+.contractorScorecard.warning::before { background: #f59e0b; }
+.contractorScorecard.info::before { background: #22d3ee; }
+.contractorScorecard.success::before { background: #22c55e; }
+
+.contractorScorecard > * {
+  position: relative;
+  z-index: 1;
+}
+
+.contractorScoreTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.contractorScoreTop span {
+  display: inline-flex;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 950;
+  background: rgba(251,146,60,0.12);
+  border: 1px solid rgba(251,146,60,0.20);
+}
+
+.contractorScoreTop b {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  color: white;
+  background: linear-gradient(135deg, #fb923c, #8b5cf6);
+  font-size: 1.35rem;
+}
+
+.contractorScorecard h3 {
+  margin-top: 18px;
+  font-size: 1.08rem;
+}
+
+.contractorScorecard p {
+  min-height: 70px;
+  line-height: 1.45;
+  opacity: 0.78;
+}
+
+.contractorScoreBars {
+  display: grid;
+  gap: 7px;
+}
+
+.contractorScoreBars label {
+  font-size: 0.81rem;
+  opacity: 0.78;
+}
+
+.contractorScoreBars strong {
+  float: right;
+  color: #22d3ee;
+}
+
+.contractorIntegrityBands {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.contractorBand {
+  padding: 15px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+.contractorBand strong {
+  display: block;
+  font-size: 1.2rem;
+}
+
+.contractorBand span {
+  display: block;
+  margin-top: 5px;
+  font-weight: 850;
+}
+
+.contractorBand p {
+  line-height: 1.45;
+  opacity: 0.78;
+}
+
+.contractorBand.success {
+  background: rgba(34,197,94,0.10);
+  border-color: rgba(34,197,94,0.18);
+}
+
+.contractorBand.info {
+  background: rgba(34,211,238,0.10);
+  border-color: rgba(34,211,238,0.18);
+}
+
+.contractorBand.warning {
+  background: rgba(245,158,11,0.11);
+  border-color: rgba(245,158,11,0.20);
+}
+
+.contractorBand.danger {
+  background: rgba(251,113,133,0.11);
+  border-color: rgba(251,113,133,0.20);
+}
+
+@media (max-width: 1500px) {
+  .contractorScorecardGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .contractorIntegrityBands {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contractorIntegrityHeader {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .contractorScorecardGrid,
+  .contractorIntegrityBands {
+    grid-template-columns: 1fr;
+  }
+}

@@ -184,19 +184,62 @@ const reformModules = [
   },
   {
     id: 6,
-    title: "Contractor Integrity Score",
+    title: "Contractor Integrity Scoring System",
     icon: Building2,
     theme: "orange",
     summary:
-      "Score contractors by completion quality, legal flags, variation orders, ownership, and blacklisting risk.",
-    people: ["Procurement officers", "COA auditors", "engineers", "legal investigators", "beneficial ownership analysts"],
-    process: ["Compile contractor history", "score delivery quality", "detect repeated wins", "check ownership", "trigger suspension or blacklisting"],
-    technology: ["Contractor registry", "entity-resolution engine", "risk model", "blacklist workflow"],
-    data: ["winning bids", "project history", "variation orders", "quality reports", "legal cases", "ownership records"],
-    outputs: ["Integrity score", "Variation trend", "Capacity index", "Blacklist trigger"],
+      "Create a public contractor score based on timely completion, quality of work, variation orders, legal cases, ownership transparency, COA findings, blacklisting history, and safety or environmental compliance.",
+    people: [
+      "Procurement officers",
+      "COA auditors",
+      "Civil engineers",
+      "Legal investigators",
+      "Beneficial ownership analysts",
+      "Safety and environmental compliance officers",
+      "Public procurement watchdogs"
+    ],
+    process: [
+      "Compile contractor award and completion history",
+      "Score quality and material-test performance",
+      "Analyse variation-order frequency",
+      "Check legal cases and COA findings",
+      "Verify beneficial ownership transparency",
+      "Check blacklisting, safety, and environmental compliance",
+      "Suspend repeat red-flag contractors from bidding"
+    ],
+    technology: [
+      "Public contractor registry",
+      "Integrity scoring engine",
+      "Variation-order anomaly detector",
+      "Beneficial ownership graph",
+      "COA findings connector",
+      "Blacklisting workflow",
+      "Safety and environmental compliance tracker"
+    ],
+    data: [
+      "Winning bids",
+      "Project completion records",
+      "Quality inspection reports",
+      "Variation orders",
+      "Legal case records",
+      "Beneficial ownership disclosures",
+      "COA findings",
+      "Blacklisting records",
+      "Safety and environmental compliance reports"
+    ],
+    outputs: [
+      "Public integrity score",
+      "Contractor risk band",
+      "Variation-order trend",
+      "Ownership transparency score",
+      "COA findings summary",
+      "Blacklisting trigger",
+      "Bidding suspension recommendation"
+    ],
     links: [
       ["Open contractor registry", "#contractors"],
-      ["View procurement anomalies", "#analytics"],
+      ["View ownership graph", "#ownership"],
+      ["Inspect procurement anomalies", "#analytics"],
       ["Create blacklist memo", "#briefing"]
     ]
   },
@@ -4077,6 +4120,153 @@ function googleEmbedUrl(lat, lng) {
   return `https://maps.google.com/maps?q=${lat},${lng}&z=12&output=embed`;
 }
 
+
+const contractorIntegrityOperatingModel = {
+  title: "Contractor Integrity Scoring System",
+  principle:
+    "Every contractor should receive a public integrity score before, during, and after receiving flood-control contracts.",
+  purpose:
+    "This module turns contractor history into a transparent public scoring system. It helps identify repeat red flags, poor-quality delivery, excessive variation orders, weak ownership disclosure, adverse COA findings, legal exposure, safety failures, environmental violations, and blacklisting risk before more public money is awarded.",
+  scoringCriteria: [
+    "Timely completion.",
+    "Quality of work.",
+    "Variation order frequency.",
+    "Legal cases.",
+    "Beneficial ownership transparency.",
+    "Past COA findings.",
+    "Blacklisting history.",
+    "Safety and environmental compliance."
+  ],
+  enforcementRules: [
+    "Contractors with repeated red flags should be suspended from bidding.",
+    "Contractors with unresolved COA findings should enter enhanced review.",
+    "Contractors with weak beneficial ownership disclosure should be blocked from new awards until disclosure is complete.",
+    "Contractors with high variation-order frequency should undergo cost and BOQ audit.",
+    "Contractors with substandard construction findings should face blacklisting review.",
+    "Temporary bidding suspensions should become a permanent contractor integrity system."
+  ],
+  scoreBands: [
+    {
+      band: "80-100",
+      label: "Eligible with normal controls",
+      action: "Allow bidding with standard audit and project-level monitoring.",
+      colour: "success"
+    },
+    {
+      band: "60-79",
+      label: "Eligible with enhanced monitoring",
+      action: "Allow bidding only with stronger inspection, payment gates, and public reporting.",
+      colour: "info"
+    },
+    {
+      band: "40-59",
+      label: "Restricted pending review",
+      action: "Require ownership disclosure, quality audit, and capacity review before new awards.",
+      colour: "warning"
+    },
+    {
+      band: "0-39",
+      label: "Suspend from bidding",
+      action: "Suspend pending forensic procurement review, COA validation, and blacklisting assessment.",
+      colour: "danger"
+    }
+  ],
+  scoringFlow: [
+    "Collect contractor award history",
+    "Check timely completion",
+    "Score quality and material-test record",
+    "Analyse variation-order frequency",
+    "Screen legal cases and COA findings",
+    "Verify beneficial ownership disclosure",
+    "Check blacklisting and safety history",
+    "Calculate public integrity score",
+    "Suspend, restrict, monitor, or approve"
+  ],
+  publicDashboard:
+    "The public dashboard should show contractor name, total awards, total budget, completion record, quality score, variation-order trend, legal flags, beneficial ownership disclosure, COA findings, blacklisting status, safety record, environmental compliance, and recommended bidding action.",
+  sourceNote:
+    "Reported suspension or blacklisting promises should become a permanent integrity-scoring and procurement-control system."
+};
+
+const contractorIntegrityScorecards = [
+  {
+    contractor: "NorthDelta Builders",
+    timely: 31,
+    quality: 38,
+    variation: 41,
+    legal: 34,
+    ownership: 30,
+    coa: 28,
+    blacklist: 35,
+    safety: 42,
+    score: 22,
+    decision: "Suspend from bidding",
+    colour: "danger",
+    reason: "Repeated wins, weak ownership disclosure, low delivery quality, and high audit concern."
+  },
+  {
+    contractor: "Prime Dike Corp",
+    timely: 48,
+    quality: 49,
+    variation: 32,
+    legal: 44,
+    ownership: 44,
+    coa: 40,
+    blacklist: 52,
+    safety: 57,
+    score: 35,
+    decision: "Forensic procurement audit",
+    colour: "danger",
+    reason: "High variation-order pattern and incomplete subcontractor disclosure."
+  },
+  {
+    contractor: "CoastalShield Inc",
+    timely: 58,
+    quality: 57,
+    variation: 56,
+    legal: 62,
+    ownership: 51,
+    coa: 55,
+    blacklist: 61,
+    safety: 59,
+    score: 48,
+    decision: "Restricted pending review",
+    colour: "warning",
+    reason: "Medium ownership disclosure risk and incomplete coastal modelling evidence."
+  },
+  {
+    contractor: "RiverSafe JV",
+    timely: 74,
+    quality: 71,
+    variation: 82,
+    legal: 76,
+    ownership: 72,
+    coa: 69,
+    blacklist: 78,
+    safety: 73,
+    score: 68,
+    decision: "Enhanced monitoring",
+    colour: "info",
+    reason: "Generally acceptable record, but should continue under live audit."
+  },
+  {
+    contractor: "UrbanFlow Systems",
+    timely: 84,
+    quality: 84,
+    variation: 89,
+    legal: 88,
+    ownership: 90,
+    coa: 82,
+    blacklist: 91,
+    safety: 86,
+    score: 82,
+    decision: "Eligible with normal controls",
+    colour: "success",
+    reason: "Strong disclosure, stronger quality record, and lower variation-order risk."
+  }
+];
+
+
 function App() {
   const [activeModule, setActiveModule] = useState(reformModules[0]);
   const [selectedProject, setSelectedProject] = useState(projectData[0]);
@@ -5274,6 +5464,83 @@ ${name},note,connect to production backend for live data`;
                 <span>{index + 1}</span>
                 <p>{step}</p>
               </motion.div>
+            ))}
+          </div>
+        </div>
+
+        <div className="contractorIntegrityCoreDashboard glass">
+          <div className="contractorIntegrityHeader">
+            <div>
+              <p className="eyebrow">Module 6 public scoring engine</p>
+              <h2>{contractorIntegrityOperatingModel.title}</h2>
+              <p>{contractorIntegrityOperatingModel.purpose}</p>
+            </div>
+
+            <div className="contractorIntegrityOrb">
+              <div className="contractorIntegrityRing one"></div>
+              <div className="contractorIntegrityRing two"></div>
+              <Building2 size={34} />
+              <strong>Score</strong>
+              <span>Public bidding fitness</span>
+            </div>
+          </div>
+
+          <div className="contractorIntegrityPrinciple">
+            <Siren size={21} />
+            <p>
+              Any contractor with repeated red flags should be suspended from bidding. Temporary suspension
+              and blacklisting promises should become a permanent contractor integrity system.
+            </p>
+          </div>
+
+          <div className="contractorScorecardGrid">
+            {contractorIntegrityScorecards.map((item, index) => (
+              <motion.div
+                className={`contractorScorecard ${item.colour}`}
+                key={item.contractor}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -8, rotateX: 3, rotateY: -3 }}
+                transition={{ delay: index * 0.06 }}
+              >
+                <div className="contractorScoreTop">
+                  <span>{item.decision}</span>
+                  <b>{item.score}</b>
+                </div>
+
+                <h3>{item.contractor}</h3>
+                <p>{item.reason}</p>
+
+                <div className="contractorScoreBars">
+                  <label>Timely completion <strong>{item.timely}</strong></label>
+                  <div className="bar"><i style={{ width: `${item.timely}%` }}></i></div>
+
+                  <label>Quality of work <strong>{item.quality}</strong></label>
+                  <div className="bar"><i style={{ width: `${item.quality}%` }}></i></div>
+
+                  <label>Variation control <strong>{item.variation}</strong></label>
+                  <div className="bar"><i style={{ width: `${item.variation}%` }}></i></div>
+
+                  <label>Legal/COA cleanliness <strong>{Math.round((item.legal + item.coa) / 2)}</strong></label>
+                  <div className="bar"><i style={{ width: `${Math.round((item.legal + item.coa) / 2)}%` }}></i></div>
+
+                  <label>Ownership transparency <strong>{item.ownership}</strong></label>
+                  <div className="bar"><i style={{ width: `${item.ownership}%` }}></i></div>
+
+                  <label>Safety/environment <strong>{item.safety}</strong></label>
+                  <div className="bar"><i style={{ width: `${item.safety}%` }}></i></div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="contractorIntegrityBands">
+            {contractorIntegrityOperatingModel.scoreBands.map((band) => (
+              <div className={`contractorBand ${band.colour}`} key={band.band}>
+                <strong>{band.band}</strong>
+                <span>{band.label}</span>
+                <p>{band.action}</p>
+              </div>
             ))}
           </div>
         </div>
