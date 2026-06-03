@@ -2519,6 +2519,135 @@ const constructionQualityChecks = [
 
 
 
+
+const digitalLedgerOperatingModel = {
+  title: "National Digital Flood-Control Ledger",
+  principle:
+    "Every flood-control peso should be traceable through a public, searchable, tamper-evident ledger.",
+  purpose:
+    "The ledger makes ghost projects, duplicate projects, hidden payments, missing evidence, and suspicious contractor patterns much harder to hide by connecting project, procurement, engineering, payment, audit, geospatial, and citizen evidence in one public system.",
+  ledgerFields: [
+    "Project ID",
+    "Exact GPS coordinates",
+    "Flood-risk model",
+    "Engineering design",
+    "Bill of quantities",
+    "Winning bidder",
+    "Beneficial owner",
+    "Contract value",
+    "Variation orders",
+    "Inspection photos",
+    "Satellite images",
+    "Payment releases",
+    "COA findings",
+    "Citizen complaints"
+  ],
+  ledgerLayers: [
+    {
+      layer: "Project identity",
+      description: "Project ID, title, location, region, province, district, status, and implementation dates.",
+      colour: "cyan"
+    },
+    {
+      layer: "Geospatial proof",
+      description: "GPS coordinates, Google Maps link, satellite evidence, drone footage, and geotagged photos.",
+      colour: "green"
+    },
+    {
+      layer: "Engineering evidence",
+      description: "Design files, hydrology notes, BOQ, as-built drawings, materials tests, and inspection reports.",
+      colour: "blue"
+    },
+    {
+      layer: "Procurement transparency",
+      description: "Bidders, winning bidder, contract amount, beneficial owner, subcontractors, and variation orders.",
+      colour: "orange"
+    },
+    {
+      layer: "Payment traceability",
+      description: "Payment releases, vouchers, milestone approvals, payment holds, frozen payments, and recovery actions.",
+      colour: "rose"
+    },
+    {
+      layer: "Audit and citizen oversight",
+      description: "COA findings, citizen complaints, public reports, complaint resolution, and public dashboard status.",
+      colour: "violet"
+    }
+  ],
+  traceFlow: [
+    "Budget allocation",
+    "Project registration",
+    "Contract award",
+    "Evidence upload",
+    "Inspection validation",
+    "Payment release or freeze",
+    "COA finding",
+    "Citizen verification",
+    "Public status update"
+  ],
+  ghostProjectDetectors: [
+    "No project visible at declared coordinates.",
+    "No geotagged before, during, or after photos.",
+    "Payment released without physical inspection.",
+    "Identical project descriptions or costs across unrelated sites.",
+    "Completed project receives another budget line.",
+    "Citizen reports say project is missing, damaged, unfinished, or in the wrong location."
+  ],
+  publicDemand:
+    "A public reporting website receiving thousands of complaints shows that citizens want participatory monitoring, and the ledger should convert that public demand into structured, project-level accountability."
+};
+
+const ledgerVisualRecords = [
+  {
+    project: "Bulacan River Wall",
+    projectId: "FCL-2025-0001",
+    gps: "14.7942, 120.8799",
+    contractValue: 1280,
+    paid: 72,
+    evidence: 34,
+    audit: 41,
+    complaints: 420,
+    status: "Payment freeze recommended",
+    colour: "rose"
+  },
+  {
+    project: "Pampanga Drainage Grid",
+    projectId: "FCL-2025-0002",
+    gps: "15.0794, 120.6200",
+    contractValue: 890,
+    paid: 64,
+    evidence: 47,
+    audit: 52,
+    complaints: 311,
+    status: "Evidence required",
+    colour: "orange"
+  },
+  {
+    project: "Metro Manila Pump Upgrade",
+    projectId: "FCL-2025-0003",
+    gps: "14.5995, 120.9842",
+    contractValue: 760,
+    paid: 58,
+    evidence: 81,
+    audit: 74,
+    complaints: 220,
+    status: "Continue under live audit",
+    colour: "cyan"
+  },
+  {
+    project: "Cagayan Floodway",
+    projectId: "FCL-2025-0004",
+    gps: "17.6132, 121.7270",
+    contractValue: 940,
+    paid: 41,
+    evidence: 70,
+    audit: 68,
+    complaints: 188,
+    status: "Risk-based funding with monitoring",
+    colour: "green"
+  }
+];
+
 const riskFreezeOperatingModel = {
   title: "Risk-Based Project Freeze",
   purpose:
@@ -4497,6 +4626,106 @@ ${name},note,connect to production backend for live data`;
                 <p>{step}</p>
               </motion.div>
             ))}
+          </div>
+        </div>
+
+        <div className="ledgerCommandDashboard glass">
+          <div className="ledgerCommandHeader">
+            <div>
+              <p className="eyebrow">Module 3 operational core</p>
+              <h2>{digitalLedgerOperatingModel.title}</h2>
+              <p>{digitalLedgerOperatingModel.purpose}</p>
+            </div>
+
+            <div className="ledgerTraceCore">
+              <div className="ledgerTraceRing ringA"></div>
+              <div className="ledgerTraceRing ringB"></div>
+              <div className="ledgerTraceRing ringC"></div>
+              <div className="ledgerTraceCenter">
+                <Database size={32} />
+                <strong>Every Peso</strong>
+                <span>Traceable</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="ledgerLayerGrid">
+            {digitalLedgerOperatingModel.ledgerLayers.map((layer, index) => (
+              <motion.div
+                className={`ledgerLayerCard ${layer.colour}`}
+                key={layer.layer}
+                whileHover={{ y: -8, rotateX: 3, rotateY: -3 }}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.06 }}
+              >
+                <span>{index + 1}</span>
+                <h3>{layer.layer}</h3>
+                <p>{layer.description}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="ledgerRecordGrid">
+            {ledgerVisualRecords.map((record, index) => (
+              <motion.div
+                className={`ledgerRecordCard ${record.colour}`}
+                key={record.projectId}
+                initial={{ opacity: 0, scale: 0.92 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                whileHover={{ y: -6 }}
+                transition={{ delay: index * 0.06 }}
+              >
+                <div className="ledgerRecordTop">
+                  <span>{record.projectId}</span>
+                  <b>₱{record.contractValue}M</b>
+                </div>
+
+                <h3>{record.project}</h3>
+                <p>{record.status}</p>
+
+                <div className="ledgerRecordGps">
+                  <MapPinned size={15} />
+                  <span>{record.gps}</span>
+                </div>
+
+                <div className="ledgerRecordBars">
+                  <label>Paid <strong>{record.paid}%</strong></label>
+                  <div className="bar"><i style={{ width: `${record.paid}%` }}></i></div>
+
+                  <label>Evidence <strong>{record.evidence}%</strong></label>
+                  <div className="bar"><i style={{ width: `${record.evidence}%` }}></i></div>
+
+                  <label>Audit score <strong>{record.audit}%</strong></label>
+                  <div className="bar"><i style={{ width: `${record.audit}%` }}></i></div>
+                </div>
+
+                <div className="ledgerComplaintBadge">
+                  <Eye size={15} />
+                  <span>{record.complaints} citizen-linked signals</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="ledgerTraceFlow">
+            {digitalLedgerOperatingModel.traceFlow.map((step, index) => (
+              <motion.div
+                key={step}
+                className="ledgerTraceStep"
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.045, type: "spring", stiffness: 130 }}
+              >
+                <span>{index + 1}</span>
+                <p>{step}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="ledgerPublicDemand">
+            <Users size={22} />
+            <p>{digitalLedgerOperatingModel.publicDemand}</p>
           </div>
         </div>
 
@@ -8602,6 +8831,54 @@ Launch field inspection, freeze payment if physical evidence is missing, and pre
                         <p>{route.action}</p>
                       </div>
                     ))}
+                  </div>
+                </div>
+              )}
+
+              {modalModule.id === 3 && (
+                <div className="ledgerSpecialBox">
+                  <p className="eyebrow">National Digital Ledger Design</p>
+                  <h3>{digitalLedgerOperatingModel.title}</h3>
+                  <p>{digitalLedgerOperatingModel.purpose}</p>
+
+                  <div className="ledgerPrincipleBanner">
+                    <Database size={22} />
+                    <div>
+                      <strong>{digitalLedgerOperatingModel.principle}</strong>
+                      <span>Public, searchable, tamper-evident, and linked to evidence, payments, audits, and citizen reports.</span>
+                    </div>
+                  </div>
+
+                  <div className="ledgerColumns">
+                    <div>
+                      <h4>Required project fields</h4>
+                      {digitalLedgerOperatingModel.ledgerFields.map((item) => (
+                        <div className="ledgerLine" key={item}>
+                          <CheckCircle2 size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Ghost-project detectors</h4>
+                      {digitalLedgerOperatingModel.ghostProjectDetectors.map((item) => (
+                        <div className="ledgerLine dangerLedgerLine" key={item}>
+                          <AlertTriangle size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Traceability flow</h4>
+                      {digitalLedgerOperatingModel.traceFlow.map((item, index) => (
+                        <div className="ledgerFlowMini" key={item}>
+                          <span>{index + 1}</span>
+                          <p>{item}</p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               )}

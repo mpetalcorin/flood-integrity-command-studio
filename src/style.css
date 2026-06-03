@@ -8094,3 +8094,585 @@ textarea {
     display: none;
   }
 }
+
+.ledgerCommandDashboard {
+  border-radius: 34px;
+  padding: 28px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  position: relative;
+}
+
+.ledgerCommandDashboard::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(34,211,238,0.17), transparent 18%),
+    radial-gradient(circle at 74% 22%, rgba(34,197,94,0.14), transparent 18%),
+    radial-gradient(circle at 46% 86%, rgba(168,85,247,0.15), transparent 20%),
+    radial-gradient(circle at 82% 78%, rgba(251,113,133,0.12), transparent 18%);
+  animation: ledgerAurora 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ledgerAurora {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-26px, 20px, 0) rotate(-7deg);
+  }
+}
+
+.ledgerCommandDashboard > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ledgerCommandHeader {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.ledgerCommandHeader h2 {
+  font-size: clamp(2.1rem, 4.6vw, 4.8rem);
+  background: linear-gradient(135deg, #22d3ee, #22c55e, #a78bfa, #fb7185);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.ledgerCommandHeader p {
+  line-height: 1.7;
+  opacity: 0.84;
+}
+
+.ledgerTraceCore {
+  position: relative;
+  height: 250px;
+  display: grid;
+  place-items: center;
+}
+
+.ledgerTraceCenter {
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  color: white;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  text-align: center;
+  background: radial-gradient(circle at 30% 25%, #fff, #22d3ee 24%, #22c55e 55%, #020617);
+  box-shadow: 0 0 0 18px rgba(34,211,238,0.06), 0 18px 60px rgba(0,0,0,0.26);
+  animation: ledgerCorePulse 3.1s ease-in-out infinite;
+}
+
+@keyframes ledgerCorePulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.06);
+    filter: brightness(1.2);
+  }
+}
+
+.ledgerTraceCenter strong {
+  font-size: 1rem;
+}
+
+.ledgerTraceCenter span {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.ledgerTraceRing {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(34,211,238,0.3);
+}
+
+.ledgerTraceRing.ringA {
+  width: 195px;
+  height: 195px;
+  animation: ledgerRingSpin 15s linear infinite;
+}
+
+.ledgerTraceRing.ringB {
+  width: 240px;
+  height: 240px;
+  border-color: rgba(34,197,94,0.26);
+  animation: ledgerRingSpin 20s linear reverse infinite;
+}
+
+.ledgerTraceRing.ringC {
+  width: 285px;
+  height: 285px;
+  border-color: rgba(168,85,247,0.24);
+  animation: ledgerRingSpin 25s linear infinite;
+}
+
+@keyframes ledgerRingSpin {
+  from {
+    transform: rotate(0deg) scaleX(1.16);
+  }
+  to {
+    transform: rotate(360deg) scaleX(1.16);
+  }
+}
+
+.ledgerLayerGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  perspective: 1200px;
+}
+
+.ledgerLayerCard {
+  min-height: 220px;
+  padding: 18px;
+  border-radius: 24px;
+  transform-style: preserve-3d;
+  border: 1px solid rgba(255,255,255,0.13);
+  background: rgba(255,255,255,0.07);
+  box-shadow: 0 22px 70px rgba(0,0,0,0.14);
+  position: relative;
+  overflow: hidden;
+}
+
+.light .ledgerLayerCard {
+  background: rgba(15,23,42,0.04);
+  border-color: rgba(15,23,42,0.08);
+}
+
+.ledgerLayerCard::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  opacity: 0.16;
+  animation: ledgerLayerGlow 6.5s ease-in-out infinite;
+}
+
+@keyframes ledgerLayerGlow {
+  0%, 100% {
+    transform: translateX(-10%) rotate(0deg);
+  }
+  50% {
+    transform: translateX(10%) rotate(12deg);
+  }
+}
+
+.ledgerLayerCard.cyan::after { background: radial-gradient(circle, #22d3ee, transparent 55%); }
+.ledgerLayerCard.green::after { background: radial-gradient(circle, #22c55e, transparent 55%); }
+.ledgerLayerCard.blue::after { background: radial-gradient(circle, #60a5fa, transparent 55%); }
+.ledgerLayerCard.orange::after { background: radial-gradient(circle, #fb923c, transparent 55%); }
+.ledgerLayerCard.rose::after { background: radial-gradient(circle, #fb7185, transparent 55%); }
+.ledgerLayerCard.violet::after { background: radial-gradient(circle, #a78bfa, transparent 55%); }
+
+.ledgerLayerCard > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ledgerLayerCard span {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: white;
+  font-weight: 950;
+  background: linear-gradient(135deg, #22d3ee, #8b5cf6);
+}
+
+.ledgerLayerCard h3 {
+  margin-top: 16px;
+  font-size: 1.05rem;
+  color: #22d3ee;
+}
+
+.ledgerLayerCard p {
+  line-height: 1.48;
+  opacity: 0.78;
+  font-size: 0.9rem;
+}
+
+.ledgerRecordGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.ledgerRecordCard {
+  border-radius: 26px;
+  padding: 18px;
+  min-height: 330px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 22px 70px rgba(0,0,0,0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.light .ledgerRecordCard {
+  background: rgba(15,23,42,0.04);
+  border-color: rgba(15,23,42,0.08);
+}
+
+.ledgerRecordCard::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -70px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  opacity: 0.2;
+  animation: ledgerRecordPulse 4.5s ease-in-out infinite;
+}
+
+@keyframes ledgerRecordPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.18;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.32;
+  }
+}
+
+.ledgerRecordCard.rose::before { background: #fb7185; }
+.ledgerRecordCard.orange::before { background: #fb923c; }
+.ledgerRecordCard.cyan::before { background: #22d3ee; }
+.ledgerRecordCard.green::before { background: #22c55e; }
+
+.ledgerRecordCard > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ledgerRecordTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ledgerRecordTop span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+
+.ledgerRecordTop b {
+  color: #22d3ee;
+}
+
+.ledgerRecordCard h3 {
+  margin-top: 16px;
+  font-size: 1.1rem;
+}
+
+.ledgerRecordCard p {
+  line-height: 1.45;
+  opacity: 0.78;
+  min-height: 46px;
+}
+
+.ledgerRecordGps {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 9px;
+  border-radius: 13px;
+  background: rgba(34,211,238,0.08);
+  border: 1px solid rgba(34,211,238,0.14);
+  margin: 12px 0;
+}
+
+.ledgerRecordGps svg {
+  color: #22d3ee;
+}
+
+.ledgerRecordGps span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.ledgerRecordBars {
+  display: grid;
+  gap: 7px;
+}
+
+.ledgerRecordBars label {
+  font-size: 0.82rem;
+  opacity: 0.78;
+}
+
+.ledgerRecordBars strong {
+  float: right;
+  color: #22d3ee;
+}
+
+.ledgerComplaintBadge {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 14px;
+  padding: 10px;
+  border-radius: 15px;
+  background: rgba(168,85,247,0.10);
+  border: 1px solid rgba(168,85,247,0.18);
+}
+
+.ledgerComplaintBadge svg {
+  color: #a78bfa;
+}
+
+.ledgerComplaintBadge span {
+  font-weight: 850;
+  font-size: 0.85rem;
+}
+
+.ledgerTraceFlow {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.ledgerTraceStep {
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+}
+
+.light .ledgerTraceStep {
+  background: rgba(15,23,42,0.055);
+  border-color: rgba(15,23,42,0.08);
+}
+
+.ledgerTraceStep::after {
+  content: "→";
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #22d3ee;
+  font-weight: 950;
+}
+
+.ledgerTraceStep:last-child::after {
+  display: none;
+}
+
+.ledgerTraceStep span {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: white;
+  font-weight: 950;
+  background: linear-gradient(135deg, #22d3ee, #22c55e);
+}
+
+.ledgerTraceStep p {
+  margin: 9px 0 0;
+  line-height: 1.3;
+  font-size: 0.8rem;
+}
+
+.ledgerPublicDemand {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(34,197,94,0.09);
+  border: 1px solid rgba(34,197,94,0.16);
+}
+
+.ledgerPublicDemand svg {
+  color: #22c55e;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ledgerPublicDemand p {
+  margin: 0;
+  line-height: 1.6;
+  opacity: 0.86;
+}
+
+.ledgerSpecialBox {
+  margin-top: 18px;
+  padding: 22px;
+  border-radius: 26px;
+  background:
+    linear-gradient(135deg, rgba(34,211,238,0.11), rgba(34,197,94,0.10)),
+    rgba(255,255,255,0.06);
+  border: 1px solid rgba(34,211,238,0.2);
+}
+
+.ledgerSpecialBox h3 {
+  color: #22d3ee;
+  font-size: 1.6rem;
+}
+
+.ledgerSpecialBox p {
+  line-height: 1.65;
+  opacity: 0.84;
+}
+
+.ledgerPrincipleBanner {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 16px 0;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(34,211,238,0.10);
+  border: 1px solid rgba(34,211,238,0.18);
+}
+
+.ledgerPrincipleBanner svg {
+  color: #22d3ee;
+  flex-shrink: 0;
+}
+
+.ledgerPrincipleBanner strong {
+  display: block;
+  color: #22d3ee;
+}
+
+.ledgerPrincipleBanner span {
+  display: block;
+  margin-top: 5px;
+  line-height: 1.45;
+}
+
+.ledgerColumns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.ledgerColumns > div {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.light .ledgerColumns > div {
+  background: rgba(15,23,42,0.055);
+  border-color: rgba(15,23,42,0.08);
+}
+
+.ledgerColumns h4 {
+  color: #22d3ee;
+  margin-bottom: 10px;
+}
+
+.ledgerLine {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 9px;
+  border-radius: 13px;
+  margin-bottom: 8px;
+  background: rgba(34,211,238,0.08);
+  border: 1px solid rgba(34,211,238,0.14);
+}
+
+.ledgerLine svg {
+  color: #22c55e;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ledgerLine span {
+  line-height: 1.35;
+  font-size: 0.88rem;
+}
+
+.dangerLedgerLine {
+  background: rgba(251,113,133,0.10);
+  border-color: rgba(251,113,133,0.16);
+}
+
+.dangerLedgerLine svg {
+  color: #fb7185;
+}
+
+.ledgerFlowMini {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 9px;
+  border-radius: 13px;
+  margin-bottom: 8px;
+  background: rgba(34,197,94,0.09);
+  border: 1px solid rgba(34,197,94,0.15);
+}
+
+.ledgerFlowMini span {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: white;
+  border-radius: 10px;
+  font-weight: 950;
+  background: linear-gradient(135deg, #22d3ee, #22c55e);
+}
+
+.ledgerFlowMini p {
+  margin: 3px 0 0;
+  line-height: 1.35;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 1500px) {
+  .ledgerLayerGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ledgerRecordGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ledgerTraceFlow {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ledgerCommandHeader,
+  .ledgerColumns {
+    grid-template-columns: 1fr;
+  }
+
+  .ledgerTraceStep::after {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .ledgerLayerGrid,
+  .ledgerRecordGrid,
+  .ledgerTraceFlow {
+    grid-template-columns: 1fr;
+  }
+}
