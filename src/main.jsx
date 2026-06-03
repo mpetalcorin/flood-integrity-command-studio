@@ -2520,6 +2520,168 @@ const constructionQualityChecks = [
 
 
 
+
+const geotaggedProofOperatingModel = {
+  title: "Geotagged Proof Before Payment",
+  principle:
+    "No contractor should be paid based only on paperwork.",
+  purpose:
+    "Every payment milestone must be tied to independently verifiable physical evidence so that ghost projects, unfinished works, wrong-location works, and substandard construction are detected before public money is released.",
+  requiredProof: [
+    "Geotagged before, during, and after photos.",
+    "Drone footage.",
+    "Satellite verification.",
+    "Independent engineer sign-off.",
+    "LGU and community validation.",
+    "Random COA field inspection.",
+    "Material testing, for example concrete strength, steel length, and sheet pile depth."
+  ],
+  paymentMilestones: [
+    {
+      milestone: "Baseline registration",
+      payment: "0-10%",
+      proof: "Project ID, GPS coordinates, engineering design, flood-risk justification, LGU clearance, and before photos.",
+      status: "Required before mobilisation",
+      colour: "cyan"
+    },
+    {
+      milestone: "Mobilisation and site preparation",
+      payment: "10-20%",
+      proof: "Geotagged site photos, equipment presence, signage, and community validation.",
+      status: "Evidence-gated",
+      colour: "blue"
+    },
+    {
+      milestone: "Foundation or excavation",
+      payment: "20-40%",
+      proof: "Drone footage, engineer sign-off, excavation measurements, and BOQ comparison.",
+      status: "Inspection required",
+      colour: "violet"
+    },
+    {
+      milestone: "Structural works",
+      payment: "40-70%",
+      proof: "Material test reports, concrete strength, steel length, sheet pile depth, and as-built measurements.",
+      status: "High-risk quality gate",
+      colour: "orange"
+    },
+    {
+      milestone: "Completion",
+      payment: "70-90%",
+      proof: "After photos, satellite verification, LGU/community validation, and random COA field inspection.",
+      status: "Public verification required",
+      colour: "green"
+    },
+    {
+      milestone: "Retention or final release",
+      payment: "90-100%",
+      proof: "Post-storm performance evidence, maintenance handover, defect correction, and public dashboard update.",
+      status: "Final release only after validation",
+      colour: "rose"
+    }
+  ],
+  materialRisk:
+    "The material-testing gate is essential because reported problems included substandard construction, including allegations that installed flood-control materials were shorter than required.",
+  materialTests: [
+    {
+      test: "Concrete strength",
+      method: "Compressive strength test",
+      failureSignal: "Weak concrete, premature cracking, low durability",
+      action: "Withhold payment and require remedial works"
+    },
+    {
+      test: "Steel length",
+      method: "Measurement against design and BOQ",
+      failureSignal: "Installed steel shorter than required",
+      action: "Open substandard construction review"
+    },
+    {
+      test: "Sheet pile depth",
+      method: "Depth and embedment verification",
+      failureSignal: "Shallow sheet pile or weak floodwall support",
+      action: "Require independent engineering audit"
+    },
+    {
+      test: "Drainage capacity",
+      method: "Flow-capacity and gradient test",
+      failureSignal: "Drainage exists but water still backs up",
+      action: "Block completion payment until corrected"
+    },
+    {
+      test: "As-built dimensions",
+      method: "Drone, tape, laser, or survey measurement",
+      failureSignal: "Actual length, width, or thickness below paid quantity",
+      action: "Recover overpayment and correct BOQ"
+    }
+  ],
+  evidenceFlow: [
+    "Capture geotagged proof",
+    "Hash and timestamp evidence",
+    "Match GPS to project ledger",
+    "Verify with drone or satellite",
+    "Check BOQ versus actual work",
+    "Run material tests",
+    "Require engineer and LGU validation",
+    "Random COA field inspection",
+    "Release, hold, or freeze payment"
+  ]
+};
+
+const geotaggedProofVisualProjects = [
+  {
+    project: "Bulacan River Wall",
+    milestone: "Structural works",
+    photo: 42,
+    drone: 25,
+    satellite: 48,
+    engineer: 51,
+    material: 28,
+    payment: 72,
+    decision: "Freeze payment",
+    colour: "rose",
+    alert: "High payment release with weak material and drone evidence"
+  },
+  {
+    project: "Pampanga Drainage Grid",
+    milestone: "Completion",
+    photo: 55,
+    drone: 41,
+    satellite: 58,
+    engineer: 63,
+    material: 44,
+    payment: 64,
+    decision: "Evidence required",
+    colour: "orange",
+    alert: "Flow-capacity and after-construction proof incomplete"
+  },
+  {
+    project: "Metro Manila Pump Upgrade",
+    milestone: "Operational acceptance",
+    photo: 82,
+    drone: 72,
+    satellite: 70,
+    engineer: 84,
+    material: 76,
+    payment: 58,
+    decision: "Continue under operational test",
+    colour: "cyan",
+    alert: "Pump stress test and backup power verification pending"
+  },
+  {
+    project: "Cagayan Floodway",
+    milestone: "Earthworks",
+    photo: 76,
+    drone: 70,
+    satellite: 74,
+    engineer: 68,
+    material: 61,
+    payment: 41,
+    decision: "Live audit",
+    colour: "green",
+    alert: "Hydrology update and post-storm validation still needed"
+  }
+];
+
 const digitalLedgerOperatingModel = {
   title: "National Digital Flood-Control Ledger",
   principle:
@@ -4726,6 +4888,104 @@ ${name},note,connect to production backend for live data`;
           <div className="ledgerPublicDemand">
             <Users size={22} />
             <p>{digitalLedgerOperatingModel.publicDemand}</p>
+          </div>
+        </div>
+
+        <div className="geoProofCommandDashboard glass">
+          <div className="geoProofCommandHeader">
+            <div>
+              <p className="eyebrow">Module 4 operational core</p>
+              <h2>{geotaggedProofOperatingModel.title}</h2>
+              <p>{geotaggedProofOperatingModel.purpose}</p>
+            </div>
+
+            <div className="geoProofCore">
+              <div className="geoProofScanner"></div>
+              <div className="geoProofCoreInner">
+                <MapPinned size={32} />
+                <strong>Proof Before Pay</strong>
+                <span>GPS, drone, satellite, test</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="geoProofMilestoneGrid">
+            {geotaggedProofOperatingModel.paymentMilestones.map((item, index) => (
+              <motion.div
+                className={`geoProofMilestoneCard ${item.colour}`}
+                key={item.milestone}
+                whileHover={{ y: -8, rotateX: 3, rotateY: -3 }}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.06 }}
+              >
+                <span>{item.payment}</span>
+                <h3>{item.milestone}</h3>
+                <p>{item.proof}</p>
+                <b>{item.status}</b>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="geoProofVisualGrid">
+            {geotaggedProofVisualProjects.map((record, index) => (
+              <motion.div
+                className={`geoProofVisualCard ${record.colour}`}
+                key={record.project}
+                initial={{ opacity: 0, scale: 0.92 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                whileHover={{ y: -7 }}
+                transition={{ delay: index * 0.06 }}
+              >
+                <div className="geoProofVisualTop">
+                  <span>{record.milestone}</span>
+                  <b>{record.decision}</b>
+                </div>
+
+                <h3>{record.project}</h3>
+                <p>{record.alert}</p>
+
+                <div className="geoProofBars">
+                  <label>Photos <strong>{record.photo}%</strong></label>
+                  <div className="bar"><i style={{ width: `${record.photo}%` }}></i></div>
+
+                  <label>Drone <strong>{record.drone}%</strong></label>
+                  <div className="bar"><i style={{ width: `${record.drone}%` }}></i></div>
+
+                  <label>Satellite <strong>{record.satellite}%</strong></label>
+                  <div className="bar"><i style={{ width: `${record.satellite}%` }}></i></div>
+
+                  <label>Engineer sign-off <strong>{record.engineer}%</strong></label>
+                  <div className="bar"><i style={{ width: `${record.engineer}%` }}></i></div>
+
+                  <label>Material testing <strong>{record.material}%</strong></label>
+                  <div className="bar"><i style={{ width: `${record.material}%` }}></i></div>
+
+                  <label>Payment released <strong>{record.payment}%</strong></label>
+                  <div className="bar"><i style={{ width: `${record.payment}%` }}></i></div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="geoProofEvidenceFlow">
+            {geotaggedProofOperatingModel.evidenceFlow.map((step, index) => (
+              <motion.div
+                key={step}
+                className="geoProofFlowStep"
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.045, type: "spring", stiffness: 130 }}
+              >
+                <span>{index + 1}</span>
+                <p>{step}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="geoProofMaterialWarning">
+            <AlertTriangle size={22} />
+            <p>{geotaggedProofOperatingModel.materialRisk}</p>
           </div>
         </div>
 
@@ -8879,6 +9139,59 @@ Launch field inspection, freeze payment if physical evidence is missing, and pre
                         </div>
                       ))}
                     </div>
+                  </div>
+                </div>
+              )}
+
+              {modalModule.id === 4 && (
+                <div className="geoProofSpecialBox">
+                  <p className="eyebrow">Payment Gate Evidence Design</p>
+                  <h3>{geotaggedProofOperatingModel.title}</h3>
+                  <p>{geotaggedProofOperatingModel.purpose}</p>
+
+                  <div className="geoProofPrincipleBanner">
+                    <MapPinned size={22} />
+                    <div>
+                      <strong>{geotaggedProofOperatingModel.principle}</strong>
+                      <span>Release money only when physical progress is independently proven.</span>
+                    </div>
+                  </div>
+
+                  <div className="geoProofColumns">
+                    <div>
+                      <h4>Required proof before payment</h4>
+                      {geotaggedProofOperatingModel.requiredProof.map((item) => (
+                        <div className="geoProofLine" key={item}>
+                          <CheckCircle2 size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Material testing gate</h4>
+                      {geotaggedProofOperatingModel.materialTests.map((item) => (
+                        <div className="geoProofLine dangerGeoProofLine" key={item.test}>
+                          <AlertTriangle size={15} />
+                          <span><strong>{item.test}:</strong> {item.failureSignal}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Evidence flow</h4>
+                      {geotaggedProofOperatingModel.evidenceFlow.map((item, index) => (
+                        <div className="geoProofFlowMini" key={item}>
+                          <span>{index + 1}</span>
+                          <p>{item}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="geoProofRiskNote">
+                    <AlertTriangle size={18} />
+                    <p>{geotaggedProofOperatingModel.materialRisk}</p>
                   </div>
                 </div>
               )}

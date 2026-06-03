@@ -8676,3 +8676,573 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+.geoProofCommandDashboard {
+  border-radius: 34px;
+  padding: 28px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  position: relative;
+}
+
+.geoProofCommandDashboard::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  background:
+    radial-gradient(circle at 20% 24%, rgba(34,211,238,0.18), transparent 18%),
+    radial-gradient(circle at 72% 22%, rgba(34,197,94,0.16), transparent 18%),
+    radial-gradient(circle at 50% 86%, rgba(251,113,133,0.14), transparent 20%),
+    radial-gradient(circle at 84% 78%, rgba(168,85,247,0.12), transparent 18%);
+  animation: geoProofAurora 9.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes geoProofAurora {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) rotate(7deg);
+  }
+}
+
+.geoProofCommandDashboard > * {
+  position: relative;
+  z-index: 1;
+}
+
+.geoProofCommandHeader {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.geoProofCommandHeader h2 {
+  font-size: clamp(2.1rem, 4.6vw, 4.8rem);
+  background: linear-gradient(135deg, #22d3ee, #22c55e, #f59e0b, #fb7185);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.geoProofCommandHeader p {
+  line-height: 1.7;
+  opacity: 0.84;
+}
+
+.geoProofCore {
+  position: relative;
+  height: 260px;
+  display: grid;
+  place-items: center;
+}
+
+.geoProofCoreInner {
+  width: 162px;
+  height: 162px;
+  border-radius: 50%;
+  color: white;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  text-align: center;
+  background: radial-gradient(circle at 30% 25%, #fff, #22d3ee 24%, #22c55e 56%, #020617);
+  box-shadow: 0 0 0 18px rgba(34,211,238,0.06), 0 18px 60px rgba(0,0,0,0.26);
+  animation: geoProofCorePulse 3.1s ease-in-out infinite;
+}
+
+@keyframes geoProofCorePulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.06);
+    filter: brightness(1.2);
+  }
+}
+
+.geoProofCoreInner strong {
+  font-size: 0.95rem;
+}
+
+.geoProofCoreInner span {
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+.geoProofScanner {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 2px dashed rgba(34,211,238,0.28);
+  animation: geoProofScan 4s linear infinite;
+}
+
+.geoProofScanner::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 125px;
+  transform-origin: top;
+  background: linear-gradient(180deg, #22d3ee, transparent);
+}
+
+@keyframes geoProofScan {
+  from {
+    transform: rotate(0deg) scaleX(1.12);
+  }
+  to {
+    transform: rotate(360deg) scaleX(1.12);
+  }
+}
+
+.geoProofMilestoneGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  perspective: 1200px;
+}
+
+.geoProofMilestoneCard {
+  min-height: 250px;
+  padding: 18px;
+  border-radius: 24px;
+  transform-style: preserve-3d;
+  border: 1px solid rgba(255,255,255,0.13);
+  background: rgba(255,255,255,0.07);
+  box-shadow: 0 22px 70px rgba(0,0,0,0.14);
+  position: relative;
+  overflow: hidden;
+}
+
+.light .geoProofMilestoneCard {
+  background: rgba(15,23,42,0.04);
+  border-color: rgba(15,23,42,0.08);
+}
+
+.geoProofMilestoneCard::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  opacity: 0.17;
+  animation: geoProofLayerGlow 6.5s ease-in-out infinite;
+}
+
+@keyframes geoProofLayerGlow {
+  0%, 100% {
+    transform: translateX(-10%) rotate(0deg);
+  }
+  50% {
+    transform: translateX(10%) rotate(12deg);
+  }
+}
+
+.geoProofMilestoneCard.cyan::after { background: radial-gradient(circle, #22d3ee, transparent 55%); }
+.geoProofMilestoneCard.blue::after { background: radial-gradient(circle, #60a5fa, transparent 55%); }
+.geoProofMilestoneCard.violet::after { background: radial-gradient(circle, #a78bfa, transparent 55%); }
+.geoProofMilestoneCard.orange::after { background: radial-gradient(circle, #fb923c, transparent 55%); }
+.geoProofMilestoneCard.green::after { background: radial-gradient(circle, #22c55e, transparent 55%); }
+.geoProofMilestoneCard.rose::after { background: radial-gradient(circle, #fb7185, transparent 55%); }
+
+.geoProofMilestoneCard > * {
+  position: relative;
+  z-index: 1;
+}
+
+.geoProofMilestoneCard span {
+  display: inline-flex;
+  padding: 8px 10px;
+  border-radius: 999px;
+  color: white;
+  font-weight: 950;
+  background: linear-gradient(135deg, #22d3ee, #8b5cf6);
+}
+
+.geoProofMilestoneCard h3 {
+  margin-top: 16px;
+  font-size: 1.05rem;
+  color: #22d3ee;
+}
+
+.geoProofMilestoneCard p {
+  line-height: 1.48;
+  opacity: 0.78;
+  font-size: 0.88rem;
+}
+
+.geoProofMilestoneCard b {
+  display: block;
+  margin-top: 12px;
+  color: #22c55e;
+  font-size: 0.84rem;
+}
+
+.geoProofVisualGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.geoProofVisualCard {
+  border-radius: 26px;
+  padding: 18px;
+  min-height: 420px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 22px 70px rgba(0,0,0,0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.light .geoProofVisualCard {
+  background: rgba(15,23,42,0.04);
+  border-color: rgba(15,23,42,0.08);
+}
+
+.geoProofVisualCard::before {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  opacity: 0.2;
+  animation: geoProofRecordPulse 4.5s ease-in-out infinite;
+}
+
+@keyframes geoProofRecordPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.18;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.32;
+  }
+}
+
+.geoProofVisualCard.rose::before { background: #fb7185; }
+.geoProofVisualCard.orange::before { background: #fb923c; }
+.geoProofVisualCard.cyan::before { background: #22d3ee; }
+.geoProofVisualCard.green::before { background: #22c55e; }
+
+.geoProofVisualCard > * {
+  position: relative;
+  z-index: 1;
+}
+
+.geoProofVisualTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.geoProofVisualTop span {
+  display: inline-flex;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 950;
+  background: rgba(34,211,238,0.12);
+  border: 1px solid rgba(34,211,238,0.2);
+}
+
+.geoProofVisualTop b {
+  font-size: 0.78rem;
+  color: #22d3ee;
+  text-align: right;
+}
+
+.geoProofVisualCard h3 {
+  margin-top: 18px;
+  font-size: 1.1rem;
+}
+
+.geoProofVisualCard p {
+  line-height: 1.45;
+  opacity: 0.78;
+  min-height: 54px;
+}
+
+.geoProofBars {
+  display: grid;
+  gap: 7px;
+}
+
+.geoProofBars label {
+  font-size: 0.82rem;
+  opacity: 0.78;
+}
+
+.geoProofBars strong {
+  float: right;
+  color: #22d3ee;
+}
+
+.geoProofEvidenceFlow {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.geoProofFlowStep {
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+}
+
+.light .geoProofFlowStep {
+  background: rgba(15,23,42,0.055);
+  border-color: rgba(15,23,42,0.08);
+}
+
+.geoProofFlowStep::after {
+  content: "→";
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #22d3ee;
+  font-weight: 950;
+}
+
+.geoProofFlowStep:last-child::after {
+  display: none;
+}
+
+.geoProofFlowStep span {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: white;
+  font-weight: 950;
+  background: linear-gradient(135deg, #22d3ee, #22c55e);
+}
+
+.geoProofFlowStep p {
+  margin: 9px 0 0;
+  line-height: 1.3;
+  font-size: 0.8rem;
+}
+
+.geoProofMaterialWarning {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(251,113,133,0.10);
+  border: 1px solid rgba(251,113,133,0.18);
+}
+
+.geoProofMaterialWarning svg {
+  color: #fb7185;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.geoProofMaterialWarning p {
+  margin: 0;
+  line-height: 1.6;
+  opacity: 0.86;
+}
+
+.geoProofSpecialBox {
+  margin-top: 18px;
+  padding: 22px;
+  border-radius: 26px;
+  background:
+    linear-gradient(135deg, rgba(34,211,238,0.11), rgba(251,113,133,0.10)),
+    rgba(255,255,255,0.06);
+  border: 1px solid rgba(34,211,238,0.2);
+}
+
+.geoProofSpecialBox h3 {
+  color: #22d3ee;
+  font-size: 1.6rem;
+}
+
+.geoProofSpecialBox p {
+  line-height: 1.65;
+  opacity: 0.84;
+}
+
+.geoProofPrincipleBanner {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 16px 0;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(34,211,238,0.10);
+  border: 1px solid rgba(34,211,238,0.18);
+}
+
+.geoProofPrincipleBanner svg {
+  color: #22d3ee;
+  flex-shrink: 0;
+}
+
+.geoProofPrincipleBanner strong {
+  display: block;
+  color: #22d3ee;
+}
+
+.geoProofPrincipleBanner span {
+  display: block;
+  margin-top: 5px;
+  line-height: 1.45;
+}
+
+.geoProofColumns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.geoProofColumns > div {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.light .geoProofColumns > div {
+  background: rgba(15,23,42,0.055);
+  border-color: rgba(15,23,42,0.08);
+}
+
+.geoProofColumns h4 {
+  color: #22d3ee;
+  margin-bottom: 10px;
+}
+
+.geoProofLine {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 9px;
+  border-radius: 13px;
+  margin-bottom: 8px;
+  background: rgba(34,211,238,0.08);
+  border: 1px solid rgba(34,211,238,0.14);
+}
+
+.geoProofLine svg {
+  color: #22c55e;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.geoProofLine span {
+  line-height: 1.35;
+  font-size: 0.88rem;
+}
+
+.dangerGeoProofLine {
+  background: rgba(251,113,133,0.10);
+  border-color: rgba(251,113,133,0.16);
+}
+
+.dangerGeoProofLine svg {
+  color: #fb7185;
+}
+
+.geoProofFlowMini {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 9px;
+  border-radius: 13px;
+  margin-bottom: 8px;
+  background: rgba(34,197,94,0.09);
+  border: 1px solid rgba(34,197,94,0.15);
+}
+
+.geoProofFlowMini span {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: white;
+  border-radius: 10px;
+  font-weight: 950;
+  background: linear-gradient(135deg, #22d3ee, #22c55e);
+}
+
+.geoProofFlowMini p {
+  margin: 3px 0 0;
+  line-height: 1.35;
+  font-size: 0.86rem;
+}
+
+.geoProofRiskNote {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(251,113,133,0.10);
+  border: 1px solid rgba(251,113,133,0.18);
+}
+
+.geoProofRiskNote svg {
+  color: #fb7185;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.geoProofRiskNote p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 1500px) {
+  .geoProofMilestoneGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .geoProofVisualGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .geoProofEvidenceFlow {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .geoProofCommandHeader,
+  .geoProofColumns {
+    grid-template-columns: 1fr;
+  }
+
+  .geoProofFlowStep::after {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .geoProofMilestoneGrid,
+  .geoProofVisualGrid,
+  .geoProofEvidenceFlow {
+    grid-template-columns: 1fr;
+  }
+}
