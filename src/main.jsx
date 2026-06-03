@@ -2518,6 +2518,134 @@ const constructionQualityChecks = [
 ];
 
 
+
+const riskFreezeOperatingModel = {
+  title: "Risk-Based Project Freeze",
+  purpose:
+    "A total freeze may harm communities exposed to typhoons and flooding. The better reform is a risk-based freeze that pauses suspicious payments while protecting urgent, independently validated flood-control works.",
+  principle:
+    "Freeze suspicious projects, not all flood-control work.",
+  redFlags: [
+    "Same contractor repeatedly winning in one district.",
+    "Identical project costs across different sites.",
+    "Missing geotagged photos.",
+    "No engineering design documents.",
+    "No LGU clearance.",
+    "No hydrological justification.",
+    "Completed project still receiving new budget.",
+    "Contractor linked to political donors or relatives."
+  ],
+  emergencyWorks: [
+    "Emergency drainage",
+    "Riverbank protection",
+    "Pumping station repair or upgrade",
+    "Urgent floodgate operation",
+    "Critical road and hospital access protection"
+  ],
+  validationRequirements: [
+    "Independent technical validation",
+    "Geotagged site evidence",
+    "Hydrological justification",
+    "LGU disaster-risk clearance",
+    "COA live-audit checkpoint",
+    "Public-safety urgency note",
+    "Time-limited exemption decision"
+  ],
+  decisionRoutes: [
+    {
+      route: "Freeze",
+      colour: "danger",
+      threshold: "High red-flag count, weak evidence, payment-before-proof risk",
+      action: "Block payment, inspect site, preserve documents, and open forensic audit"
+    },
+    {
+      route: "Live Audit",
+      colour: "warning",
+      threshold: "Moderate risk but public-safety importance remains high",
+      action: "Allow controlled continuation with COA and independent engineer checkpoints"
+    },
+    {
+      route: "Emergency Validated Continuation",
+      colour: "success",
+      threshold: "Urgent drainage, riverbank, or pump work with technical validation",
+      action: "Continue only under documented, time-limited, publicly logged validation"
+    },
+    {
+      route: "Evidence Required",
+      colour: "info",
+      threshold: "Missing photos, LGU clearance, design documents, or hydrology notes",
+      action: "Hold payment until missing evidence is uploaded and verified"
+    }
+  ],
+  animatedFlow: [
+    "Screen all projects",
+    "Detect red flags",
+    "Check public-safety urgency",
+    "Validate emergency works",
+    "Freeze suspicious payments",
+    "Continue verified urgent works",
+    "Publish status and appeal path"
+  ]
+};
+
+const freezeVisualProjects = [
+  {
+    project: "Bulacan River Wall",
+    risk: 92,
+    urgency: 88,
+    evidence: 34,
+    redFlags: 6,
+    payment: 72,
+    decision: "Freeze",
+    reason: "High red-flag count, missing proof, high payment release",
+    colour: "danger"
+  },
+  {
+    project: "Pampanga Drainage Grid",
+    risk: 78,
+    urgency: 84,
+    evidence: 47,
+    redFlags: 5,
+    payment: 64,
+    decision: "Evidence Required",
+    reason: "Citizen complaints and incomplete after-construction proof",
+    colour: "info"
+  },
+  {
+    project: "Metro Manila Pump Upgrade",
+    risk: 44,
+    urgency: 96,
+    evidence: 81,
+    redFlags: 1,
+    payment: 58,
+    decision: "Emergency Validated Continuation",
+    reason: "Very high public-safety urgency with stronger evidence maturity",
+    colour: "success"
+  },
+  {
+    project: "Cagayan Floodway",
+    risk: 51,
+    urgency: 93,
+    evidence: 70,
+    redFlags: 2,
+    payment: 41,
+    decision: "Live Audit",
+    reason: "High basin urgency, moderate corruption signal, monitor under live audit",
+    colour: "warning"
+  },
+  {
+    project: "Iloilo Urban Drainage",
+    risk: 69,
+    urgency: 82,
+    evidence: 49,
+    redFlags: 4,
+    payment: 61,
+    decision: "Evidence Required",
+    reason: "Flow validation and drainage blockage evidence missing",
+    colour: "info"
+  }
+];
+
 const commissionOperatingModel = {
   title: "Independent Flood Control Integrity Commission",
   purpose:
@@ -4293,6 +4421,81 @@ ${name},note,connect to production backend for live data`;
                 <span>{index + 1}</span>
                 <p>{item}</p>
               </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="freezeCommandDashboard glass">
+          <div className="freezeCommandHeader">
+            <div>
+              <p className="eyebrow">Module 2 operational core</p>
+              <h2>{riskFreezeOperatingModel.title}</h2>
+              <p>{riskFreezeOperatingModel.purpose}</p>
+            </div>
+
+            <div className="freezeOrbitalBadge">
+              <div className="freezeOrbitRing one"></div>
+              <div className="freezeOrbitRing two"></div>
+              <div className="freezeOrbitCore">
+                <AlertTriangle size={30} />
+                <strong>Freeze Logic</strong>
+                <span>Risk-based, not blanket</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="freezeVisualGrid">
+            {freezeVisualProjects.map((item, index) => (
+              <motion.div
+                className={`freezeVisualCard ${item.colour}`}
+                key={item.project}
+                whileHover={{ y: -8, rotateX: 3, rotateY: -3 }}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.06 }}
+              >
+                <div className="freezeVisualTop">
+                  <span>{item.decision}</span>
+                  <b>{item.risk}</b>
+                </div>
+
+                <h3>{item.project}</h3>
+                <p>{item.reason}</p>
+
+                <div className="freezeMiniBars">
+                  <label>Risk <strong>{item.risk}</strong></label>
+                  <div className="bar"><i style={{ width: `${item.risk}%` }}></i></div>
+
+                  <label>Urgency <strong>{item.urgency}</strong></label>
+                  <div className="bar"><i style={{ width: `${item.urgency}%` }}></i></div>
+
+                  <label>Evidence <strong>{item.evidence}</strong></label>
+                  <div className="bar"><i style={{ width: `${item.evidence}%` }}></i></div>
+
+                  <label>Payment released <strong>{item.payment}%</strong></label>
+                  <div className="bar"><i style={{ width: `${item.payment}%` }}></i></div>
+                </div>
+
+                <div className="freezeRedFlagCount">
+                  <AlertTriangle size={16} />
+                  <span>{item.redFlags} red flags detected</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="freezeAnimatedFlow">
+            {riskFreezeOperatingModel.animatedFlow.map((step, index) => (
+              <motion.div
+                key={step}
+                className="freezeFlowStep"
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.05, type: "spring", stiffness: 130 }}
+              >
+                <span>{index + 1}</span>
+                <p>{step}</p>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -8339,6 +8542,64 @@ Launch field inspection, freeze payment if physical evidence is missing, and pre
                       <div key={step}>
                         <span>{index + 1}</span>
                         <p>{step}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {modalModule.id === 2 && (
+                <div className="freezeSpecialBox">
+                  <p className="eyebrow">Risk-Based Freeze Design</p>
+                  <h3>{riskFreezeOperatingModel.title}</h3>
+                  <p>{riskFreezeOperatingModel.purpose}</p>
+
+                  <div className="freezePrincipleBanner">
+                    <AlertTriangle size={22} />
+                    <div>
+                      <strong>{riskFreezeOperatingModel.principle}</strong>
+                      <span>Protect vulnerable communities while blocking suspicious payments.</span>
+                    </div>
+                  </div>
+
+                  <div className="freezeColumns">
+                    <div>
+                      <h4>Pause projects with these red flags</h4>
+                      {riskFreezeOperatingModel.redFlags.map((item) => (
+                        <div className="freezeLine dangerLine" key={item}>
+                          <AlertTriangle size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Protect urgent works only after validation</h4>
+                      {riskFreezeOperatingModel.emergencyWorks.map((item) => (
+                        <div className="freezeLine successLine" key={item}>
+                          <Waves size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Validation requirements</h4>
+                      {riskFreezeOperatingModel.validationRequirements.map((item) => (
+                        <div className="freezeLine infoLine" key={item}>
+                          <CheckCircle2 size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="freezeDecisionCards">
+                    {riskFreezeOperatingModel.decisionRoutes.map((route) => (
+                      <div className={`freezeDecisionCard ${route.colour}`} key={route.route}>
+                        <strong>{route.route}</strong>
+                        <span>{route.threshold}</span>
+                        <p>{route.action}</p>
                       </div>
                     ))}
                   </div>
