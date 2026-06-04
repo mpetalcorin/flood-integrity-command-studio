@@ -10501,3 +10501,494 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* Module 6 contractor integrity modal */
+.contractorIntegritySpecialBox {
+  margin-top: 1.4rem;
+  padding: 1.2rem;
+  border: 1px solid rgba(251, 146, 60, 0.28);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(251, 146, 60, 0.18), transparent 32%),
+    radial-gradient(circle at 85% 20%, rgba(244, 63, 94, 0.12), transparent 28%),
+    rgba(15, 23, 42, 0.42);
+}
+
+.contractorIntegrityModalTable {
+  margin-top: 1rem;
+}
+
+.contractorIntegrityModalTable h4 {
+  margin-bottom: 0.8rem;
+}
+
+.contractorIntegritySpecialBox .contractorIntegrityBands {
+  margin-top: 1rem;
+}
+
+/* Module 7: Beneficial Ownership Transparency */
+.beneficialOwnershipCoreDashboard,
+.beneficialOwnershipSpecialBox {
+  margin-top: 1.4rem;
+  padding: 1.25rem;
+  border-radius: 28px;
+  border: 1px solid rgba(132, 204, 22, 0.24);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(132, 204, 22, 0.16), transparent 30%),
+    radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.14), transparent 26%),
+    radial-gradient(circle at 45% 95%, rgba(168, 85, 247, 0.12), transparent 32%),
+    rgba(15, 23, 42, 0.46);
+  overflow: hidden;
+  position: relative;
+}
+
+.beneficialOwnershipHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.ownershipOrbitalCore {
+  min-height: 230px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  text-align: center;
+  background:
+    radial-gradient(circle, rgba(132, 204, 22, 0.26), rgba(14, 165, 233, 0.08) 52%, transparent 70%);
+}
+
+.ownershipOrbitalCore svg {
+  color: #bef264;
+  filter: drop-shadow(0 0 18px rgba(132, 204, 22, 0.6));
+  z-index: 3;
+}
+
+.ownershipOrbitalCore strong,
+.ownershipOrbitalCore span {
+  position: absolute;
+  z-index: 4;
+}
+
+.ownershipOrbitalCore strong {
+  bottom: 72px;
+  font-size: 1.05rem;
+}
+
+.ownershipOrbitalCore span {
+  bottom: 48px;
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+.ownershipOrbit {
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(190, 242, 100, 0.32);
+  animation: ownershipSpin 12s linear infinite;
+}
+
+.ownershipOrbit.orbitB {
+  inset: 48px;
+  border-color: rgba(34, 211, 238, 0.3);
+  animation-duration: 9s;
+  animation-direction: reverse;
+}
+
+.ownershipOrbit.orbitC {
+  inset: 75px;
+  border-color: rgba(168, 85, 247, 0.28);
+  animation-duration: 6s;
+}
+
+.ownershipOrbit::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  top: 8%;
+  left: 50%;
+  border-radius: 50%;
+  background: #bef264;
+  box-shadow: 0 0 18px rgba(190, 242, 100, 0.9);
+}
+
+@keyframes ownershipSpin {
+  to { transform: rotate(360deg); }
+}
+
+.ownershipPublicRule {
+  margin: 1.1rem 0;
+  padding: 1rem;
+  border-radius: 20px;
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  border: 1px solid rgba(190, 242, 100, 0.25);
+  background: rgba(132, 204, 22, 0.09);
+}
+
+.ownershipPublicRule svg {
+  color: #bef264;
+  flex: 0 0 auto;
+}
+
+.ownershipRiskCardGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.ownershipRiskCard {
+  min-height: 225px;
+  padding: 1rem;
+  border-radius: 22px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background:
+    linear-gradient(145deg, rgba(15, 23, 42, 0.82), rgba(30, 41, 59, 0.44));
+  transform-style: preserve-3d;
+}
+
+.ownershipRiskCard::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  opacity: 0.22;
+  background: conic-gradient(from 90deg, transparent, rgba(255,255,255,0.38), transparent);
+  animation: ownershipCardSweep 7s linear infinite;
+}
+
+@keyframes ownershipCardSweep {
+  to { transform: rotate(360deg); }
+}
+
+.ownershipRiskCard > * {
+  position: relative;
+  z-index: 2;
+}
+
+.ownershipRiskCard.danger {
+  border-color: rgba(251, 113, 133, 0.34);
+  box-shadow: 0 18px 60px rgba(244, 63, 94, 0.13);
+}
+
+.ownershipRiskCard.warning {
+  border-color: rgba(245, 158, 11, 0.34);
+  box-shadow: 0 18px 60px rgba(245, 158, 11, 0.10);
+}
+
+.ownershipRiskCard.info {
+  border-color: rgba(34, 211, 238, 0.34);
+  box-shadow: 0 18px 60px rgba(34, 211, 238, 0.10);
+}
+
+.ownershipRiskTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.7rem;
+  align-items: flex-start;
+  margin-bottom: 0.7rem;
+}
+
+.ownershipRiskTop span {
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.ownershipRiskTop b {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: #f8fafc;
+}
+
+.ownershipSignalBox,
+.ownershipActionBox {
+  margin-top: 0.8rem;
+  padding: 0.75rem;
+  border-radius: 16px;
+  background: rgba(2, 6, 23, 0.32);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.ownershipSignalBox strong,
+.ownershipActionBox strong {
+  display: block;
+  color: #bef264;
+  margin-bottom: 0.25rem;
+}
+
+.ownershipSignalBox span,
+.ownershipActionBox span {
+  font-size: 0.84rem;
+  opacity: 0.86;
+}
+
+.ownershipVisualGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.55fr);
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+.ownershipNetworkStage {
+  min-height: 520px;
+  border-radius: 26px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(132, 204, 22, 0.14), transparent 26%),
+    radial-gradient(circle at 70% 60%, rgba(34, 211, 238, 0.13), transparent 30%),
+    linear-gradient(145deg, rgba(2, 6, 23, 0.74), rgba(15, 23, 42, 0.6));
+}
+
+.ownershipGlow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  filter: blur(42px);
+  opacity: 0.35;
+  animation: ownershipFloat 9s ease-in-out infinite;
+}
+
+.ownershipGlow.glowOne {
+  background: #84cc16;
+  left: 5%;
+  top: 8%;
+}
+
+.ownershipGlow.glowTwo {
+  background: #22d3ee;
+  right: 8%;
+  top: 18%;
+  animation-delay: -2s;
+}
+
+.ownershipGlow.glowThree {
+  background: #a855f7;
+  left: 38%;
+  bottom: 4%;
+  animation-delay: -4s;
+}
+
+@keyframes ownershipFloat {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(18px,-16px,0) scale(1.12); }
+}
+
+.ownershipSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.ownershipSvg line {
+  stroke-width: 0.45;
+  vector-effect: non-scaling-stroke;
+}
+
+.ownershipEdgeHigh {
+  stroke: rgba(251, 113, 133, 0.92);
+  filter: drop-shadow(0 0 6px rgba(251, 113, 133, 0.8));
+}
+
+.ownershipEdgeMed {
+  stroke: rgba(245, 158, 11, 0.88);
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.7));
+}
+
+.ownershipEdgeLow {
+  stroke: rgba(34, 211, 238, 0.75);
+}
+
+.ownershipEdgeLabel {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  background: rgba(2, 6, 23, 0.72);
+  border: 1px solid rgba(255,255,255,0.13);
+  color: #e2e8f0;
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+.ownershipNetworkNode {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  width: 122px;
+  min-height: 82px;
+  border-radius: 20px;
+  padding: 0.6rem;
+  display: grid;
+  gap: 0.18rem;
+  align-content: center;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.28);
+}
+
+.ownershipNetworkNode strong {
+  font-size: 0.78rem;
+  line-height: 1.1;
+}
+
+.ownershipNetworkNode span {
+  font-size: 0.66rem;
+  opacity: 0.72;
+}
+
+.ownershipNetworkNode b {
+  margin: 0.2rem auto 0;
+  width: 34px;
+  height: 24px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,0.1);
+}
+
+.ownershipNetworkNode.danger {
+  box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.25), 0 18px 60px rgba(244, 63, 94, 0.2);
+}
+
+.ownershipNetworkNode.warning {
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25), 0 18px 60px rgba(245, 158, 11, 0.16);
+}
+
+.ownershipNetworkNode.info {
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25), 0 18px 60px rgba(34, 211, 238, 0.14);
+}
+
+.ownershipDecisionPanel {
+  padding: 1rem;
+  border-radius: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(2, 6, 23, 0.28);
+}
+
+.ownershipDecisionPanel h3 {
+  margin-bottom: 0.8rem;
+}
+
+.ownershipDecisionRoute {
+  padding: 0.9rem;
+  border-radius: 18px;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(255,255,255,0.13);
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.ownershipDecisionRoute strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.ownershipDecisionRoute span {
+  display: block;
+  font-size: 0.82rem;
+  opacity: 0.74;
+  margin-bottom: 0.35rem;
+}
+
+.ownershipDecisionRoute.success { border-color: rgba(34, 197, 94, 0.36); }
+.ownershipDecisionRoute.info { border-color: rgba(34, 211, 238, 0.36); }
+.ownershipDecisionRoute.warning { border-color: rgba(245, 158, 11, 0.36); }
+.ownershipDecisionRoute.danger { border-color: rgba(251, 113, 133, 0.36); }
+
+.ownershipScoreTable {
+  margin-top: 1.1rem;
+}
+
+.ownershipFlow {
+  margin-top: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(90px, 1fr));
+  gap: 0.7rem;
+}
+
+.ownershipFlowStep {
+  min-height: 100px;
+  border-radius: 18px;
+  padding: 0.75rem;
+  border: 1px solid rgba(132, 204, 22, 0.2);
+  background:
+    linear-gradient(145deg, rgba(132, 204, 22, 0.12), rgba(15, 23, 42, 0.34));
+}
+
+.ownershipFlowStep span {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.5rem;
+  background: rgba(132, 204, 22, 0.22);
+  color: #d9f99d;
+  font-weight: 800;
+}
+
+.ownershipFlowStep p {
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.modalOwnershipRiskGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 1rem 0;
+}
+
+.modalOwnershipRiskGrid .ownershipRiskCard {
+  min-height: 150px;
+}
+
+@media (max-width: 1200px) {
+  .ownershipRiskCardGrid,
+  .modalOwnershipRiskGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ownershipVisualGrid,
+  .beneficialOwnershipHeader {
+    grid-template-columns: 1fr;
+  }
+
+  .ownershipFlow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .ownershipRiskCardGrid,
+  .modalOwnershipRiskGrid,
+  .ownershipFlow {
+    grid-template-columns: 1fr;
+  }
+
+  .ownershipNetworkStage {
+    min-height: 680px;
+  }
+
+  .ownershipNetworkNode {
+    width: 106px;
+  }
+}

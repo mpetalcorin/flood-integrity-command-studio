@@ -4267,6 +4267,203 @@ const contractorIntegrityScorecards = [
 ];
 
 
+const beneficialOwnershipOperatingModel = {
+  title: "Beneficial Ownership Transparency System",
+  principle:
+    "No beneficial ownership disclosure, no public works contract.",
+  purpose:
+    "This module makes the real owners of construction firms visible before public money is awarded. It helps expose dummy corporations, relatives of politicians, layered subcontractors, newly created firms, recycled companies, shared addresses, and hidden control networks that can conceal corruption.",
+  publicRule:
+    "The public should know who truly owns each construction firm.",
+  hiddenRiskTypes: [
+    "Dummy corporations.",
+    "Relatives of politicians.",
+    "Layered subcontractors.",
+    "Newly created firms.",
+    "Recycled companies with different names."
+  ],
+  requiredDisclosures: [
+    "Ultimate beneficial owner name and declaration.",
+    "Directors, officers, incorporators, and authorised representatives.",
+    "Parent companies, affiliates, joint ventures, and subcontractors.",
+    "Shared addresses, shared directors, phone numbers, and email domains.",
+    "Politically exposed person and conflict-of-interest declaration.",
+    "Recent company formation, name change, merger, or ownership transfer.",
+    "Previous blacklisting, adverse COA findings, or unresolved legal cases.",
+    "Public certification that disclosure is complete before bidding."
+  ],
+  decisionRoutes: [
+    {
+      route: "Eligible to bid",
+      threshold: "Complete ownership disclosure, low conflict signal, clean subcontractor chain.",
+      action: "Allow bidding with normal audit controls.",
+      colour: "success"
+    },
+    {
+      route: "Enhanced disclosure required",
+      threshold: "Partial disclosure, related companies, or moderate subcontractor opacity.",
+      action: "Require full ownership documents before award or payment.",
+      colour: "info"
+    },
+    {
+      route: "Conflict review",
+      threshold: "Political exposure, shared address cluster, or unusually concentrated awards.",
+      action: "Route to independent procurement and ethics review.",
+      colour: "warning"
+    },
+    {
+      route: "Block contract",
+      threshold: "No beneficial ownership disclosure, dummy-company signal, recycled firm, or unresolved conflict.",
+      action: "Block bidding or award until disclosure is verified and conflicts are cleared.",
+      colour: "danger"
+    }
+  ],
+  investigationFlow: [
+    "Collect ownership declaration",
+    "Match directors and incorporators",
+    "Map parent firms and subcontractors",
+    "Check newly created or renamed companies",
+    "Detect shared addresses and related entities",
+    "Screen political exposure and relatives",
+    "Connect COA, legal, and blacklisting history",
+    "Publish disclosure score",
+    "Approve, review, restrict, or block bidding"
+  ],
+  dashboardOutput:
+    "A public ownership dashboard should show contractor, declared owner, ultimate beneficial owner, disclosure score, related firms, subcontractors, shared-address signals, political-exposure flags, conflict status, and bidding eligibility."
+};
+
+const beneficialOwnershipRiskCards = [
+  {
+    label: "Dummy corporations",
+    risk: 92,
+    description: "A company may appear independent while being controlled by hidden actors.",
+    signal: "Thin operating history, nominee directors, weak capital, repeated awards.",
+    action: "Require ultimate beneficial owner declaration and capacity proof.",
+    colour: "danger"
+  },
+  {
+    label: "Relatives of politicians",
+    risk: 88,
+    description: "Contracts may be routed through family-linked or politically connected firms.",
+    signal: "Shared surnames, adviser links, campaign-linked entities, local concentration.",
+    action: "Open conflict-of-interest and politically exposed person review.",
+    colour: "danger"
+  },
+  {
+    label: "Layered subcontractors",
+    risk: 81,
+    description: "A clean prime contractor may hide risky delivery through opaque subcontractors.",
+    signal: "Unpublished subcontractor chain, repeated subcontracting, related-party works.",
+    action: "Publish subcontractor chain before payment release.",
+    colour: "warning"
+  },
+  {
+    label: "Newly created firms",
+    risk: 77,
+    description: "New companies may receive large awards without proven delivery capacity.",
+    signal: "Recent incorporation, low asset base, sudden large public works award.",
+    action: "Require capacity, equipment, staffing, and financing validation.",
+    colour: "warning"
+  },
+  {
+    label: "Recycled companies",
+    risk: 84,
+    description: "A blacklisted or tainted firm may return using a new name or related shell.",
+    signal: "Same address, same directors, similar owners, renamed entity, same equipment.",
+    action: "Run entity-resolution and blacklist-continuity screening.",
+    colour: "danger"
+  }
+];
+
+const beneficialOwnershipNetworkNodes = [
+  { id: "owner-hidden", label: "Undisclosed Owner", type: "Hidden owner", risk: 94, x: 50, y: 12 },
+  { id: "relative", label: "Political Relative", type: "PEP signal", risk: 88, x: 22, y: 28 },
+  { id: "shell-a", label: "Shell Firm A", type: "Dummy corporation", risk: 91, x: 38, y: 42 },
+  { id: "northdelta", label: "NorthDelta Builders", type: "Contractor", risk: 92, x: 59, y: 43 },
+  { id: "sub-a", label: "Layered Subcontractor", type: "Subcontractor", risk: 81, x: 78, y: 28 },
+  { id: "shared-address", label: "Shared Address 01", type: "Address cluster", risk: 80, x: 28, y: 66 },
+  { id: "recycled", label: "Recycled Company", type: "Renamed firm", risk: 84, x: 58, y: 72 },
+  { id: "project", label: "Flood-Control Award", type: "Public works contract", risk: 89, x: 78, y: 62 }
+];
+
+const beneficialOwnershipNetworkEdges = [
+  ["owner-hidden", "shell-a", "hidden control", 94],
+  ["relative", "shell-a", "possible political link", 88],
+  ["shell-a", "northdelta", "beneficial control", 91],
+  ["northdelta", "sub-a", "subcontracts", 81],
+  ["northdelta", "project", "wins contract", 89],
+  ["shared-address", "shell-a", "same address", 80],
+  ["shared-address", "recycled", "same address", 78],
+  ["recycled", "project", "re-entry risk", 84],
+  ["sub-a", "project", "delivery layer", 76]
+];
+
+const beneficialOwnershipScorecards = [
+  {
+    contractor: "NorthDelta Builders",
+    declaredOwner: "Incomplete",
+    ultimateOwner: "Undisclosed",
+    disclosure: 28,
+    related: 6,
+    subcontractors: 4,
+    pep: "High",
+    recycled: "Medium",
+    decision: "Block contract pending disclosure",
+    colour: "danger"
+  },
+  {
+    contractor: "Prime Dike Corp",
+    declaredOwner: "Partial",
+    ultimateOwner: "Partially disclosed",
+    disclosure: 44,
+    related: 4,
+    subcontractors: 3,
+    pep: "Medium",
+    recycled: "Low",
+    decision: "Conflict review",
+    colour: "warning"
+  },
+  {
+    contractor: "Visayas BuildPro",
+    declaredOwner: "Partial",
+    ultimateOwner: "Partially disclosed",
+    disclosure: 58,
+    related: 5,
+    subcontractors: 2,
+    pep: "Medium",
+    recycled: "Medium",
+    decision: "Enhanced disclosure required",
+    colour: "info"
+  },
+  {
+    contractor: "CoastalShield Inc",
+    declaredOwner: "Partial",
+    ultimateOwner: "Partially disclosed",
+    disclosure: 51,
+    related: 3,
+    subcontractors: 4,
+    pep: "Medium",
+    recycled: "Medium",
+    decision: "Enhanced disclosure required",
+    colour: "info"
+  },
+  {
+    contractor: "UrbanFlow Systems",
+    declaredOwner: "Complete",
+    ultimateOwner: "Fully disclosed",
+    disclosure: 90,
+    related: 1,
+    subcontractors: 1,
+    pep: "Low",
+    recycled: "Low",
+    decision: "Eligible to bid",
+    colour: "success"
+  }
+];
+
+
+
 function App() {
   const [activeModule, setActiveModule] = useState(reformModules[0]);
   const [selectedProject, setSelectedProject] = useState(projectData[0]);
@@ -4696,10 +4893,10 @@ Recommended next steps:
       ].join("\\n");
     } else if (name.includes("Contractor")) {
       content = [
-        "name,wins,budget,integrity,variation,ownership,quality,action",
+        "name,wins,budget,integrity,variation,ownership,quality,recommended_action",
         ...contractors.map(
           (c) =>
-            `${c.name},${c.wins},${c.budget},${c.integrity},${c.variation},${c.ownership},${c.quality},${c.action}`
+            `${c.name},${c.wins},${c.budget},${c.integrity},${c.variation},${c.ownership},${c.quality},"${c.action}"`
         )
       ].join("\\n");
     } else if (name.includes("Recovery")) {
@@ -5545,6 +5742,243 @@ ${name},note,connect to production backend for live data`;
           </div>
         </div>
 
+
+        <div className="beneficialOwnershipCoreDashboard glass">
+          <div className="beneficialOwnershipHeader">
+            <div>
+              <p className="eyebrow">Module 7 ownership transparency engine</p>
+              <h2>{beneficialOwnershipOperatingModel.title}</h2>
+              <p>{beneficialOwnershipOperatingModel.purpose}</p>
+            </div>
+
+            <div className="ownershipOrbitalCore">
+              <div className="ownershipOrbit orbitA"></div>
+              <div className="ownershipOrbit orbitB"></div>
+              <div className="ownershipOrbit orbitC"></div>
+              <Network size={34} />
+              <strong>True Owner</strong>
+              <span>Visible before contract</span>
+            </div>
+          </div>
+
+          <div className="ownershipPublicRule">
+            <ShieldCheck size={22} />
+            <p>
+              <strong>{beneficialOwnershipOperatingModel.principle}</strong> The public should know who truly owns
+              each construction firm before any public works contract is awarded.
+            </p>
+          </div>
+
+          <div className="ownershipRiskCardGrid">
+            {beneficialOwnershipRiskCards.map((item, index) => (
+              <motion.div
+                className={`ownershipRiskCard ${item.colour}`}
+                key={item.label}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -8, rotateX: 3, rotateY: -3 }}
+                transition={{ delay: index * 0.06 }}
+              >
+                <div className="ownershipRiskTop">
+                  <span>{item.label}</span>
+                  <b>{item.risk}</b>
+                </div>
+                <p>{item.description}</p>
+                <div className="ownershipSignalBox">
+                  <strong>Signal</strong>
+                  <span>{item.signal}</span>
+                </div>
+                <div className="ownershipActionBox">
+                  <strong>Action</strong>
+                  <span>{item.action}</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="ownershipVisualGrid">
+            <div className="ownershipNetworkStage">
+              <div className="ownershipGlow glowOne"></div>
+              <div className="ownershipGlow glowTwo"></div>
+              <div className="ownershipGlow glowThree"></div>
+
+              <svg className="ownershipSvg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                {beneficialOwnershipNetworkEdges.map(([fromId, toId, relation, risk]) => {
+                  const from = beneficialOwnershipNetworkNodes.find((n) => n.id === fromId);
+                  const to = beneficialOwnershipNetworkNodes.find((n) => n.id === toId);
+                  if (!from || !to) return null;
+
+                  return (
+                    <motion.line
+                      key={`${fromId}-${toId}`}
+                      x1={from.x}
+                      y1={from.y}
+                      x2={to.x}
+                      y2={to.y}
+                      className={risk >= 85 ? "ownershipEdgeHigh" : risk >= 75 ? "ownershipEdgeMed" : "ownershipEdgeLow"}
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      whileInView={{ pathLength: 1, opacity: 0.8 }}
+                      transition={{ duration: 1.2, delay: risk / 350 }}
+                    />
+                  );
+                })}
+              </svg>
+
+              {beneficialOwnershipNetworkEdges.map(([fromId, toId, relation], index) => {
+                const from = beneficialOwnershipNetworkNodes.find((n) => n.id === fromId);
+                const to = beneficialOwnershipNetworkNodes.find((n) => n.id === toId);
+                if (!from || !to) return null;
+                const x = (from.x + to.x) / 2;
+                const y = (from.y + to.y) / 2;
+
+                return (
+                  <motion.div
+                    className="ownershipEdgeLabel"
+                    key={`${fromId}-${toId}-${relation}`}
+                    style={{ left: `${x}%`, top: `${y}%` }}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.35 + index * 0.05 }}
+                  >
+                    {relation}
+                  </motion.div>
+                );
+              })}
+
+              {beneficialOwnershipNetworkNodes.map((node, index) => (
+                <motion.div
+                  key={node.id}
+                  className={`ownershipNetworkNode ${node.risk >= 88 ? "danger" : node.risk >= 75 ? "warning" : "info"}`}
+                  style={{ left: `${node.x}%`, top: `${node.y}%` }}
+                  initial={{ opacity: 0, scale: 0.35 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  whileHover={{ scale: 1.12 }}
+                  transition={{ delay: index * 0.06, type: "spring", stiffness: 120 }}
+                  title={`${node.type}: risk ${node.risk}`}
+                >
+                  <strong>{node.label}</strong>
+                  <span>{node.type}</span>
+                  <b>{node.risk}</b>
+                </motion.div>
+              ))}
+            </div>
+
+            <div className="ownershipDecisionPanel">
+              <h3>Disclosure decision routes</h3>
+              {beneficialOwnershipOperatingModel.decisionRoutes.map((route) => (
+                <div className={`ownershipDecisionRoute ${route.colour}`} key={route.route}>
+                  <strong>{route.route}</strong>
+                  <span>{route.threshold}</span>
+                  <p>{route.action}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="ownershipScoreTable">
+            <h3>Public ownership scorecards</h3>
+            <div className="recommendationTable">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Contractor</th>
+                    <th>Ultimate owner</th>
+                    <th>Disclosure</th>
+                    <th>Related firms</th>
+                    <th>Subcontractors</th>
+                    <th>PEP signal</th>
+                    <th>Decision</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {beneficialOwnershipScorecards.map((item) => (
+                    <tr key={item.contractor}>
+                      <td>{item.contractor}</td>
+                      <td>{item.ultimateOwner}</td>
+                      <td>
+                        <div className="courtReadyMini">
+                          <b>{item.disclosure}%</b>
+                          <div className="bar"><i style={{ width: `${item.disclosure}%` }}></i></div>
+                        </div>
+                      </td>
+                      <td>{item.related}</td>
+                      <td>{item.subcontractors}</td>
+                      <td>
+                        <span className={`pill ${item.pep === "High" ? "danger" : item.pep === "Medium" ? "warning" : "success"}`}>
+                          {item.pep}
+                        </span>
+                      </td>
+                      <td>{item.decision}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="ownershipFlow">
+            {beneficialOwnershipOperatingModel.investigationFlow.map((step, index) => (
+              <motion.div
+                className="ownershipFlowStep"
+                key={step}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.04, type: "spring", stiffness: 130 }}
+              >
+                <span>{index + 1}</span>
+                <p>{step}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="forensicActions">
+            <button onClick={() => scrollToSection("#ownership")}>
+              <Network size={16} />
+              Open ownership engine
+            </button>
+
+            <button onClick={() => scrollToSection("#contractors")}>
+              <Building2 size={16} />
+              Open contractor registry
+            </button>
+
+            <button onClick={() => launchWorkflow("brief", selectedProject)}>
+              <FileText size={16} />
+              Generate ownership briefing
+            </button>
+
+            <button
+              onClick={() => {
+                const content = `Beneficial Ownership Transparency Memo
+
+Principle:
+${beneficialOwnershipOperatingModel.principle}
+
+Purpose:
+${beneficialOwnershipOperatingModel.purpose}
+
+Hidden corruption risks:
+${beneficialOwnershipOperatingModel.hiddenRiskTypes.map((x) => `- ${x}`).join("\\n")}
+
+Required disclosures:
+${beneficialOwnershipOperatingModel.requiredDisclosures.map((x) => `- ${x}`).join("\\n")}
+
+Scorecards:
+${beneficialOwnershipScorecards.map((x) => `- ${x.contractor}: disclosure ${x.disclosure}%, owner ${x.ultimateOwner}, PEP ${x.pep}, decision: ${x.decision}`).join("\\n")}
+
+Recommendation:
+Do not award public works contracts to firms without verified beneficial ownership disclosure. Route dummy corporations, political-relative links, layered subcontractors, newly created firms, and recycled-company signals to independent conflict review.
+`;
+                downloadTextFile("beneficial_ownership_transparency_memo.txt", content);
+                setLastExport("Beneficial ownership memo downloaded");
+              }}
+            >
+              <Download size={16} />
+              Download ownership memo
+            </button>
+          </div>
+        </div>
+
         <div className="blueprintGrid">
           {reformBlueprint.map((item) => (
             <motion.div className="blueprintCard glass" key={item.id} whileHover={{ y: -6 }}>
@@ -6322,10 +6756,10 @@ Use the 3D observatory to identify regional risk towers, connect them to procure
           </div>
 
           <div className="heatStatsGrid">
-            {heatmapPulseStats.map(([value, label, detail]) => (
+            {heatmapPulseStats.map(([label, value, detail]) => (
               <div key={label}>
-                <strong>{label}</strong>
-                <span>{value}</span>
+                <strong>{value}</strong>
+                <span>{label}</span>
                 <p>{detail}</p>
               </div>
             ))}
@@ -9806,6 +10240,172 @@ Launch field inspection, freeze payment if physical evidence is missing, and pre
                         <p>{route.action}</p>
                       </div>
                     ))}
+                  </div>
+                </div>
+              )}
+
+
+              {modalModule.id === 6 && (
+                <div className="contractorIntegritySpecialBox">
+                  <p className="eyebrow">Contractor Integrity Scoring Design</p>
+                  <h3>{contractorIntegrityOperatingModel.title}</h3>
+                  <p>{contractorIntegrityOperatingModel.purpose}</p>
+
+                  <div className="contractorIntegrityPrinciple">
+                    <Siren size={21} />
+                    <p>{contractorIntegrityOperatingModel.principle}</p>
+                  </div>
+
+                  <div className="technicalBudgetColumns">
+                    <div>
+                      <h4>Public scoring criteria</h4>
+                      {contractorIntegrityOperatingModel.scoringCriteria.map((item) => (
+                        <div className="technicalBudgetLine" key={item}>
+                          <CheckCircle2 size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Enforcement rules</h4>
+                      {contractorIntegrityOperatingModel.enforcementRules.map((item) => (
+                        <div className="technicalBudgetLine dangerTechnicalBudgetLine" key={item}>
+                          <AlertTriangle size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Scoring flow</h4>
+                      {contractorIntegrityOperatingModel.scoringFlow.map((item, index) => (
+                        <div className="technicalBudgetFlowMini" key={item}>
+                          <span>{index + 1}</span>
+                          <p>{item}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="contractorIntegrityBands">
+                    {contractorIntegrityOperatingModel.scoreBands.map((band) => (
+                      <div className={`contractorBand ${band.colour}`} key={band.band}>
+                        <strong>{band.band}</strong>
+                        <span>{band.label}</span>
+                        <p>{band.action}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="contractorIntegrityModalTable">
+                    <h4>Example contractor scorecards</h4>
+                    <div className="recommendationTable">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Contractor</th>
+                            <th>Score</th>
+                            <th>Decision</th>
+                            <th>Ownership</th>
+                            <th>Quality</th>
+                            <th>Safety</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {contractorIntegrityScorecards.map((item) => (
+                            <tr key={item.contractor}>
+                              <td>{item.contractor}</td>
+                              <td>
+                                <span className={`pill ${item.colour}`}>{item.score}</span>
+                              </td>
+                              <td>{item.decision}</td>
+                              <td>{item.ownership}</td>
+                              <td>{item.quality}</td>
+                              <td>{item.safety}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div className="geoProofRiskNote">
+                    <AlertTriangle size={18} />
+                    <p>{contractorIntegrityOperatingModel.sourceNote}</p>
+                  </div>
+                </div>
+              )}
+
+
+              {modalModule.id === 7 && (
+                <div className="beneficialOwnershipSpecialBox">
+                  <p className="eyebrow">Beneficial Ownership Transparency Design</p>
+                  <h3>{beneficialOwnershipOperatingModel.title}</h3>
+                  <p>{beneficialOwnershipOperatingModel.purpose}</p>
+
+                  <div className="ownershipPublicRule">
+                    <Network size={22} />
+                    <p><strong>{beneficialOwnershipOperatingModel.principle}</strong> {beneficialOwnershipOperatingModel.publicRule}</p>
+                  </div>
+
+                  <div className="technicalBudgetColumns">
+                    <div>
+                      <h4>Hidden corruption risks</h4>
+                      {beneficialOwnershipOperatingModel.hiddenRiskTypes.map((item) => (
+                        <div className="technicalBudgetLine dangerTechnicalBudgetLine" key={item}>
+                          <AlertTriangle size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Required disclosures</h4>
+                      {beneficialOwnershipOperatingModel.requiredDisclosures.map((item) => (
+                        <div className="technicalBudgetLine" key={item}>
+                          <CheckCircle2 size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Investigation flow</h4>
+                      {beneficialOwnershipOperatingModel.investigationFlow.map((item, index) => (
+                        <div className="technicalBudgetFlowMini" key={item}>
+                          <span>{index + 1}</span>
+                          <p>{item}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="ownershipRiskCardGrid modalOwnershipRiskGrid">
+                    {beneficialOwnershipRiskCards.map((item) => (
+                      <div className={`ownershipRiskCard ${item.colour}`} key={item.label}>
+                        <div className="ownershipRiskTop">
+                          <span>{item.label}</span>
+                          <b>{item.risk}</b>
+                        </div>
+                        <p>{item.action}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="technicalBudgetDecisionCards">
+                    {beneficialOwnershipOperatingModel.decisionRoutes.map((route) => (
+                      <div className={`technicalBudgetDecisionCard ${route.colour}`} key={route.route}>
+                        <strong>{route.route}</strong>
+                        <span>{route.threshold}</span>
+                        <p>{route.action}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="geoProofRiskNote">
+                    <AlertTriangle size={18} />
+                    <p>{beneficialOwnershipOperatingModel.dashboardOutput}</p>
                   </div>
                 </div>
               )}
