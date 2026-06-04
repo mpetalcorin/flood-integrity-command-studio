@@ -4059,6 +4059,399 @@ const realisticMapProjects = [
 
 
 
+
+const hundredDayOperatingModel = {
+  title: "Practical 100-Day Action Plan",
+  principle:
+    "The first 100 days should move the country from outrage to operational control.",
+  purpose:
+    "This module turns flood-control reform into a time-bound execution system. It assigns clear actions to each 15-day window, links every action to data, audit, engineering, legal, procurement, whistleblower, and budget workflows, and makes progress visible through a public Gantt-style command dashboard.",
+  mission:
+    "Publish the data, rank the risk, inspect the worst cases, freeze suspicious payments, recover public money, expose ownership, protect whistleblowers, blacklist repeat offenders, and redesign the next budget.",
+  phases: [
+    {
+      phase: "Days 1-15",
+      title: "Publish all projects",
+      start: 1,
+      end: 15,
+      progress: 86,
+      risk: 74,
+      owner: "National executive, DPWH, COA, open-data team",
+      action:
+        "Publish all flood-control projects from 2016 to 2026 in one searchable public database.",
+      deliverables: [
+        "National project registry",
+        "Project ID for every flood-control item",
+        "GPS coordinates",
+        "Contractor and contract amount",
+        "Funding year and implementing office",
+        "Initial public dashboard"
+      ],
+      blockers: [
+        "Missing records",
+        "Inconsistent project names",
+        "Unclear coordinates",
+        "Paper-only documents"
+      ],
+      workflow: "export",
+      section: "#registry",
+      colour: "cyan"
+    },
+    {
+      phase: "Days 16-30",
+      title: "Rank corruption and flood-risk importance",
+      start: 16,
+      end: 30,
+      progress: 72,
+      risk: 81,
+      owner: "Data scientists, COA auditors, hydrologists, engineers",
+      action:
+        "Rank all projects by corruption risk and flood-risk importance.",
+      deliverables: [
+        "Corruption risk score",
+        "Flood-risk urgency score",
+        "Evidence maturity score",
+        "Contractor integrity score",
+        "Inspection priority list",
+        "Public methodology note"
+      ],
+      blockers: [
+        "Incomplete procurement fields",
+        "Weak hazard data",
+        "No beneficial ownership disclosure",
+        "Unvalidated payment history"
+      ],
+      workflow: "brief",
+      section: "#analytics",
+      colour: "violet"
+    },
+    {
+      phase: "Days 31-45",
+      title: "Inspect top 500 highest-risk projects",
+      start: 31,
+      end: 45,
+      progress: 58,
+      risk: 88,
+      owner: "Engineers, drone teams, satellite analysts, COA field teams, LGUs",
+      action:
+        "Inspect the top 500 highest-risk projects using engineers, drones, satellite images, and COA teams.",
+      deliverables: [
+        "Inspection mission orders",
+        "Drone and satellite evidence",
+        "Material testing queue",
+        "Geotagged before-during-after proof",
+        "BOQ versus actual-work comparison",
+        "Inspection findings dashboard"
+      ],
+      blockers: [
+        "Field access constraints",
+        "Weather and typhoon disruption",
+        "Poor location records",
+        "Potential intimidation of inspectors"
+      ],
+      workflow: "inspect",
+      section: "#forensics",
+      colour: "orange"
+    },
+    {
+      phase: "Days 46-60",
+      title: "Freeze suspicious payments and file recovery cases",
+      start: 46,
+      end: 60,
+      progress: 46,
+      risk: 92,
+      owner: "COA, DPWH leadership, Ombudsman pathway, recovery lawyers, AML and tax teams",
+      action:
+        "Freeze payments to suspicious contractors and file initial recovery cases.",
+      deliverables: [
+        "Payment freeze list",
+        "Contractor bond review",
+        "Initial civil recovery cases",
+        "Asset trace requests",
+        "Administrative referral files",
+        "Public payment-control update"
+      ],
+      blockers: [
+        "Legal resistance",
+        "Incomplete evidence chain",
+        "Asset movement before freeze",
+        "Political pressure"
+      ],
+      workflow: "recover",
+      section: "#warroom",
+      colour: "rose"
+    },
+    {
+      phase: "Days 61-75",
+      title: "Publish ownership, blacklist repeat offenders, protect whistleblowers",
+      start: 61,
+      end: 75,
+      progress: 39,
+      risk: 86,
+      owner: "Procurement agency, ownership analysts, witness protection team, civil society observers",
+      action:
+        "Publish contractor ownership, blacklist repeat offenders, and protect whistleblowers.",
+      deliverables: [
+        "Beneficial ownership registry",
+        "Blacklisting review queue",
+        "Suspension recommendations",
+        "Anonymous reporting protection",
+        "Complaint outcome tracker",
+        "Retaliation-response pathway"
+      ],
+      blockers: [
+        "Hidden beneficial ownership",
+        "Layered subcontractors",
+        "Threats against engineers or citizens",
+        "Weak blacklisting procedure"
+      ],
+      workflow: "whistleblower",
+      section: "#ownership",
+      colour: "amber"
+    },
+    {
+      phase: "Days 76-100",
+      title: "Redesign the 2027 budget",
+      start: 76,
+      end: 100,
+      progress: 31,
+      risk: 79,
+      owner: "Budget agency, technical board, hydrologists, COA, open-contracting team",
+      action:
+        "Redesign the 2027 flood-control budget using risk modelling, open contracting, and independent technical review.",
+      deliverables: [
+        "Risk-based 2027 allocation model",
+        "Rejected political insertions list",
+        "Maintenance-first funding line",
+        "Open contracting data standard",
+        "Independent technical review rule",
+        "Final 100-day reform package"
+      ],
+      blockers: [
+        "Political insertion pressure",
+        "Weak technical justification",
+        "Budget-cycle deadlines",
+        "No maintenance-cost data"
+      ],
+      workflow: "brief",
+      section: "#budgetsim",
+      colour: "green"
+    }
+  ],
+  commandMetrics: [
+    { metric: "Data publication", current: 86, target: 100 },
+    { metric: "Risk ranking", current: 72, target: 100 },
+    { metric: "Top-500 inspection", current: 58, target: 100 },
+    { metric: "Payment freezes", current: 46, target: 100 },
+    { metric: "Ownership disclosure", current: 39, target: 100 },
+    { metric: "2027 budget redesign", current: 31, target: 100 }
+  ],
+  riskControls: [
+    {
+      control: "Public transparency lock",
+      purpose: "Prevent records from disappearing once the registry is published.",
+      trigger: "Missing, altered, duplicated, or vague project records.",
+      action: "Archive documents and publish version history."
+    },
+    {
+      control: "Evidence-gated payment",
+      purpose: "Stop payment based only on paperwork.",
+      trigger: "Payment progress exceeds physical evidence maturity.",
+      action: "Freeze milestone payment until inspection is complete."
+    },
+    {
+      control: "Independent engineering challenge",
+      purpose: "Separate technical judgement from local political pressure.",
+      trigger: "High-value project, weak hydrology, or public complaint cluster.",
+      action: "Send to national technical board."
+    },
+    {
+      control: "Contractor suspension gate",
+      purpose: "Stop repeat red-flag contractors from winning more contracts.",
+      trigger: "Low integrity score, unresolved COA findings, or blacklisting history.",
+      action: "Suspend from bidding pending due-process review."
+    },
+    {
+      control: "Asset recovery escalation",
+      purpose: "Recover money, not only punish individuals.",
+      trigger: "Ghost, overpriced, unfinished, defective, or overpaid project.",
+      action: "Freeze assets, seize bonds, file civil recovery action."
+    },
+    {
+      control: "Whistleblower protection trigger",
+      purpose: "Protect engineers, COA staff, LGU officers, and citizens.",
+      trigger: "Threat, retaliation risk, or sensitive insider evidence.",
+      action: "Route to protected disclosure pathway."
+    }
+  ]
+};
+
+const hundredDayGanttRows = [
+  {
+    lane: "Public registry",
+    task: "Publish all 2016-2026 projects",
+    start: 1,
+    duration: 15,
+    owner: "Open-data command team",
+    progress: 86,
+    risk: 74,
+    colour: "cyan"
+  },
+  {
+    lane: "Data cleaning",
+    task: "Standardise names, GPS, contractors, budgets",
+    start: 1,
+    duration: 22,
+    owner: "DPWH + COA data team",
+    progress: 71,
+    risk: 68,
+    colour: "blue"
+  },
+  {
+    lane: "Risk scoring",
+    task: "Rank corruption risk and flood urgency",
+    start: 16,
+    duration: 15,
+    owner: "Auditors + data scientists",
+    progress: 72,
+    risk: 81,
+    colour: "violet"
+  },
+  {
+    lane: "Contractor scoring",
+    task: "Compute integrity and ownership-risk scores",
+    start: 16,
+    duration: 30,
+    owner: "Procurement + ownership analysts",
+    progress: 55,
+    risk: 84,
+    colour: "amber"
+  },
+  {
+    lane: "Field inspection",
+    task: "Inspect top 500 high-risk projects",
+    start: 31,
+    duration: 15,
+    owner: "Engineers + drone teams + COA",
+    progress: 58,
+    risk: 88,
+    colour: "orange"
+  },
+  {
+    lane: "Forensic evidence",
+    task: "Material tests, satellite checks, BOQ comparison",
+    start: 31,
+    duration: 30,
+    owner: "Engineering board + forensic lab",
+    progress: 49,
+    risk: 86,
+    colour: "rose"
+  },
+  {
+    lane: "Payment control",
+    task: "Freeze suspicious payments",
+    start: 46,
+    duration: 15,
+    owner: "COA + DPWH leadership",
+    progress: 46,
+    risk: 92,
+    colour: "red"
+  },
+  {
+    lane: "Asset recovery",
+    task: "File recovery cases and trace assets",
+    start: 46,
+    duration: 30,
+    owner: "Recovery lawyers + AML + tax",
+    progress: 38,
+    risk: 83,
+    colour: "pink"
+  },
+  {
+    lane: "Ownership",
+    task: "Publish beneficial ownership and blacklist queue",
+    start: 61,
+    duration: 15,
+    owner: "Procurement authority",
+    progress: 39,
+    risk: 86,
+    colour: "yellow"
+  },
+  {
+    lane: "Whistleblowers",
+    task: "Protect reporters and track complaint outcomes",
+    start: 61,
+    duration: 40,
+    owner: "Witness protection + triage team",
+    progress: 43,
+    risk: 77,
+    colour: "lime"
+  },
+  {
+    lane: "Budget redesign",
+    task: "Build 2027 risk-based allocation model",
+    start: 76,
+    duration: 25,
+    owner: "Budget + technical board",
+    progress: 31,
+    risk: 79,
+    colour: "green"
+  },
+  {
+    lane: "Reform package",
+    task: "Publish final 100-day reform package",
+    start: 90,
+    duration: 11,
+    owner: "National executive",
+    progress: 22,
+    risk: 71,
+    colour: "emerald"
+  }
+];
+
+const hundredDayMilestones = [
+  { day: 15, label: "Database live", status: "Data public", risk: 74 },
+  { day: 30, label: "Risk ranking complete", status: "Top cases identified", risk: 81 },
+  { day: 45, label: "Top 500 inspected", status: "Evidence collected", risk: 88 },
+  { day: 60, label: "Payments frozen", status: "Recovery cases filed", risk: 92 },
+  { day: 75, label: "Ownership published", status: "Blacklist queue active", risk: 86 },
+  { day: 100, label: "2027 budget redesigned", status: "Reform package issued", risk: 79 }
+];
+
+const hundredDayWorkstreams = [
+  {
+    workstream: "Transparency",
+    value: 88,
+    description: "Registry, project IDs, searchable database, public dashboards, open exports."
+  },
+  {
+    workstream: "Audit and evidence",
+    value: 74,
+    description: "COA checkpoints, geotagged proof, drone inspection, satellite verification, materials tests."
+  },
+  {
+    workstream: "Procurement integrity",
+    value: 62,
+    description: "Contractor scoring, ownership disclosure, open contracting, variation-order review."
+  },
+  {
+    workstream: "Legal and recovery",
+    value: 48,
+    description: "Payment freeze, bond seizure, civil recovery, lifestyle checks, tax and AML pathways."
+  },
+  {
+    workstream: "Citizen protection",
+    value: 57,
+    description: "Whistleblower protection, complaint tracking, public evidence, anti-retaliation."
+  },
+  {
+    workstream: "Budget reform",
+    value: 44,
+    description: "Risk modelling, technical review, maintenance-first funding, 2027 budget redesign."
+  }
+];
+
+
 const COLORS = ["#22d3ee", "#fbbf24", "#fb7185", "#a78bfa"];
 
 function scoreProject(p) {
@@ -4459,6 +4852,2593 @@ const beneficialOwnershipScorecards = [
     recycled: "Low",
     decision: "Eligible to bid",
     colour: "success"
+  }
+];
+
+
+
+
+
+
+
+
+
+
+
+const prosecuteUpwardOperatingModel = {
+  title: "Prosecute Upward, Not Only Small Officials",
+  principle:
+    "A scandal of this scale cannot be solved by punishing only engineers, clerks, inspectors, or small contractors. Investigators must follow the money upward.",
+  purpose:
+    "This module converts project-level evidence into an upward prosecution map. It links payments, approving officials, procurement officers, contractors, beneficial owners, political protectors, shell entities, assets, witnesses, and legal pathways. It protects due process while ensuring that investigations do not stop at the lowest-ranking people in the chain.",
+  warning:
+    "Do not stop at the signature line. Follow the money, the approvals, the ownership, the assets, and the protection network.",
+  prosecutionLogic: [
+    "Follow payment flows upward from contractor accounts to beneficial owners and possible protectors.",
+    "Map who proposed, approved, procured, inspected, certified, paid, and benefited.",
+    "Separate negligence, administrative liability, civil recovery, and criminal conspiracy.",
+    "Protect witnesses and engineers who can explain how pressure was applied.",
+    "Connect beneficial ownership, lifestyle checks, tax records, AML alerts, and property assets.",
+    "Use small officials as evidence sources where lawful, not merely as scapegoats.",
+    "Escalate only when evidence supports escalation.",
+    "Publish non-sensitive case status while preserving due process."
+  ],
+  escalationLayers: [
+    {
+      layer: "Field and technical layer",
+      actors: "Engineers, inspectors, site validators, materials testers",
+      evidence: "Completion certificates, geotagged proof, material tests, as-built measurements",
+      risk: 58,
+      colour: "info"
+    },
+    {
+      layer: "Procurement and payment layer",
+      actors: "BAC members, procurement officers, accountants, approving officials",
+      evidence: "Bidding records, BOQ, payment vouchers, variation orders, approval chronology",
+      risk: 74,
+      colour: "warning"
+    },
+    {
+      layer: "Contractor and ownership layer",
+      actors: "Winning bidders, subcontractors, beneficial owners, related firms",
+      evidence: "Ownership disclosure, bank flows, shared addresses, related-party contracts",
+      risk: 86,
+      colour: "danger"
+    },
+    {
+      layer: "Political and protection layer",
+      actors: "Higher-level sponsors, protectors, pressure networks, financing intermediaries",
+      evidence: "Money trail, communications, witness statements, unusual assets, pattern evidence",
+      risk: 91,
+      colour: "danger"
+    },
+    {
+      layer: "Recovery and deterrence layer",
+      actors: "AML investigators, tax authorities, courts, forfeiture teams, ombudsman prosecutors",
+      evidence: "Assets, bonds, accounts, property titles, tax anomalies, forfeiture pleadings",
+      risk: 82,
+      colour: "success"
+    }
+  ],
+  casePathways: [
+    {
+      route: "Administrative accountability",
+      threshold: "Duty failure, false certification, procurement breach, or supervision failure.",
+      action: "File disciplinary case, suspension, dismissal, or disqualification where evidence supports it.",
+      colour: "info"
+    },
+    {
+      route: "Civil recovery",
+      threshold: "Overpayment, underdelivery, ghost work, defective work, or recoverable bond.",
+      action: "Freeze payments, seize bonds, attach assets, recover overpayment, and seek damages.",
+      colour: "success"
+    },
+    {
+      route: "Criminal referral",
+      threshold: "Evidence of fraud, falsification, conspiracy, kickback, plunder, graft, or money laundering.",
+      action: "Build prosecution-ready case with chain of custody, technical opinion, and money trail.",
+      colour: "danger"
+    },
+    {
+      route: "Upward network investigation",
+      threshold: "Pattern suggests higher-level protection, political insertion, repeated winners, or hidden beneficial ownership.",
+      action: "Expand investigation to owners, financiers, protectors, relatives, assets, and related companies.",
+      colour: "warning"
+    }
+  ],
+  evidenceFlow: [
+    "Start from flagged project",
+    "Preserve payment and procurement records",
+    "Identify signatories and approval chronology",
+    "Verify physical underdelivery or ghost work",
+    "Map contractor and beneficial ownership",
+    "Trace payment flows and asset movement",
+    "Interview protected witnesses and engineers",
+    "Separate administrative, civil, and criminal theories",
+    "Escalate upward where evidence supports it",
+    "Publish non-sensitive accountability update"
+  ],
+  dueProcessRule:
+    "The system must never claim guilt without lawful findings. It should separate allegation, evidence, uncertainty, legal theory, recommended pathway, and final adjudicated outcome."
+};
+
+const upwardCaseSignals = [
+  {
+    signal: "Payment approved despite missing physical proof",
+    layer: "Procurement and payment layer",
+    severity: 89,
+    evidence: "Payment voucher, weak geotagged proof, missing inspection record",
+    action: "Identify approving chain and preserve payment documents"
+  },
+  {
+    signal: "Repeated winner with weak beneficial ownership disclosure",
+    layer: "Contractor and ownership layer",
+    severity: 92,
+    evidence: "Award history, ownership gaps, related companies, shared addresses",
+    action: "Map beneficial owners and related-party relationships"
+  },
+  {
+    signal: "Variation orders repeatedly inflate final cost",
+    layer: "Procurement and payment layer",
+    severity: 78,
+    evidence: "BOQ, variation orders, cost-per-unit comparison",
+    action: "Audit variation chronology and approving officials"
+  },
+  {
+    signal: "Small official signed documents under possible pressure",
+    layer: "Field and technical layer",
+    severity: 66,
+    evidence: "Certification record, witness statement, communication logs",
+    action: "Protect witness and identify pressure source"
+  },
+  {
+    signal: "Assets inconsistent with declared income",
+    layer: "Recovery and deterrence layer",
+    severity: 84,
+    evidence: "Lifestyle checks, property records, tax anomalies, AML alerts",
+    action: "Refer to asset recovery, tax, and AML teams"
+  },
+  {
+    signal: "Project inserted despite weak technical justification",
+    layer: "Political and protection layer",
+    severity: 88,
+    evidence: "Budget insertion pattern, low hazard score, political concentration",
+    action: "Trace budget sponsorship and approval pathway"
+  }
+];
+
+const upwardMoneyTrailNodes = [
+  { id: "project", label: "Flagged Project", type: "Project", risk: 86, x: 50, y: 18 },
+  { id: "voucher", label: "Payment Voucher", type: "Payment", risk: 89, x: 72, y: 32 },
+  { id: "engineer", label: "Certifying Engineer", type: "Field", risk: 58, x: 30, y: 35 },
+  { id: "procurement", label: "Procurement Chain", type: "Approval", risk: 74, x: 50, y: 48 },
+  { id: "contractor", label: "Winning Contractor", type: "Contractor", risk: 86, x: 25, y: 64 },
+  { id: "owner", label: "Beneficial Owner", type: "Ownership", risk: 92, x: 50, y: 75 },
+  { id: "protector", label: "Protection Network", type: "Upward", risk: 91, x: 74, y: 64 },
+  { id: "assets", label: "Assets and Accounts", type: "Recovery", risk: 82, x: 50, y: 91 }
+];
+
+const upwardMoneyTrailEdges = [
+  ["project", "voucher", "payment request", 89],
+  ["project", "engineer", "completion certification", 58],
+  ["engineer", "procurement", "technical sign-off", 66],
+  ["voucher", "procurement", "approval chronology", 74],
+  ["procurement", "contractor", "award and payment", 86],
+  ["contractor", "owner", "control and benefit", 92],
+  ["owner", "protector", "possible protection", 91],
+  ["owner", "assets", "asset movement", 82],
+  ["protector", "assets", "benefit tracing", 84],
+  ["voucher", "assets", "money flow", 80]
+];
+
+const upwardReadinessMetrics = [
+  { metric: "Payment trail", score: 84 },
+  { metric: "Approval chronology", score: 76 },
+  { metric: "Physical proof", score: 58 },
+  { metric: "Technical opinion", score: 49 },
+  { metric: "Ownership link", score: 44 },
+  { metric: "Witness protection", score: 61 },
+  { metric: "Asset trace", score: 55 },
+  { metric: "Criminal theory", score: 47 }
+];
+
+const upwardCaseExamples = [
+  {
+    caseId: "UP-001",
+    project: "Bulacan River Wall",
+    startingSignal: "Payment before full validation",
+    currentLayer: "Contractor and ownership layer",
+    upwardRisk: 92,
+    nextStep: "Map owner, payment flow, and approval chronology",
+    status: "Escalate upward",
+    colour: "danger"
+  },
+  {
+    caseId: "UP-002",
+    project: "Pampanga Drainage Grid",
+    startingSignal: "Variation-order spike",
+    currentLayer: "Procurement and payment layer",
+    upwardRisk: 78,
+    nextStep: "Review BOQ changes and approving officials",
+    status: "Procurement audit",
+    colour: "warning"
+  },
+  {
+    caseId: "UP-003",
+    project: "Iloilo Urban Drainage",
+    startingSignal: "Persistent flooding after completion",
+    currentLayer: "Field and technical layer",
+    upwardRisk: 69,
+    nextStep: "Protect field witnesses and inspect flow capacity",
+    status: "Evidence build",
+    colour: "info"
+  },
+  {
+    caseId: "UP-004",
+    project: "NorthDelta portfolio",
+    startingSignal: "Repeated wins and ownership gap",
+    currentLayer: "Political and protection layer",
+    upwardRisk: 91,
+    nextStep: "Trace awards, owners, assets, and linked entities",
+    status: "Network investigation",
+    colour: "danger"
+  }
+];
+
+
+const floodImpactOperatingModel = {
+  title: "Flood-Control Impact Measurement System",
+  principle:
+    "A completed project should not be judged only by whether a wall, canal, pump, or drainage structure exists. It should be judged by whether it measurably reduced flooding.",
+  purpose:
+    "This module turns flood-control completion into measurable public outcomes. It compares baseline and post-project flood depth, flood duration, household protection, road passability, evacuation demand, agricultural losses, maintenance cost, and actual storm performance. The rule is simple: no measurable impact, no repeat funding.",
+  fundingRule:
+    "No measurable impact, no repeat funding.",
+  impactMetrics: [
+    "Reduction in flood depth.",
+    "Reduction in flood duration.",
+    "Number of households protected.",
+    "Roads kept passable.",
+    "Evacuation need reduced.",
+    "Agricultural losses reduced.",
+    "Maintenance cost.",
+    "Performance during actual storms."
+  ],
+  measurementFlow: [
+    "Define baseline flood depth and duration before construction",
+    "Attach rainfall intensity and storm-event context",
+    "Measure post-project flood depth and duration",
+    "Count households, roads, farms, schools, hospitals, and evacuation routes protected",
+    "Compare evacuation demand before and after completion",
+    "Calculate agricultural and property-loss reduction",
+    "Record maintenance cost and lifecycle performance",
+    "Publish storm-normalised impact score",
+    "Approve, redesign, maintain, or block repeat funding"
+  ],
+  decisionRules: [
+    {
+      route: "Repeat funding eligible",
+      threshold: "Clear flood-depth reduction, shorter flood duration, protected households, passable roads, and acceptable maintenance cost.",
+      action: "Continue or scale similar projects with open data and live audit.",
+      colour: "success"
+    },
+    {
+      route: "Maintain before expansion",
+      threshold: "Project works, but performance depends on desilting, pump testing, drainage clearing, or erosion repair.",
+      action: "Fund maintenance first before approving new construction.",
+      colour: "info"
+    },
+    {
+      route: "Redesign required",
+      threshold: "Physical project exists but flood reduction is weak or benefits are displaced elsewhere.",
+      action: "Require hydrology redesign and independent engineering review.",
+      colour: "warning"
+    },
+    {
+      route: "No repeat funding",
+      threshold: "No measurable flood reduction, poor storm performance, unresolved complaints, or excessive maintenance cost.",
+      action: "Block repeat funding and open post-project impact audit.",
+      colour: "danger"
+    }
+  ],
+  publicDashboard:
+    "The public dashboard should show project completion, baseline flooding, post-project flooding, rainfall-adjusted comparison, households protected, passable roads, evacuation reduction, agricultural loss reduction, maintenance cost, and repeat-funding decision."
+};
+
+const floodImpactProjects = [
+  {
+    project: "Bulacan River Wall",
+    baselineDepth: 2.6,
+    afterDepth: 2.1,
+    baselineDuration: 36,
+    afterDuration: 30,
+    households: 8200,
+    roadsPassable: 42,
+    evacuationReduction: 18,
+    agriLossReduction: 14,
+    maintenanceCost: 18,
+    stormPerformance: 41,
+    impactScore: 42,
+    decision: "No repeat funding until impact improves",
+    colour: "danger",
+    reason: "Weak flood-depth and duration reduction relative to high payment and high-risk signal."
+  },
+  {
+    project: "Pampanga Drainage Grid",
+    baselineDepth: 1.7,
+    afterDepth: 1.1,
+    baselineDuration: 24,
+    afterDuration: 15,
+    households: 12600,
+    roadsPassable: 58,
+    evacuationReduction: 35,
+    agriLossReduction: 28,
+    maintenanceCost: 12,
+    stormPerformance: 55,
+    impactScore: 58,
+    decision: "Redesign and maintenance review",
+    colour: "warning",
+    reason: "Some improvement, but blocked drainage and variation-order concerns require further validation."
+  },
+  {
+    project: "Cagayan Floodway",
+    baselineDepth: 3.4,
+    afterDepth: 2.3,
+    baselineDuration: 72,
+    afterDuration: 46,
+    households: 21200,
+    roadsPassable: 64,
+    evacuationReduction: 44,
+    agriLossReduction: 53,
+    maintenanceCost: 24,
+    stormPerformance: 63,
+    impactScore: 68,
+    decision: "Eligible with live audit",
+    colour: "info",
+    reason: "Meaningful basin-level benefit, but hydrology assumptions and post-typhoon performance need continued monitoring."
+  },
+  {
+    project: "Metro Manila Pump Upgrade",
+    baselineDepth: 1.5,
+    afterDepth: 0.7,
+    baselineDuration: 18,
+    afterDuration: 7,
+    households: 43500,
+    roadsPassable: 86,
+    evacuationReduction: 62,
+    agriLossReduction: 18,
+    maintenanceCost: 35,
+    stormPerformance: 76,
+    impactScore: 82,
+    decision: "Repeat funding eligible",
+    colour: "success",
+    reason: "Strong urban protection value, but operational stress testing and maintenance must remain public."
+  },
+  {
+    project: "Bicol Retention Basin",
+    baselineDepth: 1.9,
+    afterDepth: 0.9,
+    baselineDuration: 30,
+    afterDuration: 14,
+    households: 8300,
+    roadsPassable: 72,
+    evacuationReduction: 48,
+    agriLossReduction: 61,
+    maintenanceCost: 10,
+    stormPerformance: 69,
+    impactScore: 75,
+    decision: "Scale with watershed protection",
+    colour: "success",
+    reason: "Good flood-storage and agricultural-loss reduction, provided retention volume and land-use protection are maintained."
+  },
+  {
+    project: "Iloilo Urban Drainage",
+    baselineDepth: 1.4,
+    afterDepth: 1.0,
+    baselineDuration: 22,
+    afterDuration: 17,
+    households: 9700,
+    roadsPassable: 49,
+    evacuationReduction: 21,
+    agriLossReduction: 19,
+    maintenanceCost: 11,
+    stormPerformance: 48,
+    impactScore: 50,
+    decision: "Maintenance first",
+    colour: "warning",
+    reason: "Drainage benefit is limited by blockage, weak flow validation, and unresolved citizen complaints."
+  }
+];
+
+const floodImpactStormTests = [
+  { storm: "Rainfall A", rainfall: 110, beforeDepth: 1.8, afterDepth: 1.2, beforeDuration: 30, afterDuration: 18, householdsProtected: 18400 },
+  { storm: "Typhoon B", rainfall: 220, beforeDepth: 2.7, afterDepth: 2.1, beforeDuration: 54, afterDuration: 38, householdsProtected: 31600 },
+  { storm: "Monsoon C", rainfall: 160, beforeDepth: 2.2, afterDepth: 1.4, beforeDuration: 42, afterDuration: 24, householdsProtected: 27400 },
+  { storm: "Storm D", rainfall: 135, beforeDepth: 1.9, afterDepth: 1.3, beforeDuration: 34, afterDuration: 22, householdsProtected: 22900 },
+  { storm: "Typhoon E", rainfall: 245, beforeDepth: 3.1, afterDepth: 2.4, beforeDuration: 66, afterDuration: 48, householdsProtected: 33800 }
+];
+
+const floodImpactOutcomeRadar = [
+  { metric: "Depth reduction", target: 80, current: 56 },
+  { metric: "Duration reduction", target: 78, current: 61 },
+  { metric: "Households protected", target: 86, current: 72 },
+  { metric: "Road passability", target: 82, current: 64 },
+  { metric: "Evacuation reduction", target: 75, current: 48 },
+  { metric: "Agri-loss reduction", target: 70, current: 43 },
+  { metric: "Maintenance cost control", target: 76, current: 58 },
+  { metric: "Storm performance", target: 84, current: 59 }
+];
+
+const floodImpactEvidenceChecklist = [
+  {
+    evidence: "Baseline flood-depth map",
+    purpose: "Shows how deep flooding was before construction.",
+    readiness: 74
+  },
+  {
+    evidence: "Baseline flood-duration record",
+    purpose: "Shows how long water stayed before intervention.",
+    readiness: 69
+  },
+  {
+    evidence: "Rainfall-normalised comparison",
+    purpose: "Separates true project impact from weaker or stronger rainfall events.",
+    readiness: 52
+  },
+  {
+    evidence: "Household exposure register",
+    purpose: "Counts the people and households actually protected.",
+    readiness: 66
+  },
+  {
+    evidence: "Road-passability log",
+    purpose: "Shows whether critical roads remained usable during storms.",
+    readiness: 58
+  },
+  {
+    evidence: "Evacuation and shelter record",
+    purpose: "Measures whether fewer people needed emergency evacuation.",
+    readiness: 47
+  },
+  {
+    evidence: "Agricultural-loss estimate",
+    purpose: "Measures reduction in crop, livestock, and farm infrastructure damage.",
+    readiness: 44
+  },
+  {
+    evidence: "Maintenance cost ledger",
+    purpose: "Shows whether benefits are affordable over the lifecycle.",
+    readiness: 61
+  }
+];
+
+
+const aiCorruptionOperatingModel = {
+  title: "Flood Integrity Analytics Platform",
+  principle:
+    "AI should not replace investigators, engineers, auditors, or prosecutors. It should help them find suspicious patterns faster.",
+  purpose:
+    "This module uses explainable AI, anomaly detection, graph analytics, geospatial screening, procurement pattern recognition, and payment-risk scoring to detect corruption signals across thousands of flood-control projects. It converts fragmented procurement, ownership, payment, location, inspection, and citizen-report data into ranked investigation leads.",
+  humanOversightRule:
+    "AI flags patterns for human review. It must never declare guilt by itself. Every AI alert must be explainable, auditable, appealable, and validated by human investigators.",
+  aiFlags: [
+    "Repeated winners.",
+    "Inflated costs.",
+    "Identical budget amounts.",
+    "Projects clustered around political bailiwicks.",
+    "Contractors winning beyond capacity.",
+    "Split contracts below review thresholds.",
+    "Sudden cost variations.",
+    "Ghost locations.",
+    "Budget insertions for completed projects.",
+    "Payment before completion."
+  ],
+  modelLayers: [
+    {
+      layer: "Procurement anomaly model",
+      method: "Isolation Forest, robust z-score, bid clustering, duplicate-contract detection",
+      detects: "Repeated winners, identical budgets, suspicious bid similarity, split contracts",
+      colour: "cyan"
+    },
+    {
+      layer: "Contractor capacity model",
+      method: "Workload-to-capacity scoring, award velocity analysis, equipment and staff mismatch",
+      detects: "Contractors winning beyond capacity and unusually concentrated awards",
+      colour: "orange"
+    },
+    {
+      layer: "Geospatial ghost-project model",
+      method: "GPS validation, satellite change detection, citizen report clustering, map-distance checks",
+      detects: "Ghost locations, wrong-location works, missing visible construction",
+      colour: "rose"
+    },
+    {
+      layer: "Payment-before-proof model",
+      method: "Milestone sequencing, evidence completeness score, inspection-to-payment lag analysis",
+      detects: "Payment before completion, payment before inspection, weak evidence maturity",
+      colour: "violet"
+    },
+    {
+      layer: "Political clustering model",
+      method: "Regional concentration, district-level outlier analysis, award-network graph features",
+      detects: "Projects clustered around political bailiwicks and abnormal budget concentration",
+      colour: "amber"
+    },
+    {
+      layer: "Budget insertion detector",
+      method: "Project text matching, duplicate ID matching, completed-project recurrence scan",
+      detects: "Budget insertions for completed projects and recycled project descriptions",
+      colour: "green"
+    }
+  ],
+  analyticsFlow: [
+    "Ingest project ledger",
+    "Clean contractor names",
+    "Link ownership records",
+    "Join bid and payment data",
+    "Attach GPS and inspection evidence",
+    "Calculate anomaly features",
+    "Run AI risk models",
+    "Explain top drivers",
+    "Send to human review",
+    "Update model from audit outcome"
+  ],
+  governanceControls: [
+    "Human investigator remains final decision-maker.",
+    "Every AI alert must show the evidence and top risk drivers.",
+    "Models must separate suspicion from proof.",
+    "Protected personal data and whistleblower data must not be exposed publicly.",
+    "False positives should be recorded and used to improve the model.",
+    "Contractors and officials should have a documented response pathway.",
+    "High-impact decisions require engineering, audit, and legal validation.",
+    "Model code, feature definitions, and audit logs should be version-controlled."
+  ]
+};
+
+const aiCorruptionAlerts = [
+  {
+    alert: "Repeated winner cluster",
+    signal: "NorthDelta Builders won 31 packages with high regional concentration.",
+    affected: "Central Luzon district cluster",
+    model: "Procurement anomaly model",
+    confidence: 94,
+    severity: 91,
+    action: "Run ownership and capacity review",
+    colour: "danger"
+  },
+  {
+    alert: "Payment before completion",
+    signal: "Bulacan River Wall shows 72% payment release with 34% evidence maturity.",
+    affected: "Bulacan River Wall",
+    model: "Payment-before-proof model",
+    confidence: 92,
+    severity: 89,
+    action: "Freeze payment and inspect",
+    colour: "danger"
+  },
+  {
+    alert: "Identical budget pattern",
+    signal: "Multiple drainage packages show suspiciously similar contract values.",
+    affected: "Drainage package group A",
+    model: "Procurement anomaly model",
+    confidence: 86,
+    severity: 82,
+    action: "Run cost-per-metre benchmark",
+    colour: "warning"
+  },
+  {
+    alert: "Split contract threshold risk",
+    signal: "Related projects sit just below enhanced review threshold.",
+    affected: "District Cluster A",
+    model: "Budget insertion detector",
+    confidence: 84,
+    severity: 79,
+    action: "Aggregate awards by location, date, and contractor",
+    colour: "warning"
+  },
+  {
+    alert: "Ghost location risk",
+    signal: "Declared coordinates have weak satellite and drone confirmation.",
+    affected: "Potential wrong-location works",
+    model: "Geospatial ghost-project model",
+    confidence: 81,
+    severity: 87,
+    action: "Launch drone and citizen verification",
+    colour: "danger"
+  },
+  {
+    alert: "Contractor capacity overload",
+    signal: "Award volume exceeds estimated delivery capacity.",
+    affected: "High-volume contractors",
+    model: "Contractor capacity model",
+    confidence: 78,
+    severity: 76,
+    action: "Require capacity and equipment validation",
+    colour: "warning"
+  },
+  {
+    alert: "Sudden variation order spike",
+    signal: "Post-award cost changes increased sharply after contract signing.",
+    affected: "Prime Dike Corp portfolio",
+    model: "Procurement anomaly model",
+    confidence: 88,
+    severity: 85,
+    action: "Audit BOQ and variation approvals",
+    colour: "danger"
+  },
+  {
+    alert: "Completed project budget insertion",
+    signal: "Project text resembles previously completed budget item.",
+    affected: "Duplicate budget candidate",
+    model: "Budget insertion detector",
+    confidence: 73,
+    severity: 74,
+    action: "Check duplicate funding and completion records",
+    colour: "info"
+  }
+];
+
+const aiCorruptionFeatureImportance = [
+  { feature: "Payment released before inspection", importance: 94 },
+  { feature: "Evidence maturity gap", importance: 91 },
+  { feature: "Repeated winner concentration", importance: 89 },
+  { feature: "Beneficial ownership opacity", importance: 86 },
+  { feature: "Variation order frequency", importance: 82 },
+  { feature: "Bid amount similarity", importance: 78 },
+  { feature: "GPS evidence weakness", importance: 76 },
+  { feature: "Contractor capacity overload", importance: 72 },
+  { feature: "Duplicate project description", importance: 69 },
+  { feature: "Citizen complaint cluster", importance: 66 }
+];
+
+const aiCorruptionModelPerformance = [
+  { model: "Rules baseline", precision: 52, recall: 61, explainability: 91, speed: 74 },
+  { model: "Anomaly detection", precision: 71, recall: 84, explainability: 72, speed: 88 },
+  { model: "Graph analytics", precision: 76, recall: 79, explainability: 68, speed: 70 },
+  { model: "Geo-AI screening", precision: 74, recall: 77, explainability: 80, speed: 82 },
+  { model: "Hybrid human-in-loop AI", precision: 88, recall: 86, explainability: 89, speed: 84 }
+];
+
+const aiCorruptionNetworkNodes = [
+  { label: "Repeated winners", x: 18, y: 25, risk: 91, size: 74 },
+  { label: "Inflated costs", x: 38, y: 18, risk: 84, size: 68 },
+  { label: "Identical budgets", x: 62, y: 20, risk: 82, size: 66 },
+  { label: "Political clusters", x: 80, y: 34, risk: 86, size: 70 },
+  { label: "Capacity overload", x: 72, y: 66, risk: 76, size: 62 },
+  { label: "Split contracts", x: 50, y: 76, risk: 79, size: 64 },
+  { label: "Variation spikes", x: 28, y: 70, risk: 85, size: 68 },
+  { label: "Ghost locations", x: 12, y: 52, risk: 87, size: 70 },
+  { label: "Completed-project insertion", x: 45, y: 45, risk: 74, size: 60 },
+  { label: "Payment before completion", x: 60, y: 50, risk: 92, size: 76 }
+];
+
+const aiCorruptionInvestigationQueue = [
+  {
+    rank: 1,
+    caseId: "AI-FLD-001",
+    project: "Bulacan River Wall",
+    topDriver: "Payment before completion",
+    score: 94,
+    workflow: "freeze"
+  },
+  {
+    rank: 2,
+    caseId: "AI-FLD-002",
+    project: "NorthDelta portfolio",
+    topDriver: "Repeated winner concentration",
+    score: 91,
+    workflow: "brief"
+  },
+  {
+    rank: 3,
+    caseId: "AI-FLD-003",
+    project: "Pampanga Drainage Grid",
+    topDriver: "Variation order spike",
+    score: 86,
+    workflow: "inspect"
+  },
+  {
+    rank: 4,
+    caseId: "AI-FLD-004",
+    project: "Iloilo Urban Drainage",
+    topDriver: "Inspection evidence gap",
+    score: 78,
+    workflow: "inspect"
+  },
+  {
+    rank: 5,
+    caseId: "AI-FLD-005",
+    project: "Duplicate budget candidate",
+    topDriver: "Completed-project insertion",
+    score: 74,
+    workflow: "brief"
+  }
+];
+
+
+const openContractingOperatingModel = {
+  title: "Open Contracting Data Reform",
+  principle:
+    "All bidding, award, variation, payment, and inspection records should be machine-readable, downloadable, searchable, and publicly auditable.",
+  purpose:
+    "This module converts procurement from paper-based opacity into a transparent open-data system. It allows journalists, universities, civic groups, AI tools, auditors, engineers, and citizens to detect repeated winners, suspicious bid prices, disqualified bidder patterns, ownership conflicts, contract changes, payment anomalies, and missing inspection reports.",
+  publicRule:
+    "No machine-readable procurement record, no public trust. Every public works contract should have downloadable bidding data, award logic, payment history, variation orders, inspection evidence, and ownership disclosure.",
+  publicDataFields: [
+    "Bidders.",
+    "Bid prices.",
+    "Winning justification.",
+    "Disqualified bidders.",
+    "Contractor ownership.",
+    "Project changes.",
+    "Payment history.",
+    "Inspection reports."
+  ],
+  dataStandards: [
+    "Publish records as CSV, JSON, and API endpoints.",
+    "Use consistent project IDs across budget, procurement, construction, payment, audit, and citizen reports.",
+    "Require unique contractor IDs and beneficial ownership IDs.",
+    "Version every contract change and variation order.",
+    "Attach timestamps, source office, and document hash.",
+    "Mark data quality, missing fields, and redactions clearly.",
+    "Separate public fields from protected personal or whistleblower information.",
+    "Provide bulk download and searchable public dashboard."
+  ],
+  openDataFlow: [
+    "Budget item created",
+    "Procurement package published",
+    "Bidders and bid prices uploaded",
+    "Disqualification reasons recorded",
+    "Winning justification published",
+    "Contractor ownership linked",
+    "Variation orders versioned",
+    "Payment history released",
+    "Inspection reports attached",
+    "AI and public anomaly review"
+  ],
+  anomalyUseCases: [
+    {
+      pattern: "Repeated winners",
+      signal: "Same contractor repeatedly wins in one district or region.",
+      users: "Journalists, auditors, universities, AI tools.",
+      action: "Run contractor concentration and related-party analysis.",
+      severity: 91,
+      colour: "danger"
+    },
+    {
+      pattern: "Suspicious bid similarity",
+      signal: "Bid prices are unusually close or follow repeated patterns.",
+      users: "Procurement analysts and data scientists.",
+      action: "Run bid clustering and price-distance analysis.",
+      severity: 83,
+      colour: "warning"
+    },
+    {
+      pattern: "Disqualified competitor pattern",
+      signal: "Competitors are repeatedly disqualified while the same firm wins.",
+      users: "Civil society and procurement monitors.",
+      action: "Audit disqualification reasons and tender specifications.",
+      severity: 79,
+      colour: "warning"
+    },
+    {
+      pattern: "Ownership conflict",
+      signal: "Winning firm has weak ownership disclosure, shared address, or political exposure.",
+      users: "Investigators and beneficial ownership analysts.",
+      action: "Require ownership disclosure before contract award.",
+      severity: 88,
+      colour: "danger"
+    },
+    {
+      pattern: "Variation order inflation",
+      signal: "Low winning bid rises after award through repeated project changes.",
+      users: "COA, engineers, journalists, and AI tools.",
+      action: "Compare original BOQ against final cost and physical progress.",
+      severity: 85,
+      colour: "danger"
+    },
+    {
+      pattern: "Payment without inspection",
+      signal: "Payment history advances faster than inspection reports.",
+      users: "COA auditors and payment controllers.",
+      action: "Freeze payment until physical inspection is uploaded.",
+      severity: 92,
+      colour: "danger"
+    }
+  ],
+  governanceRules: [
+    "Publish procurement data by default.",
+    "Require public explanation for redactions.",
+    "Make award decisions traceable from bidder list to winning justification.",
+    "Connect contractor ownership to every bid and award.",
+    "Version every project change and variation order.",
+    "Block payment when inspection reports are missing.",
+    "Provide public bulk downloads for independent analysis.",
+    "Use AI only to flag patterns for human review, not to determine guilt."
+  ]
+};
+
+const openContractingPackages = [
+  {
+    packageId: "OCDS-FLD-0001",
+    project: "Bulacan River Wall",
+    bidders: 5,
+    winningBid: 1280,
+    lowestBid: 1210,
+    bidSpread: 5.8,
+    disqualified: 2,
+    ownershipScore: 30,
+    changes: 6,
+    payments: 72,
+    inspections: 34,
+    openness: 42,
+    risk: 92,
+    status: "Payment without sufficient inspection",
+    action: "Freeze payment and publish missing inspection evidence",
+    colour: "danger"
+  },
+  {
+    packageId: "OCDS-FLD-0002",
+    project: "Pampanga Drainage Grid",
+    bidders: 4,
+    winningBid: 890,
+    lowestBid: 872,
+    bidSpread: 2.1,
+    disqualified: 1,
+    ownershipScore: 44,
+    changes: 5,
+    payments: 64,
+    inspections: 47,
+    openness: 51,
+    risk: 78,
+    status: "Variation-order and bid-similarity review",
+    action: "Audit BOQ, bid spread, and contract changes",
+    colour: "warning"
+  },
+  {
+    packageId: "OCDS-FLD-0003",
+    project: "Metro Manila Pump Upgrade",
+    bidders: 7,
+    winningBid: 760,
+    lowestBid: 752,
+    bidSpread: 8.4,
+    disqualified: 1,
+    ownershipScore: 90,
+    changes: 2,
+    payments: 58,
+    inspections: 81,
+    openness: 84,
+    risk: 44,
+    status: "Open record with operational testing pending",
+    action: "Publish pump stress test and maintenance evidence",
+    colour: "success"
+  },
+  {
+    packageId: "OCDS-FLD-0004",
+    project: "Iloilo Urban Drainage",
+    bidders: 3,
+    winningBid: 560,
+    lowestBid: 552,
+    bidSpread: 1.4,
+    disqualified: 2,
+    ownershipScore: 58,
+    changes: 4,
+    payments: 61,
+    inspections: 49,
+    openness: 55,
+    risk: 69,
+    status: "Disqualification and drainage inspection review",
+    action: "Publish disqualification reasons and flow-test report",
+    colour: "warning"
+  },
+  {
+    packageId: "OCDS-FLD-0005",
+    project: "Cagayan Floodway",
+    bidders: 6,
+    winningBid: 940,
+    lowestBid: 925,
+    bidSpread: 6.7,
+    disqualified: 0,
+    ownershipScore: 72,
+    changes: 2,
+    payments: 41,
+    inspections: 70,
+    openness: 76,
+    risk: 51,
+    status: "Continue under live audit",
+    action: "Publish hydrology update and post-storm validation",
+    colour: "info"
+  }
+];
+
+const openContractingFieldMatrix = [
+  { field: "Bidders", completeness: 86, riskValue: 71, use: "Detect repeated losers, weak competition, and cartel-like patterns." },
+  { field: "Bid prices", completeness: 82, riskValue: 83, use: "Detect suspicious bid similarity and price clustering." },
+  { field: "Winning justification", completeness: 58, riskValue: 79, use: "Explain why a bidder won beyond price alone." },
+  { field: "Disqualified bidders", completeness: 49, riskValue: 81, use: "Detect repeated disqualification of competitors." },
+  { field: "Contractor ownership", completeness: 47, riskValue: 88, use: "Reveal hidden control, related firms, and conflicts." },
+  { field: "Project changes", completeness: 61, riskValue: 85, use: "Track variation orders and cost escalation after award." },
+  { field: "Payment history", completeness: 74, riskValue: 92, use: "Detect payment before inspection or completion." },
+  { field: "Inspection reports", completeness: 52, riskValue: 90, use: "Tie payment to physical validation." }
+];
+
+const openContractingDownloads = [
+  {
+    name: "Bidding package CSV",
+    format: "CSV",
+    rows: "8,421 packages",
+    contents: "Project ID, bidders, bid prices, disqualified bidders, award date, winning justification.",
+    action: "Download bidding_package.csv"
+  },
+  {
+    name: "Contract award JSON",
+    format: "JSON",
+    rows: "8,421 awards",
+    contents: "Award metadata, contractor ID, ownership ID, contract amount, project coordinates.",
+    action: "Download contract_awards.json"
+  },
+  {
+    name: "Variation order register",
+    format: "CSV",
+    rows: "2,904 changes",
+    contents: "Original cost, revised cost, reason, approval office, timestamp, BOQ impact.",
+    action: "Download variation_orders.csv"
+  },
+  {
+    name: "Payment history table",
+    format: "CSV",
+    rows: "31,880 payments",
+    contents: "Milestone, payment amount, release date, inspection status, COA checkpoint.",
+    action: "Download payment_history.csv"
+  },
+  {
+    name: "Inspection evidence index",
+    format: "JSON",
+    rows: "18,205 evidence records",
+    contents: "Inspection reports, geotagged photos, drone files, material tests, public status.",
+    action: "Download inspection_index.json"
+  },
+  {
+    name: "AI anomaly feature table",
+    format: "CSV",
+    rows: "8,421 scored records",
+    contents: "Repeat winner score, bid similarity, ownership risk, variation risk, payment-before-proof signal.",
+    action: "Download ai_anomaly_features.csv"
+  }
+];
+
+const openContractingUserGroups = [
+  {
+    group: "Journalists",
+    mission: "Follow public money, identify suspicious contractors, and explain patterns clearly.",
+    tools: ["Bulk CSV download", "Contractor concentration table", "Bid-price comparison", "Ownership graph"],
+    value: 91
+  },
+  {
+    group: "Universities",
+    mission: "Run independent statistical, engineering, climate-risk, and procurement analyses.",
+    tools: ["API access", "Data dictionary", "Anomaly features", "Reproducible notebooks"],
+    value: 86
+  },
+  {
+    group: "Civic groups",
+    mission: "Monitor local projects, verify public claims, and file evidence-backed complaints.",
+    tools: ["Searchable dashboard", "Project ledger", "Citizen reports", "Public status tracker"],
+    value: 88
+  },
+  {
+    group: "AI tools",
+    mission: "Detect hidden patterns faster while keeping humans responsible for decisions.",
+    tools: ["Machine-readable data", "Graph features", "Bid clustering", "Explainable anomaly scores"],
+    value: 94
+  }
+];
+
+const openContractingTrend = [
+  { month: "Jan", openData: 32, anomalyDetection: 41, publicUse: 28, procurementRisk: 88 },
+  { month: "Feb", openData: 41, anomalyDetection: 49, publicUse: 36, procurementRisk: 82 },
+  { month: "Mar", openData: 52, anomalyDetection: 58, publicUse: 44, procurementRisk: 75 },
+  { month: "Apr", openData: 63, anomalyDetection: 68, publicUse: 53, procurementRisk: 67 },
+  { month: "May", openData: 74, anomalyDetection: 79, publicUse: 62, procurementRisk: 55 },
+  { month: "Jun", openData: 86, anomalyDetection: 88, publicUse: 73, procurementRisk: 43 }
+];
+
+
+const citizenScienceAuditOperatingModel = {
+  title: "Citizen Science Flood-Control Audit",
+  principle:
+    "Ordinary citizens can help verify flood-control projects using mobile phones, GPS, photos, and local flood observations.",
+  purpose:
+    "This module turns public observation into structured evidence. Citizens can report ghost projects, unfinished works, persistent flooding, damaged construction, missing signage, wrong locations, poor materials, and blocked drainage. Each report is mapped, time-stamped, triaged, and connected to the project ledger.",
+  publicRule:
+    "Every citizen report should receive a case token, map location, project match, triage status, and public outcome update.",
+  reportTypes: [
+    "Project does not exist.",
+    "Project unfinished.",
+    "Flooding still severe.",
+    "Construction already damaged.",
+    "No visible signage.",
+    "Wrong location.",
+    "Poor materials.",
+    "Blocked drainage."
+  ],
+  evidenceRequired: [
+    "GPS location.",
+    "Photo or video where safe.",
+    "Date and time.",
+    "Project name or nearby landmark.",
+    "Flood depth or visible damage description.",
+    "Optional anonymous contact channel.",
+    "Consent for non-sensitive public mapping.",
+    "Reporter safety warning."
+  ],
+  triageRules: [
+    {
+      route: "Immediate field inspection",
+      trigger: "Report says project does not exist, wrong location, dangerous damage, or payment released without visible work.",
+      action: "Assign engineer, LGU validator, drone team, and COA observer.",
+      colour: "danger"
+    },
+    {
+      route: "Evidence request",
+      trigger: "Report is plausible but missing photo, GPS, or project match.",
+      action: "Ask for more evidence through anonymous case token.",
+      colour: "warning"
+    },
+    {
+      route: "Ledger challenge",
+      trigger: "Citizen evidence conflicts with official completion, payment, or location record.",
+      action: "Attach challenge to project ledger and block final payment until resolved.",
+      colour: "info"
+    },
+    {
+      route: "Maintenance ticket",
+      trigger: "Blocked drainage, siltation, pump failure, damaged structure, or persistent flooding after completion.",
+      action: "Route to maintenance module and require public resolution update.",
+      colour: "success"
+    }
+  ],
+  reportFlow: [
+    "Citizen submits GPS report",
+    "System generates anonymous case token",
+    "Report is matched to project ledger",
+    "Duplicate and false-report screening runs",
+    "Complaint cluster is mapped",
+    "Engineer or LGU validator is assigned",
+    "Inspection evidence is added",
+    "Public outcome is published"
+  ],
+  publicSafeguards: [
+    "Allow anonymous reporting.",
+    "Do not expose reporter identity.",
+    "Blur sensitive faces or private property if needed.",
+    "Separate allegation from verified finding.",
+    "Prevent retaliation against engineers, residents, and LGU officers.",
+    "Publish only non-sensitive case status.",
+    "Screen false or malicious reports.",
+    "Give contractors and offices a documented response pathway."
+  ],
+  ledgerConnection:
+    "Each report must be connected to a project ID, GPS coordinate, contractor, payment milestone, evidence maturity score, inspection status, and public resolution status."
+};
+
+const citizenAuditReportTypes = [
+  {
+    type: "Project does not exist",
+    icon: "👻",
+    severity: 95,
+    evidence: "GPS point, site photo, satellite check, nearby landmark.",
+    action: "Immediate field inspection and payment freeze.",
+    colour: "danger"
+  },
+  {
+    type: "Project unfinished",
+    icon: "🚧",
+    severity: 84,
+    evidence: "Progress photo, missing completion evidence, citizen observation.",
+    action: "Block completion payment until verified.",
+    colour: "warning"
+  },
+  {
+    type: "Flooding still severe",
+    icon: "🌊",
+    severity: 78,
+    evidence: "Flood depth, duration, road closure, rainfall context.",
+    action: "Open post-storm impact audit.",
+    colour: "info"
+  },
+  {
+    type: "Construction already damaged",
+    icon: "裂",
+    severity: 88,
+    evidence: "Cracks, collapse, erosion, washed-out sections, date-stamped photo.",
+    action: "Launch forensic quality review.",
+    colour: "danger"
+  },
+  {
+    type: "No visible signage",
+    icon: "🏷️",
+    severity: 62,
+    evidence: "Site photo showing absence of project board.",
+    action: "Require public signage and project identity check.",
+    colour: "warning"
+  },
+  {
+    type: "Wrong location",
+    icon: "📍",
+    severity: 91,
+    evidence: "Reported GPS versus official GPS mismatch.",
+    action: "Validate coordinates and inspect site.",
+    colour: "danger"
+  },
+  {
+    type: "Poor materials",
+    icon: "🧱",
+    severity: 86,
+    evidence: "Visible defects, weak concrete, short steel, damaged sheet pile.",
+    action: "Require material testing and BOQ comparison.",
+    colour: "danger"
+  },
+  {
+    type: "Blocked drainage",
+    icon: "🧰",
+    severity: 82,
+    evidence: "Photo of blockage, siltation, waste accumulation, standing water.",
+    action: "Route to maintenance and desilting ticket.",
+    colour: "success"
+  }
+];
+
+const citizenAuditReports = [
+  {
+    id: "CSR-0001",
+    project: "Bulacan River Wall",
+    type: "Project unfinished",
+    province: "Bulacan",
+    lat: 14.7942,
+    lng: 120.8799,
+    gpsMatch: 92,
+    severity: 88,
+    status: "Inspection required",
+    mapped: true,
+    ledgerLinked: true,
+    photos: 4,
+    duplicates: 23,
+    outcome: "Drone and materials test requested",
+    x: 38,
+    y: 28
+  },
+  {
+    id: "CSR-0002",
+    project: "Pampanga Drainage Grid",
+    type: "Blocked drainage",
+    province: "Pampanga",
+    lat: 15.0794,
+    lng: 120.62,
+    gpsMatch: 89,
+    severity: 82,
+    status: "Maintenance ticket",
+    mapped: true,
+    ledgerLinked: true,
+    photos: 9,
+    duplicates: 41,
+    outcome: "Flow-capacity inspection assigned",
+    x: 35,
+    y: 35
+  },
+  {
+    id: "CSR-0003",
+    project: "Iloilo Urban Drainage",
+    type: "Flooding still severe",
+    province: "Iloilo",
+    lat: 10.7202,
+    lng: 122.5621,
+    gpsMatch: 94,
+    severity: 78,
+    status: "Post-storm audit",
+    mapped: true,
+    ledgerLinked: true,
+    photos: 13,
+    duplicates: 58,
+    outcome: "Rainfall-normalised impact review pending",
+    x: 43,
+    y: 70
+  },
+  {
+    id: "CSR-0004",
+    project: "Leyte Coastal Barrier",
+    type: "Wrong location",
+    province: "Leyte",
+    lat: 11.2543,
+    lng: 125.0039,
+    gpsMatch: 51,
+    severity: 91,
+    status: "Coordinate challenge",
+    mapped: true,
+    ledgerLinked: true,
+    photos: 3,
+    duplicates: 12,
+    outcome: "Official GPS record challenged",
+    x: 58,
+    y: 72
+  },
+  {
+    id: "CSR-0005",
+    project: "Metro Manila Pump Upgrade",
+    type: "No visible signage",
+    province: "NCR",
+    lat: 14.5995,
+    lng: 120.9842,
+    gpsMatch: 86,
+    severity: 62,
+    status: "Evidence request",
+    mapped: true,
+    ledgerLinked: true,
+    photos: 2,
+    duplicates: 7,
+    outcome: "Signage verification requested",
+    x: 39,
+    y: 42
+  },
+  {
+    id: "CSR-0006",
+    project: "Davao Riverbank Works",
+    type: "Construction already damaged",
+    province: "Davao del Sur",
+    lat: 7.1907,
+    lng: 125.4553,
+    gpsMatch: 90,
+    severity: 74,
+    status: "Quality review",
+    mapped: true,
+    ledgerLinked: true,
+    photos: 5,
+    duplicates: 9,
+    outcome: "Routine erosion inspection assigned",
+    x: 67,
+    y: 86
+  }
+];
+
+const citizenAuditTrustTrend = [
+  { month: "Jan", reports: 1200, verified: 240, resolved: 180, trust: 31 },
+  { month: "Feb", reports: 2100, verified: 620, resolved: 440, trust: 36 },
+  { month: "Mar", reports: 3400, verified: 1400, resolved: 930, trust: 43 },
+  { month: "Apr", reports: 4700, verified: 2500, resolved: 1750, trust: 52 },
+  { month: "May", reports: 5300, verified: 3800, resolved: 2900, trust: 61 },
+  { month: "Jun", reports: 6100, verified: 4900, resolved: 4100, trust: 68 }
+];
+
+const citizenAuditLedgerLinks = [
+  {
+    ledgerField: "Project ID",
+    citizenInput: "Project name, nearby landmark, or GPS match",
+    purpose: "Links public report to a specific official project record.",
+    readiness: 86
+  },
+  {
+    ledgerField: "GPS coordinates",
+    citizenInput: "Phone location or manually selected map pin",
+    purpose: "Tests whether reported site matches official project coordinates.",
+    readiness: 91
+  },
+  {
+    ledgerField: "Evidence maturity",
+    citizenInput: "Photos, videos, duplicate reports, timestamp",
+    purpose: "Raises or lowers confidence in the official completion record.",
+    readiness: 74
+  },
+  {
+    ledgerField: "Payment milestone",
+    citizenInput: "Visible progress compared with official payment release",
+    purpose: "Flags payment-before-proof risk.",
+    readiness: 69
+  },
+  {
+    ledgerField: "Inspection queue",
+    citizenInput: "Severity, duplicates, flood impact, safety risk",
+    purpose: "Prioritises field engineers and COA validators.",
+    readiness: 82
+  },
+  {
+    ledgerField: "Public outcome",
+    citizenInput: "Citizen-facing status check",
+    purpose: "Shows whether the report was received, verified, resolved, rejected, or reopened.",
+    readiness: 77
+  }
+];
+
+
+const integratedFloodManagementOperatingModel = {
+  title: "Integrated Flood Management",
+  principle:
+    "Flood control should reduce real risk, not simply generate endless concrete contracts.",
+  purpose:
+    "This module shifts flood-control policy from concrete-only infrastructure toward an integrated flood-risk management system that combines watershed restoration, drainage maintenance, river easement enforcement, solid waste control, floodplain zoning, mangrove and wetland restoration, retention basins, pumping stations where appropriate, early-warning systems, and climate-resilient urban planning.",
+  policyRule:
+    "No major flood-control programme should be approved unless it shows how concrete, nature-based protection, drainage, land use, maintenance, warning systems, and climate planning work together.",
+  whyItMatters:
+    "Corruption thrives when flood control is reduced to endless construction packages. Integrated flood management makes funding harder to manipulate because it asks whether risk is actually reduced, not merely whether another wall, canal, or dike was contracted.",
+  integratedMeasures: [
+    "Watershed restoration.",
+    "River easement enforcement.",
+    "Drainage maintenance.",
+    "Solid waste control.",
+    "Floodplain zoning.",
+    "Mangrove and wetland restoration.",
+    "Rainwater retention basins.",
+    "Pumping stations where appropriate.",
+    "Early-warning systems.",
+    "Climate-resilient urban planning."
+  ],
+  systemLayers: [
+    {
+      layer: "Watershed source control",
+      icon: "🌳",
+      role: "Reduce upstream runoff, erosion, siltation, and peak flood flow before water reaches towns and cities.",
+      evidence: "Forest cover, slope risk, river sediment, land-use map, restoration progress",
+      score: 72,
+      colour: "green"
+    },
+    {
+      layer: "River corridor protection",
+      icon: "🏞️",
+      role: "Enforce easements, protect river space, remove dangerous encroachments, and preserve flow capacity.",
+      evidence: "Easement map, structure inventory, river cross-section, enforcement status",
+      score: 68,
+      colour: "cyan"
+    },
+    {
+      layer: "Urban drainage maintenance",
+      icon: "🧰",
+      role: "Keep canals, culverts, outfalls, pumps, and drainage lines clear and functioning before storms.",
+      evidence: "Desilting logs, blockage reports, pump tests, maintenance budget",
+      score: 54,
+      colour: "orange"
+    },
+    {
+      layer: "Solid waste control",
+      icon: "♻️",
+      role: "Prevent plastic, debris, and illegal dumping from blocking drainage networks.",
+      evidence: "Waste collection coverage, blockage hotspots, community reporting, enforcement records",
+      score: 49,
+      colour: "amber"
+    },
+    {
+      layer: "Floodplain zoning",
+      icon: "🧭",
+      role: "Avoid placing homes, hospitals, schools, and critical facilities in repeatedly flooded land.",
+      evidence: "Hazard map, zoning rules, relocation plan, building permit screen",
+      score: 61,
+      colour: "violet"
+    },
+    {
+      layer: "Wetlands and mangroves",
+      icon: "🌿",
+      role: "Restore natural water storage, storm-surge buffering, biodiversity, and coastal protection.",
+      evidence: "Wetland extent, mangrove cover, restoration survival, coastal-risk map",
+      score: 76,
+      colour: "emerald"
+    },
+    {
+      layer: "Retention and storage",
+      icon: "💧",
+      role: "Create basins, ponds, parks, and urban storage that temporarily hold heavy rainfall.",
+      evidence: "Storage volume, siltation rate, inlet/outlet performance, rainfall-event response",
+      score: 70,
+      colour: "blue"
+    },
+    {
+      layer: "Targeted pumps and gates",
+      icon: "⚙️",
+      role: "Use pumps and floodgates where geography, tides, and dense urban exposure justify them.",
+      evidence: "Pump stress test, power backup, tide/rainfall logic, maintenance contract",
+      score: 64,
+      colour: "teal"
+    },
+    {
+      layer: "Early warning",
+      icon: "📡",
+      role: "Warn communities early using rainfall, river sensors, forecast data, sirens, SMS, and LGU response protocols.",
+      evidence: "Sensor uptime, warning lead time, evacuation drills, message delivery rate",
+      score: 82,
+      colour: "sky"
+    },
+    {
+      layer: "Climate-resilient planning",
+      icon: "🏙️",
+      role: "Design cities, budgets, housing, transport, and infrastructure around future rainfall extremes.",
+      evidence: "Climate scenario, urban plan, adaptation score, future exposure model",
+      score: 67,
+      colour: "rose"
+    }
+  ],
+  decisionRoutes: [
+    {
+      route: "Integrated approval",
+      threshold: "Concrete works are technically justified and supported by watershed, drainage, maintenance, zoning, warning, and climate-planning measures.",
+      action: "Approve as a full flood-risk reduction programme with measurable impact indicators.",
+      colour: "success"
+    },
+    {
+      route: "Nature-based redesign",
+      threshold: "Flood risk is real but concrete-only design ignores upstream runoff, wetlands, mangroves, retention, or land-use controls.",
+      action: "Redesign to include nature-based and planning interventions before approval.",
+      colour: "info"
+    },
+    {
+      route: "Maintenance-first intervention",
+      threshold: "Flooding is mainly caused by blocked drainage, siltation, pump failure, or poor operation.",
+      action: "Fund drainage cleaning, desilting, pump testing, and maintenance before new construction.",
+      colour: "warning"
+    },
+    {
+      route: "Reject contract-generation project",
+      threshold: "Project mainly creates construction spend without measurable flood-risk reduction, hydrology, or lifecycle plan.",
+      action: "Reject, publish reason, and reroute budget to higher-impact flood-risk measures.",
+      colour: "danger"
+    }
+  ],
+  riskReductionMetrics: [
+    "Flood-depth reduction.",
+    "Flood-duration reduction.",
+    "Households protected.",
+    "Roads kept passable.",
+    "Evacuation reduction.",
+    "Agricultural loss reduction.",
+    "Drainage blockage reduction.",
+    "Wetland or mangrove area restored.",
+    "Warning lead time.",
+    "Maintenance completion rate."
+  ],
+  antiCorruptionControls: [
+    "Compare concrete option against non-concrete alternatives.",
+    "Require basin-level hydrology before approving local works.",
+    "Publish maintenance plan and lifecycle cost.",
+    "Measure flood outcomes after real storms.",
+    "Reject duplicate or low-impact concrete packages.",
+    "Use citizen reports to validate persistent flooding.",
+    "Prioritise risk-reduction value, not contract volume.",
+    "Publish cost per household protected."
+  ],
+  implementationFlow: [
+    "Map flood hazard and exposed communities",
+    "Diagnose root causes of flooding",
+    "Compare concrete, nature-based, drainage, zoning, and warning options",
+    "Select integrated intervention package",
+    "Attach maintenance and lifecycle plan",
+    "Publish budget and technical rationale",
+    "Measure storm performance",
+    "Update future budget based on impact"
+  ]
+};
+
+const integratedFloodManagementProjects = [
+  {
+    area: "Bulacan River Wall Cluster",
+    concreteDependence: 91,
+    watershed: 42,
+    drainage: 48,
+    zoning: 36,
+    natureBased: 34,
+    warning: 63,
+    climatePlanning: 45,
+    integratedScore: 39,
+    decision: "Redesign away from concrete-only",
+    colour: "danger",
+    reason: "High concrete dependence with weak watershed, zoning, retention, and nature-based protection."
+  },
+  {
+    area: "Pampanga Urban Drainage Basin",
+    concreteDependence: 74,
+    watershed: 55,
+    drainage: 46,
+    zoning: 51,
+    natureBased: 50,
+    warning: 72,
+    climatePlanning: 58,
+    integratedScore: 56,
+    decision: "Maintenance-first intervention",
+    colour: "warning",
+    reason: "Flooding is strongly affected by drainage blockage, desilting, and flow-capacity maintenance."
+  },
+  {
+    area: "Bicol Retention and Watershed Programme",
+    concreteDependence: 38,
+    watershed: 82,
+    drainage: 65,
+    zoning: 70,
+    natureBased: 84,
+    warning: 78,
+    climatePlanning: 76,
+    integratedScore: 80,
+    decision: "Integrated approval",
+    colour: "success",
+    reason: "Strong retention, watershed, nature-based storage, and climate-adaptation value."
+  },
+  {
+    area: "Leyte Coastal Floodplain",
+    concreteDependence: 69,
+    watershed: 61,
+    drainage: 58,
+    zoning: 54,
+    natureBased: 78,
+    warning: 81,
+    climatePlanning: 73,
+    integratedScore: 68,
+    decision: "Nature-based redesign",
+    colour: "info",
+    reason: "Coastal protection should include mangroves, wetlands, storm-surge modelling, and land-use planning."
+  },
+  {
+    area: "Metro Manila Pump and Drainage Network",
+    concreteDependence: 62,
+    watershed: 48,
+    drainage: 76,
+    zoning: 57,
+    natureBased: 46,
+    warning: 88,
+    climatePlanning: 71,
+    integratedScore: 70,
+    decision: "Approve with operations control",
+    colour: "success",
+    reason: "Dense urban exposure justifies pumps where maintenance, power backup, drainage, and warnings are strong."
+  }
+];
+
+const integratedFloodRadar = [
+  { criterion: "Watershed", concreteOnly: 28, integrated: 82 },
+  { criterion: "Drainage", concreteOnly: 42, integrated: 78 },
+  { criterion: "Solid waste", concreteOnly: 24, integrated: 74 },
+  { criterion: "Zoning", concreteOnly: 21, integrated: 70 },
+  { criterion: "Wetlands", concreteOnly: 18, integrated: 80 },
+  { criterion: "Retention", concreteOnly: 35, integrated: 84 },
+  { criterion: "Warning", concreteOnly: 44, integrated: 88 },
+  { criterion: "Climate planning", concreteOnly: 31, integrated: 81 }
+];
+
+const integratedFloodScenarioTrend = [
+  { year: "2026", concreteOnly: 72, integratedRisk: 58, maintenance: 41, publicProtection: 46 },
+  { year: "2027", concreteOnly: 66, integratedRisk: 64, maintenance: 52, publicProtection: 58 },
+  { year: "2028", concreteOnly: 55, integratedRisk: 71, maintenance: 63, publicProtection: 69 },
+  { year: "2029", concreteOnly: 44, integratedRisk: 79, maintenance: 72, publicProtection: 78 },
+  { year: "2030", concreteOnly: 35, integratedRisk: 86, maintenance: 81, publicProtection: 86 }
+];
+
+const floodSystemRootCauses = [
+  {
+    cause: "Upstream runoff and deforestation",
+    concreteOnlyFailure: "Downstream walls cannot fully compensate for fast runoff and siltation.",
+    integratedFix: "Watershed restoration, slope management, river-basin planning.",
+    severity: 82
+  },
+  {
+    cause: "Blocked drainage and solid waste",
+    concreteOnlyFailure: "New canals fail when trash and silt block flow.",
+    integratedFix: "Drainage maintenance, solid waste control, public reporting, desilting.",
+    severity: 86
+  },
+  {
+    cause: "Floodplain occupation",
+    concreteOnlyFailure: "Structures in flood-prone land keep people exposed.",
+    integratedFix: "Zoning, building-permit screening, relocation support, critical-facility planning.",
+    severity: 78
+  },
+  {
+    cause: "Lost wetlands and mangroves",
+    concreteOnlyFailure: "Coastal and lowland storage disappears, increasing storm-surge and flood risk.",
+    integratedFix: "Wetland restoration, mangrove protection, coastal buffer planning.",
+    severity: 74
+  },
+  {
+    cause: "Weak maintenance",
+    concreteOnlyFailure: "Infrastructure exists but stops functioning during real storms.",
+    integratedFix: "Lifecycle budgets, pump tests, drainage logs, post-storm inspections.",
+    severity: 88
+  },
+  {
+    cause: "No early warning or response integration",
+    concreteOnlyFailure: "Even good structures cannot eliminate all flood risk.",
+    integratedFix: "Sensors, warnings, evacuation routes, LGU drills, public alerts.",
+    severity: 69
+  }
+];
+
+
+const independentEngineeringBoardOperatingModel = {
+  title: "Independent Engineering Board",
+  principle:
+    "High-value flood-control engineering decisions should be protected from local political pressure.",
+  purpose:
+    "This module separates technical approval from political influence by requiring high-value flood-control projects to pass review by a national technical board composed of independent engineers, hydrologists, watershed experts, university specialists, LGU disaster-risk officers, and civil society observers.",
+  policyRule:
+    "No independent technical review, no high-value flood-control approval.",
+  vulnerability:
+    "District engineering offices are vulnerable because they sit close to local political pressure, budget influence, contractor pressure, and local patronage networks.",
+  boardComposition: [
+    "DPWH engineers outside the district.",
+    "PAGASA hydrologists.",
+    "DENR watershed experts.",
+    "UP engineering experts.",
+    "LGU disaster-risk officers.",
+    "Independent civil society observers."
+  ],
+  decisionStages: [
+    {
+      stage: "Project submission",
+      icon: "📄",
+      control: "District proposal is submitted with coordinates, hydrology, BOQ, design, cost, maintenance plan, and flood-risk justification.",
+      output: "Complete technical dossier",
+      score: 72,
+      colour: "cyan"
+    },
+    {
+      stage: "Conflict screen",
+      icon: "🧭",
+      control: "Reviewer independence is checked, including district distance, contractor links, political exposure, and prior involvement.",
+      output: "Independent panel clearance",
+      score: 86,
+      colour: "violet"
+    },
+    {
+      stage: "Hydrology review",
+      icon: "🌧️",
+      control: "PAGASA and hydrology experts check rainfall assumptions, river flow, flood depth, climate scenarios, and storm recurrence.",
+      output: "Hydrology validation note",
+      score: 89,
+      colour: "blue"
+    },
+    {
+      stage: "Watershed review",
+      icon: "🌿",
+      control: "DENR and watershed experts test whether concrete works fit basin logic, easements, drainage, wetlands, land use, and siltation risk.",
+      output: "Watershed compatibility score",
+      score: 78,
+      colour: "green"
+    },
+    {
+      stage: "Engineering challenge",
+      icon: "🏗️",
+      control: "External engineers challenge design, BOQ, materials, constructability, dimensions, safety, and maintenance feasibility.",
+      output: "Technical challenge memo",
+      score: 84,
+      colour: "orange"
+    },
+    {
+      stage: "LGU disaster-risk review",
+      icon: "🏘️",
+      control: "LGU disaster-risk officers verify local exposure, evacuation routes, critical infrastructure, and community vulnerability.",
+      output: "Local risk validation",
+      score: 81,
+      colour: "amber"
+    },
+    {
+      stage: "Civil society observation",
+      icon: "👁️",
+      control: "Independent observers monitor transparency, publish non-sensitive summaries, and challenge weak evidence.",
+      output: "Public observer note",
+      score: 76,
+      colour: "teal"
+    },
+    {
+      stage: "Board decision",
+      icon: "✅",
+      control: "The board approves, rejects, redesigns, or sends the project to live audit with dissent notes published.",
+      output: "Independent technical decision",
+      score: 91,
+      colour: "emerald"
+    }
+  ],
+  decisionRoutes: [
+    {
+      route: "Approve",
+      threshold: "Strong hydrology, sound design, clear BOQ, high public-safety value, feasible maintenance, and low conflict risk.",
+      action: "Approve with normal transparency, geotagging, and COA checkpoints.",
+      colour: "success"
+    },
+    {
+      route: "Approve with live audit",
+      threshold: "High flood urgency, acceptable design, but procurement, evidence, or ownership risk remains unresolved.",
+      action: "Allow continuation only under live COA audit, drone validation, and payment gates.",
+      colour: "info"
+    },
+    {
+      route: "Redesign",
+      threshold: "Real flood risk exists, but hydrology, watershed logic, cost-benefit, materials, or maintenance plan is weak.",
+      action: "Return to design team with required corrections and publish the reason.",
+      colour: "warning"
+    },
+    {
+      route: "Reject",
+      threshold: "Weak hydrology, poor technical basis, low exposure, political insertion signal, or unresolved conflict of interest.",
+      action: "Reject from funding pipeline and publish technical grounds.",
+      colour: "danger"
+    }
+  ],
+  independenceChecks: [
+    "Reviewer is outside the district.",
+    "Reviewer has no contractor relationship.",
+    "Reviewer has no declared political conflict.",
+    "Reviewer was not involved in the original design.",
+    "Reviewer has relevant technical expertise.",
+    "Dissenting opinions are preserved.",
+    "Public summary is published.",
+    "High-value projects cannot bypass the board."
+  ],
+  technicalReviewCriteria: [
+    "Flood hazard and rainfall assumptions.",
+    "River-basin and watershed logic.",
+    "Engineering design adequacy.",
+    "Bill of quantities and cost reasonableness.",
+    "Material specification and constructability.",
+    "Maintenance feasibility.",
+    "Environmental and social impact.",
+    "Flood-performance metrics.",
+    "Public-safety urgency.",
+    "Procurement and contractor risk."
+  ],
+  decisionFlow: [
+    "Submit technical dossier",
+    "Screen reviewer independence",
+    "Review hydrology and climate assumptions",
+    "Review watershed and land-use logic",
+    "Challenge engineering design and BOQ",
+    "Validate LGU disaster-risk evidence",
+    "Add civil society observer note",
+    "Publish board decision and dissent",
+    "Route to approve, live audit, redesign, or reject"
+  ],
+  dueProcess:
+    "The board should not be a political veto mechanism. It should be a transparent technical safeguard that records evidence, uncertainty, dissenting opinions, and reasons for approval or rejection."
+};
+
+const engineeringBoardReviewProjects = [
+  {
+    project: "Bulacan River Wall",
+    value: 1280,
+    localPressure: 91,
+    hydrology: 44,
+    design: 52,
+    watershed: 39,
+    maintenance: 38,
+    independence: 72,
+    decision: "Redesign or freeze pending review",
+    colour: "danger",
+    reason: "High local pressure, weak hydrology, weak watershed fit, and low maintenance feasibility."
+  },
+  {
+    project: "Pampanga Drainage Grid",
+    value: 890,
+    localPressure: 78,
+    hydrology: 58,
+    design: 61,
+    watershed: 55,
+    maintenance: 44,
+    independence: 76,
+    decision: "Approve with live audit",
+    colour: "warning",
+    reason: "Real flood need exists, but drainage flow validation and maintenance plan are weak."
+  },
+  {
+    project: "Cagayan Floodway",
+    value: 940,
+    localPressure: 42,
+    hydrology: 82,
+    design: 74,
+    watershed: 79,
+    maintenance: 57,
+    independence: 88,
+    decision: "Approve with hydrology update",
+    colour: "info",
+    reason: "Strong basin urgency and better hydrology, but updated rainfall assumptions are required."
+  },
+  {
+    project: "Metro Manila Pump Upgrade",
+    value: 760,
+    localPressure: 46,
+    hydrology: 76,
+    design: 84,
+    watershed: 68,
+    maintenance: 72,
+    independence: 85,
+    decision: "Approve with operational testing",
+    colour: "success",
+    reason: "High public-safety urgency and strong design, but pump stress testing must be completed."
+  },
+  {
+    project: "Leyte Coastal Barrier",
+    value: 530,
+    localPressure: 63,
+    hydrology: 49,
+    design: 57,
+    watershed: 52,
+    maintenance: 53,
+    independence: 74,
+    decision: "Redesign coastal model",
+    colour: "warning",
+    reason: "Storm-surge, sea-level-rise, displacement, and environmental review need strengthening."
+  }
+];
+
+const engineeringBoardDecisionTrend = [
+  { month: "Jan", submitted: 42, approved: 12, liveAudit: 8, redesign: 15, rejected: 7 },
+  { month: "Feb", submitted: 58, approved: 18, liveAudit: 12, redesign: 19, rejected: 9 },
+  { month: "Mar", submitted: 74, approved: 23, liveAudit: 18, redesign: 24, rejected: 9 },
+  { month: "Apr", submitted: 91, approved: 27, liveAudit: 25, redesign: 29, rejected: 10 },
+  { month: "May", submitted: 112, approved: 34, liveAudit: 31, redesign: 36, rejected: 11 },
+  { month: "Jun", submitted: 136, approved: 41, liveAudit: 39, redesign: 43, rejected: 13 }
+];
+
+const engineeringBoardRadar = [
+  { criterion: "Hydrology", district: 46, independent: 86 },
+  { criterion: "Watershed", district: 39, independent: 81 },
+  { criterion: "BOQ scrutiny", district: 44, independent: 84 },
+  { criterion: "Maintenance", district: 42, independent: 76 },
+  { criterion: "Conflict control", district: 31, independent: 90 },
+  { criterion: "Public summary", district: 28, independent: 88 },
+  { criterion: "Dissent record", district: 22, independent: 82 }
+];
+
+
+const whistleblowerProtectionOperatingModel = {
+  title: "Whistleblower and Engineer Protection System",
+  principle:
+    "Honest engineers, COA staff, LGU officers, and citizens will not report ghost projects if they fear retaliation.",
+  purpose:
+    "This module creates a protected disclosure system for anonymous reporting, engineer protection, witness protection, independent complaint review, recovery-linked rewards, anti-retaliation safeguards, and public outcome tracking.",
+  policyRule:
+    "No protected disclosure, no real anti-corruption system.",
+  protectedGroups: [
+    "Honest engineers.",
+    "COA staff.",
+    "LGU officers.",
+    "Citizens.",
+    "Barangay officials.",
+    "Journalists and civil society monitors.",
+    "Procurement staff.",
+    "Technical inspectors."
+  ],
+  solutionNeeds: [
+    "Anonymous reporting.",
+    "Witness protection.",
+    "Financial rewards for verified recovery.",
+    "Legal protection from retaliation.",
+    "Independent complaint review.",
+    "Public tracking of complaint outcomes."
+  ],
+  protectionStages: [
+    {
+      stage: "Anonymous intake",
+      icon: "🕶️",
+      control: "Reporter submits evidence without exposing identity.",
+      output: "Anonymous case token",
+      score: 92,
+      colour: "cyan"
+    },
+    {
+      stage: "Evidence vault",
+      icon: "🔐",
+      control: "Photos, GPS, files, documents, audio, and notes are hashed, timestamped, and access-controlled.",
+      output: "Protected evidence record",
+      score: 86,
+      colour: "blue"
+    },
+    {
+      stage: "Independent triage",
+      icon: "⚖️",
+      control: "A non-political review team separates credible reports from duplicates, errors, or malicious reports.",
+      output: "Triage decision",
+      score: 78,
+      colour: "violet"
+    },
+    {
+      stage: "Anti-retaliation shield",
+      icon: "🛡️",
+      control: "Reporter and engineer protection pathway blocks dismissal, harassment, reassignment, intimidation, or legal threats.",
+      output: "Protection order route",
+      score: 84,
+      colour: "green"
+    },
+    {
+      stage: "Witness pathway",
+      icon: "👥",
+      control: "High-risk reporters are referred to witness protection and secure investigator communication.",
+      output: "Witness safety plan",
+      score: 74,
+      colour: "orange"
+    },
+    {
+      stage: "Recovery reward",
+      icon: "₱",
+      control: "Verified information leading to recovered funds can trigger a lawful reward mechanism.",
+      output: "Reward eligibility review",
+      score: 68,
+      colour: "amber"
+    },
+    {
+      stage: "Public tracking",
+      icon: "📊",
+      control: "Non-sensitive case status is published so reports do not disappear inside bureaucracy.",
+      output: "Public complaint outcome",
+      score: 81,
+      colour: "teal"
+    }
+  ],
+  complaintOutcomes: [
+    {
+      outcome: "Received",
+      meaning: "Report is safely stored and assigned a case token.",
+      publicStatus: "Visible",
+      colour: "info"
+    },
+    {
+      outcome: "Under triage",
+      meaning: "Independent reviewers are checking credibility, duplication, and urgency.",
+      publicStatus: "Visible",
+      colour: "warning"
+    },
+    {
+      outcome: "Inspection assigned",
+      meaning: "Engineer, COA observer, LGU validator, or drone team has been assigned.",
+      publicStatus: "Visible",
+      colour: "cyan"
+    },
+    {
+      outcome: "Verified",
+      meaning: "Evidence supports further audit, payment hold, recovery, or legal review.",
+      publicStatus: "Visible without sensitive details",
+      colour: "success"
+    },
+    {
+      outcome: "Rejected with reason",
+      meaning: "Report was not supported, duplicated, outside scope, or malicious.",
+      publicStatus: "Visible with non-sensitive reason",
+      colour: "danger"
+    },
+    {
+      outcome: "Resolved",
+      meaning: "Corrective action, recovery, inspection, or public finding has been completed.",
+      publicStatus: "Visible",
+      colour: "green"
+    }
+  ],
+  retaliationSignals: [
+    {
+      signal: "Engineer reassigned after reporting",
+      severity: 88,
+      evidence: "Personnel action follows protected report.",
+      action: "Open anti-retaliation review."
+    },
+    {
+      signal: "Reporter threatened or harassed",
+      severity: 94,
+      evidence: "Messages, calls, visits, workplace intimidation, or community pressure.",
+      action: "Escalate to protection pathway."
+    },
+    {
+      signal: "Complaint disappears without status",
+      severity: 81,
+      evidence: "No case token, no audit assignment, no public update.",
+      action: "Require independent complaint review."
+    },
+    {
+      signal: "False administrative case filed",
+      severity: 86,
+      evidence: "Disciplinary complaint appears after disclosure.",
+      action: "Freeze retaliation action pending review."
+    },
+    {
+      signal: "Identity exposed internally",
+      severity: 91,
+      evidence: "Protected reporter identity leaked or shared beyond authorised users.",
+      action: "Audit access logs and sanction breach."
+    },
+    {
+      signal: "Witness pressured to withdraw",
+      severity: 89,
+      evidence: "Withdrawal follows pressure, inducement, threat, or coercion.",
+      action: "Trigger witness-protection review."
+    }
+  ],
+  rewardRules: [
+    "Reward eligibility requires verified evidence.",
+    "Reward should depend on actual recovery or prevention of loss.",
+    "False or malicious reports are excluded.",
+    "Reporter identity must remain protected.",
+    "Reward approval should be independent of the agency being reported.",
+    "Reward status should be tracked without exposing the reporter."
+  ],
+  protectionFlow: [
+    "Submit anonymous report",
+    "Generate case token",
+    "Hash and timestamp evidence",
+    "Classify risk to reporter",
+    "Route to independent triage",
+    "Assign engineer or audit validation",
+    "Trigger anti-retaliation shield if needed",
+    "Refer to witness protection when risk is high",
+    "Track outcome publicly without exposing identity",
+    "Assess reward eligibility after verified recovery"
+  ],
+  dueProcess:
+    "The system must protect reporters while also screening false reports. Every complaint should separate allegation, evidence, verification status, outcome, and appeal route."
+};
+
+const whistleblowerProtectionCases = [
+  {
+    caseId: "WB-2026-00482",
+    reporter: "Anonymous engineer",
+    reportType: "False completion report",
+    project: "Bulacan River Wall",
+    evidence: 82,
+    retaliationRisk: 88,
+    triage: 76,
+    protection: 91,
+    recoveryPotential: 2300,
+    status: "Protection pathway active",
+    colour: "danger",
+    action: "Open anti-retaliation shield and field inspection"
+  },
+  {
+    caseId: "WB-2026-00531",
+    reporter: "COA staff",
+    reportType: "Payment before validation",
+    project: "Pampanga Drainage Grid",
+    evidence: 74,
+    retaliationRisk: 79,
+    triage: 72,
+    protection: 84,
+    recoveryPotential: 1180,
+    status: "Independent review",
+    colour: "warning",
+    action: "Preserve vouchers and inspect site"
+  },
+  {
+    caseId: "WB-2026-00604",
+    reporter: "Citizen",
+    reportType: "Ghost project or wrong location",
+    project: "Iloilo Urban Drainage",
+    evidence: 61,
+    retaliationRisk: 42,
+    triage: 68,
+    protection: 58,
+    recoveryPotential: 320,
+    status: "Inspection assigned",
+    colour: "info",
+    action: "Validate GPS and citizen photos"
+  },
+  {
+    caseId: "WB-2026-00649",
+    reporter: "LGU officer",
+    reportType: "Substandard work",
+    project: "Leyte Coastal Barrier",
+    evidence: 66,
+    retaliationRisk: 71,
+    triage: 70,
+    protection: 75,
+    recoveryPotential: 760,
+    status: "Witness review",
+    colour: "violet",
+    action: "Review material tests and protect source"
+  },
+  {
+    caseId: "WB-2026-00712",
+    reporter: "Community monitor",
+    reportType: "Persistent flooding after completion",
+    project: "Davao Riverbank Works",
+    evidence: 54,
+    retaliationRisk: 28,
+    triage: 52,
+    protection: 45,
+    recoveryPotential: 80,
+    status: "Public tracking",
+    colour: "success",
+    action: "Post-storm impact validation"
+  }
+];
+
+const whistleblowerOutcomeTimeline = [
+  { month: "Jan", reports: 1200, protected: 180, inspected: 90, resolved: 42, recovered: 12 },
+  { month: "Feb", reports: 2100, protected: 310, inspected: 170, resolved: 96, recovered: 24 },
+  { month: "Mar", reports: 3400, protected: 520, inspected: 310, resolved: 190, recovered: 38 },
+  { month: "Apr", reports: 4700, protected: 690, inspected: 480, resolved: 330, recovered: 51 },
+  { month: "May", reports: 5300, protected: 780, inspected: 610, resolved: 470, recovered: 63 },
+  { month: "Jun", reports: 6100, protected: 940, inspected: 780, resolved: 620, recovered: 78 }
+];
+
+const protectionTrustRadar = [
+  { criterion: "Anonymity", current: 72, target: 95 },
+  { criterion: "Witness safety", current: 58, target: 90 },
+  { criterion: "Anti-retaliation", current: 49, target: 92 },
+  { criterion: "Independent review", current: 63, target: 88 },
+  { criterion: "Reward fairness", current: 41, target: 84 },
+  { criterion: "Public tracking", current: 66, target: 91 },
+  { criterion: "Evidence security", current: 70, target: 96 }
+];
+
+const assetRecoveryOperatingModel = {
+  title: "Aggressive Asset Recovery Engine",
+  principle:
+    "Punishment is not enough. Stolen flood-control money must be traced, frozen, forfeited, recovered, and returned to public protection.",
+  purpose:
+    "This module converts corruption findings into a recovery-first operating system. It links suspicious payments, contractor bonds, bank accounts, properties, tax records, lifestyle checks, beneficial ownership, relatives, shell companies, and international asset trails into one legal and financial recovery workflow.",
+  policyRule:
+    "No accountability strategy is complete until public money is recovered.",
+  recoveryTools: [
+    "Bank account freezing.",
+    "Civil forfeiture.",
+    "Contractor bond seizure.",
+    "Property attachment.",
+    "Tax audits.",
+    "Lifestyle checks.",
+    "International asset tracing.",
+    "Plea bargains only if they return money and identify higher-level protectors."
+  ],
+  legallyJustifiedScope: [
+    "Officials connected to the issue.",
+    "DPWH officials and district engineering offices.",
+    "Lawmakers when evidence supports inquiry.",
+    "Contractors and subcontractors.",
+    "Procurement officers.",
+    "Inspection and payment-certification officers.",
+    "Relatives and related entities when legally justified.",
+    "Beneficial owners, shell firms, nominees, and asset holders."
+  ],
+  recoveryStages: [
+    {
+      stage: "Trace",
+      title: "Follow the payment trail",
+      icon: "🔎",
+      control: "Connect contract payments, vouchers, bank alerts, ownership links, and asset registries.",
+      output: "Money-flow graph",
+      score: 74,
+      colour: "cyan"
+    },
+    {
+      stage: "Freeze",
+      title: "Stop dissipation of assets",
+      icon: "🧊",
+      control: "Request lawful bank account freezes, payment holds, bond holds, and asset preservation.",
+      output: "Freeze order pathway",
+      score: 82,
+      colour: "blue"
+    },
+    {
+      stage: "Forfeit",
+      title: "Use civil forfeiture and property attachment",
+      icon: "⚖️",
+      control: "Attach properties, vehicles, bank assets, corporate interests, and suspicious holdings.",
+      output: "Forfeiture case bundle",
+      score: 66,
+      colour: "violet"
+    },
+    {
+      stage: "Audit wealth",
+      title: "Tax and lifestyle checks",
+      icon: "🏛️",
+      control: "Compare lawful income, declared assets, contracts, lifestyle, relatives, and beneficial ownership.",
+      output: "Unexplained wealth review",
+      score: 71,
+      colour: "orange"
+    },
+    {
+      stage: "Recover",
+      title: "Return money to public protection",
+      icon: "₱",
+      control: "Recover overpayments, seize bonds, settle only with return of money and higher-level naming.",
+      output: "Recovered funds dashboard",
+      score: 58,
+      colour: "green"
+    },
+    {
+      stage: "Rebuild",
+      title: "Recycle recovered funds into verified flood protection",
+      icon: "🌊",
+      control: "Redirect recovered money into audited flood-risk, drainage, maintenance, and climate-resilience works.",
+      output: "Public reinvestment ledger",
+      score: 64,
+      colour: "teal"
+    }
+  ],
+  recoveryFlow: [
+    "Open suspicious project case",
+    "Preserve contracts, vouchers, and BOQ files",
+    "Map payments to bank, property, tax, and ownership records",
+    "Check contractor bonds and unpaid claims",
+    "Run legally justified lifestyle checks",
+    "Freeze bank accounts or assets where evidence supports it",
+    "Pursue civil forfeiture and property attachment",
+    "Trace international assets when needed",
+    "Accept plea bargains only with money return and higher-level disclosure",
+    "Publish recovered amount and reinvestment status"
+  ],
+  decisionRoutes: [
+    {
+      route: "Immediate freeze",
+      threshold: "Payment-before-proof, ghost-project signal, asset-flight risk, or falsified completion evidence.",
+      action: "Freeze remaining payments, preserve bank and asset trail, and open recovery review.",
+      colour: "danger"
+    },
+    {
+      route: "Bond seizure",
+      threshold: "Contractor underdelivery, substandard work, abandonment, or false certification.",
+      action: "Call contractor performance bond and recover public funds.",
+      colour: "warning"
+    },
+    {
+      route: "Civil forfeiture",
+      threshold: "Assets appear disproportionate to lawful income or linked to suspicious public works payments.",
+      action: "File civil forfeiture or property attachment pathway.",
+      colour: "info"
+    },
+    {
+      route: "Tax and lifestyle review",
+      threshold: "Lifestyle, property, corporate, or relative-linked assets require lawful explanation.",
+      action: "Refer to tax, AML, and lawful lifestyle-check workflow.",
+      colour: "violet"
+    },
+    {
+      route: "Conditional plea",
+      threshold: "Cooperation is useful only if funds are returned and higher-level protectors are identified.",
+      action: "Allow negotiated pathway only with recovery, testimony, and verified asset disclosure.",
+      colour: "success"
+    }
+  ],
+  dueProcess:
+    "All asset recovery steps must be evidence-based, legally authorised, proportionate, documented, and separated from political accusation. The system should show allegation, evidence, legal basis, uncertainty, action taken, and appeal route."
+};
+
+const assetRecoveryTargets = [
+  {
+    target: "NorthDelta Builders portfolio",
+    suspiciousPayments: 2300,
+    bankFreeze: 78,
+    bondSeizure: 72,
+    propertyAttachment: 64,
+    taxAudit: 69,
+    lifestyleCheck: 81,
+    internationalTrace: 35,
+    recoveryPotential: 3200,
+    status: "Immediate freeze",
+    colour: "danger",
+    reason: "High-risk project cluster, weak ownership disclosure, repeated wins, and payment-before-proof exposure."
+  },
+  {
+    target: "Prime Dike Corp variation orders",
+    suspiciousPayments: 1180,
+    bankFreeze: 62,
+    bondSeizure: 66,
+    propertyAttachment: 48,
+    taxAudit: 61,
+    lifestyleCheck: 58,
+    internationalTrace: 22,
+    recoveryPotential: 1450,
+    status: "Bond seizure review",
+    colour: "warning",
+    reason: "Variation-order spike and incomplete evidence require cost recovery and procurement audit."
+  },
+  {
+    target: "CoastalShield coastal packages",
+    suspiciousPayments: 760,
+    bankFreeze: 44,
+    bondSeizure: 51,
+    propertyAttachment: 39,
+    taxAudit: 55,
+    lifestyleCheck: 49,
+    internationalTrace: 18,
+    recoveryPotential: 820,
+    status: "Enhanced recovery review",
+    colour: "info",
+    reason: "Medium ownership risk and incomplete technical modelling require targeted review."
+  },
+  {
+    target: "Suspended payment pool",
+    suspiciousPayments: 4100,
+    bankFreeze: 86,
+    bondSeizure: 74,
+    propertyAttachment: 57,
+    taxAudit: 63,
+    lifestyleCheck: 70,
+    internationalTrace: 41,
+    recoveryPotential: 5200,
+    status: "Preserve and recover",
+    colour: "danger",
+    reason: "Suspended payments can be protected immediately while evidence is consolidated."
+  },
+  {
+    target: "Lower-risk monitored contractors",
+    suspiciousPayments: 380,
+    bankFreeze: 24,
+    bondSeizure: 31,
+    propertyAttachment: 19,
+    taxAudit: 28,
+    lifestyleCheck: 22,
+    internationalTrace: 8,
+    recoveryPotential: 210,
+    status: "Monitor routinely",
+    colour: "success",
+    reason: "No immediate asset recovery trigger, continue standard audit and performance monitoring."
+  }
+];
+
+const assetRecoveryToolMatrix = [
+  { tool: "Bank account freezing", speed: 86, recovery: 78, legalComplexity: 64, deterrence: 82 },
+  { tool: "Civil forfeiture", speed: 52, recovery: 91, legalComplexity: 86, deterrence: 88 },
+  { tool: "Contractor bond seizure", speed: 74, recovery: 69, legalComplexity: 46, deterrence: 71 },
+  { tool: "Property attachment", speed: 48, recovery: 83, legalComplexity: 78, deterrence: 84 },
+  { tool: "Tax audits", speed: 61, recovery: 58, legalComplexity: 52, deterrence: 76 },
+  { tool: "Lifestyle checks", speed: 57, recovery: 63, legalComplexity: 67, deterrence: 80 },
+  { tool: "International asset tracing", speed: 28, recovery: 72, legalComplexity: 93, deterrence: 77 },
+  { tool: "Conditional plea bargain", speed: 69, recovery: 74, legalComplexity: 71, deterrence: 66 }
+];
+
+const assetRecoveryTimeline = [
+  { phase: "Case opened", fundsTraced: 12, fundsFrozen: 4, fundsRecovered: 0, legalReadiness: 28 },
+  { phase: "Records preserved", fundsTraced: 28, fundsFrozen: 18, fundsRecovered: 3, legalReadiness: 42 },
+  { phase: "Bank and bond review", fundsTraced: 51, fundsFrozen: 38, fundsRecovered: 14, legalReadiness: 56 },
+  { phase: "Property and tax review", fundsTraced: 69, fundsFrozen: 54, fundsRecovered: 26, legalReadiness: 67 },
+  { phase: "Forfeiture filed", fundsTraced: 78, fundsFrozen: 63, fundsRecovered: 44, legalReadiness: 74 },
+  { phase: "Recovery order", fundsTraced: 86, fundsFrozen: 71, fundsRecovered: 62, legalReadiness: 81 },
+  { phase: "Reinvestment ledger", fundsTraced: 91, fundsFrozen: 66, fundsRecovered: 78, legalReadiness: 88 }
+];
+
+const assetRecoveryRedFlags = [
+  {
+    flag: "Lifestyle inconsistent with lawful income",
+    severity: 91,
+    evidence: "Property, vehicles, travel, corporate holdings, and declared income do not align.",
+    action: "Refer for lawful lifestyle, tax, and asset review."
+  },
+  {
+    flag: "Assets held by relatives or nominees",
+    severity: 86,
+    evidence: "Property or company ownership appears through related persons or nominee structures.",
+    action: "Map relatives and related entities where legally justified."
+  },
+  {
+    flag: "Contractor bond available",
+    severity: 74,
+    evidence: "Performance bond or warranty may be callable due to underdelivery or substandard work.",
+    action: "Prepare bond seizure pathway."
+  },
+  {
+    flag: "Unexplained property purchase after payment",
+    severity: 83,
+    evidence: "Asset acquisition follows large public-works payment release.",
+    action: "Open property attachment and civil forfeiture review."
+  },
+  {
+    flag: "Cross-border movement signal",
+    severity: 68,
+    evidence: "Funds, company links, or assets appear outside national jurisdiction.",
+    action: "Open international asset tracing request."
+  },
+  {
+    flag: "Plea bargain without recovery",
+    severity: 89,
+    evidence: "Cooperation offers no meaningful returned funds or higher-level disclosure.",
+    action: "Reject or renegotiate conditional plea terms."
+  }
+];
+
+const realtimeCoaAuditOperatingModel = {
+  title: "Real-Time COA Audit Operating System",
+  principle:
+    "The Commission on Audit should not only discover problems after funds are gone.",
+  purpose:
+    "This module moves audit from post-mortem review to continuous project assurance. Every flood-control project should pass pre-audit, live audit, payment audit, and post-audit gates so technical, procurement, physical, financial, and flood-performance risks are detected before public money disappears.",
+  auditRule:
+    "No audit clearance, no unverified payment release.",
+  auditStages: [
+    {
+      stage: "Before project",
+      title: "Pre-audit risk scoring",
+      icon: "🧭",
+      timing: "Before procurement or mobilisation",
+      control: "Technical and procurement risk scoring.",
+      evidence: "Flood-risk model, hydrology justification, BOQ, procurement plan, contractor integrity, ownership disclosure.",
+      failureCaught: "Wrong project, weak design, political insertion, captured procurement, or risky contractor.",
+      action: "Approve, redesign, reject insertion, or route to enhanced review.",
+      score: 74,
+      colour: "cyan"
+    },
+    {
+      stage: "During project",
+      title: "Live audit validation",
+      icon: "📍",
+      timing: "During construction",
+      control: "Geotagged progress validation.",
+      evidence: "Before-during-after photos, drone footage, satellite comparison, engineer reports, material-test uploads.",
+      failureCaught: "Ghost project, wrong location, incomplete work, weak materials, or false progress claim.",
+      action: "Continue, require correction, inspect physically, or freeze milestone.",
+      score: 68,
+      colour: "blue"
+    },
+    {
+      stage: "Before payment",
+      title: "Payment audit gate",
+      icon: "₱",
+      timing: "Before every milestone release",
+      control: "Independent physical inspection.",
+      evidence: "Inspection sign-off, BOQ-to-actual comparison, concrete test, steel length, sheet pile depth, payment voucher review.",
+      failureCaught: "Payment before completion, overbilling, underdelivery, falsified certificate, or unsupported variation order.",
+      action: "Release, hold, freeze, recover, or refer for legal review.",
+      score: 82,
+      colour: "orange"
+    },
+    {
+      stage: "After completion",
+      title: "Post-audit performance test",
+      icon: "🌧️",
+      timing: "Rainy season and post-storm period",
+      control: "Flood-performance testing during rainy season.",
+      evidence: "Flood-depth delta, flood-duration delta, road passability, evacuation change, household protection, maintenance logs.",
+      failureCaught: "Completed project with no measurable flood reduction or weak maintenance survival.",
+      action: "Accept, require repair, block repeat funding, or open impact audit.",
+      score: 61,
+      colour: "green"
+    }
+  ],
+  auditFlow: [
+    "Register project in ledger",
+    "Run technical and procurement pre-audit",
+    "Check contractor and ownership risk",
+    "Validate geotagged progress during construction",
+    "Compare BOQ against actual works",
+    "Require independent physical inspection before payment",
+    "Release, hold, freeze, or recover funds",
+    "Measure flood performance after completion",
+    "Publish non-sensitive audit status"
+  ],
+  auditDataFields: [
+    "Project ID and GPS coordinates",
+    "Flood-risk and hydrology justification",
+    "Procurement and contractor-risk score",
+    "Beneficial ownership disclosure",
+    "BOQ and variation orders",
+    "Geotagged photo timeline",
+    "Drone and satellite validation",
+    "Material test results",
+    "Payment vouchers and milestone approvals",
+    "Post-storm flood-performance metrics",
+    "COA finding, action, and closure status"
+  ],
+  decisionRoutes: [
+    {
+      route: "Clear for next stage",
+      threshold: "Evidence complete, risk acceptable, physical progress verified.",
+      action: "Allow next stage with standard public ledger update.",
+      colour: "success"
+    },
+    {
+      route: "Enhanced audit",
+      threshold: "Moderate risk, incomplete documentation, or public complaint cluster.",
+      action: "Continue only with stronger inspection and evidence upload.",
+      colour: "info"
+    },
+    {
+      route: "Hold payment",
+      threshold: "Evidence is missing or independent inspection is pending.",
+      action: "Withhold milestone payment until proof is complete.",
+      colour: "warning"
+    },
+    {
+      route: "Freeze and recover",
+      threshold: "Payment-before-proof, ghost signal, falsified completion, or substandard construction.",
+      action: "Freeze remaining payments, preserve evidence, and open recovery/legal review.",
+      colour: "danger"
+    }
+  ]
+};
+
+const coaAuditProjectGates = [
+  {
+    project: "Bulacan River Wall",
+    preAudit: 42,
+    liveAudit: 31,
+    paymentGate: 25,
+    postAudit: 18,
+    paymentReleased: 72,
+    status: "Freeze and inspect",
+    colour: "danger",
+    reason: "High payment release with weak physical validation, missing geotags, and incomplete material evidence."
+  },
+  {
+    project: "Pampanga Drainage Grid",
+    preAudit: 56,
+    liveAudit: 49,
+    paymentGate: 44,
+    postAudit: 35,
+    paymentReleased: 64,
+    status: "Hold payment",
+    colour: "warning",
+    reason: "Variation-order and citizen complaint signals require flow-capacity and after-construction proof."
+  },
+  {
+    project: "Cagayan Floodway",
+    preAudit: 76,
+    liveAudit: 70,
+    paymentGate: 63,
+    postAudit: 41,
+    paymentReleased: 41,
+    status: "Enhanced audit",
+    colour: "info",
+    reason: "High public urgency and acceptable evidence, but rainy-season performance still needs testing."
+  },
+  {
+    project: "Metro Manila Pump Upgrade",
+    preAudit: 84,
+    liveAudit: 81,
+    paymentGate: 76,
+    postAudit: 52,
+    paymentReleased: 58,
+    status: "Operational test required",
+    colour: "info",
+    reason: "Strong delivery evidence, but pump stress testing and post-storm operational proof remain pending."
+  },
+  {
+    project: "Davao Riverbank Works",
+    preAudit: 79,
+    liveAudit: 82,
+    paymentGate: 77,
+    postAudit: 73,
+    paymentReleased: 73,
+    status: "Clear with monitoring",
+    colour: "success",
+    reason: "Better evidence maturity and routine post-storm maintenance monitoring are sufficient."
+  }
+];
+
+const coaAuditPulseTimeline = [
+  { phase: "Design", planned: 82, completed: 64, risk: 38 },
+  { phase: "Procurement", planned: 78, completed: 52, risk: 61 },
+  { phase: "Mobilisation", planned: 74, completed: 58, risk: 54 },
+  { phase: "Construction", planned: 86, completed: 49, risk: 76 },
+  { phase: "Payment", planned: 91, completed: 42, risk: 84 },
+  { phase: "Completion", planned: 72, completed: 36, risk: 69 },
+  { phase: "Rainy season", planned: 68, completed: 28, risk: 73 }
+];
+
+const coaAuditEvidenceMaturity = [
+  { item: "Technical design", before: 58, realtime: 82 },
+  { item: "Procurement file", before: 44, realtime: 76 },
+  { item: "Geotagged progress", before: 31, realtime: 79 },
+  { item: "Physical inspection", before: 38, realtime: 84 },
+  { item: "Payment proof", before: 46, realtime: 88 },
+  { item: "Storm impact", before: 24, realtime: 67 },
+  { item: "Public status", before: 19, realtime: 74 }
+];
+
+const coaAuditAlerts = [
+  {
+    alert: "Payment requested before independent inspection",
+    severity: 91,
+    evidence: "Payment voucher exists but physical validation remains incomplete.",
+    action: "Hold payment and assign field inspection."
+  },
+  {
+    alert: "Geotagged progress missing",
+    severity: 86,
+    evidence: "Before or during photos are absent, weak, duplicated, or not GPS-linked.",
+    action: "Require geotagged evidence and satellite check."
+  },
+  {
+    alert: "Variation order not technically justified",
+    severity: 78,
+    evidence: "Cost change exists without engineering rationale or BOQ reconciliation.",
+    action: "Route to procurement and engineering audit."
+  },
+  {
+    alert: "Post-storm performance not measured",
+    severity: 73,
+    evidence: "Project marked complete but flood-depth and duration outcomes are unknown.",
+    action: "Open rainy-season performance audit."
+  },
+  {
+    alert: "Material-test result missing",
+    severity: 84,
+    evidence: "Concrete, steel, sheet pile, or drainage-capacity tests are incomplete.",
+    action: "Block structural milestone release."
   }
 ];
 
@@ -5975,6 +8955,2975 @@ Do not award public works contracts to firms without verified beneficial ownersh
             >
               <Download size={16} />
               Download ownership memo
+            </button>
+          </div>
+        </div>
+
+
+        <div className="coaRealtimeCoreDashboard glass">
+          <div className="coaRealtimeHeader">
+            <div>
+              <p className="eyebrow">Module 8 real-time audit engine</p>
+              <h2>{realtimeCoaAuditOperatingModel.title}</h2>
+              <p>{realtimeCoaAuditOperatingModel.purpose}</p>
+            </div>
+
+            <div className="coaAuditCore">
+              <div className="coaAuditRing ringOne"></div>
+              <div className="coaAuditRing ringTwo"></div>
+              <div className="coaAuditRing ringThree"></div>
+              <ClipboardCheck size={36} />
+              <strong>Live COA</strong>
+              <span>Audit before money is gone</span>
+            </div>
+          </div>
+
+          <div className="coaAuditRule">
+            <AlertTriangle size={22} />
+            <p>
+              <strong>{realtimeCoaAuditOperatingModel.auditRule}</strong> Audit must happen before project approval,
+              during construction, before payment, and after rainy-season performance testing.
+            </p>
+          </div>
+
+          <div className="coaAuditStageGrid">
+            {realtimeCoaAuditOperatingModel.auditStages.map((stage, index) => (
+              <motion.div
+                className={`coaAuditStageCard ${stage.colour}`}
+                key={stage.stage}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -8, rotateX: 3, rotateY: -3 }}
+                transition={{ delay: index * 0.08 }}
+              >
+                <div className="coaStageTop">
+                  <span>{stage.icon}</span>
+                  <b>{stage.score}</b>
+                </div>
+                <h3>{stage.stage}</h3>
+                <h4>{stage.title}</h4>
+                <p>{stage.control}</p>
+
+                <div className="coaStageDetail">
+                  <strong>Timing</strong>
+                  <span>{stage.timing}</span>
+                </div>
+                <div className="coaStageDetail">
+                  <strong>Evidence</strong>
+                  <span>{stage.evidence}</span>
+                </div>
+                <div className="coaStageDetail">
+                  <strong>Failure caught</strong>
+                  <span>{stage.failureCaught}</span>
+                </div>
+                <div className="coaStageAction">
+                  <strong>{stage.action}</strong>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="coaAuditVisualGrid">
+            <div className="coaAuditCommandPanel">
+              <h3>Real-time audit gate status</h3>
+
+              <div className="coaGateCards">
+                {coaAuditProjectGates.map((item, index) => (
+                  <motion.div
+                    className={`coaGateCard ${item.colour}`}
+                    key={item.project}
+                    initial={{ opacity: 0, x: -18 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ delay: index * 0.06 }}
+                  >
+                    <div className="coaGateTop">
+                      <strong>{item.project}</strong>
+                      <span>{item.status}</span>
+                    </div>
+
+                    <p>{item.reason}</p>
+
+                    <div className="coaGateBars">
+                      <label>Pre-audit <b>{item.preAudit}</b></label>
+                      <div className="bar"><i style={{ width: `${item.preAudit}%` }}></i></div>
+
+                      <label>Live audit <b>{item.liveAudit}</b></label>
+                      <div className="bar"><i style={{ width: `${item.liveAudit}%` }}></i></div>
+
+                      <label>Payment gate <b>{item.paymentGate}</b></label>
+                      <div className="bar"><i style={{ width: `${item.paymentGate}%` }}></i></div>
+
+                      <label>Post-audit <b>{item.postAudit}</b></label>
+                      <div className="bar"><i style={{ width: `${item.postAudit}%` }}></i></div>
+
+                      <label>Payment released <b>{item.paymentReleased}%</b></label>
+                      <div className="bar dangerBar"><i style={{ width: `${item.paymentReleased}%` }}></i></div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            <div className="coaAuditChartPanel">
+              <h3>Audit pulse timeline</h3>
+              <ResponsiveContainer width="100%" height={310}>
+                <ComposedChart data={coaAuditPulseTimeline}>
+                  <CartesianGrid strokeDasharray="3 3" opacity={0.16} />
+                  <XAxis dataKey="phase" />
+                  <YAxis />
+                  <Tooltip />
+                  <Legend />
+                  <Bar dataKey="planned" name="Required audit control" fill="#22d3ee" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="completed" name="Completed evidence" fill="#22c55e" radius={[8, 8, 0, 0]} />
+                  <Line dataKey="risk" name="Residual risk" stroke="#fb7185" strokeWidth={3} />
+                </ComposedChart>
+              </ResponsiveContainer>
+
+              <h3>Evidence maturity improvement</h3>
+              <ResponsiveContainer width="100%" height={310}>
+                <RadarChart data={coaAuditEvidenceMaturity}>
+                  <PolarGrid />
+                  <PolarAngleAxis dataKey="item" />
+                  <PolarRadiusAxis angle={30} domain={[0, 100]} />
+                  <Radar name="Post-mortem audit" dataKey="before" stroke="#fb7185" fill="#fb7185" fillOpacity={0.18} />
+                  <Radar name="Real-time audit" dataKey="realtime" stroke="#22d3ee" fill="#22d3ee" fillOpacity={0.28} />
+                  <Legend />
+                  <Tooltip />
+                </RadarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          <div className="coaAuditAlertGrid">
+            {coaAuditAlerts.map((item, index) => (
+              <motion.div
+                className="coaAuditAlert"
+                key={item.alert}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -5 }}
+                transition={{ delay: index * 0.05 }}
+              >
+                <div>
+                  <strong>{item.alert}</strong>
+                  <p>{item.evidence}</p>
+                  <span>{item.action}</span>
+                </div>
+                <b>{item.severity}</b>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="coaAuditDecisionRoutes">
+            {realtimeCoaAuditOperatingModel.decisionRoutes.map((route) => (
+              <div className={`coaAuditRoute ${route.colour}`} key={route.route}>
+                <strong>{route.route}</strong>
+                <span>{route.threshold}</span>
+                <p>{route.action}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="coaAuditFlow">
+            {realtimeCoaAuditOperatingModel.auditFlow.map((step, index) => (
+              <motion.div
+                className="coaAuditFlowStep"
+                key={step}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.04, type: "spring", stiffness: 130 }}
+              >
+                <span>{index + 1}</span>
+                <p>{step}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="forensicActions">
+            <button onClick={() => scrollToSection("#ledger")}>
+              <Database size={16} />
+              Open project ledger
+            </button>
+
+            <button onClick={() => launchWorkflow("freeze", selectedProject)}>
+              <Siren size={16} />
+              Launch payment audit gate
+            </button>
+
+            <button onClick={() => launchWorkflow("inspect", selectedProject)}>
+              <Satellite size={16} />
+              Launch physical inspection
+            </button>
+
+            <button
+              onClick={() => {
+                const content = `Real-Time COA Audit Memo
+
+Principle:
+${realtimeCoaAuditOperatingModel.principle}
+
+Audit rule:
+${realtimeCoaAuditOperatingModel.auditRule}
+
+Audit model:
+${realtimeCoaAuditOperatingModel.auditStages.map((x) => `- ${x.stage}: ${x.control} Evidence: ${x.evidence} Action: ${x.action}`).join("\\n")}
+
+Project audit gates:
+${coaAuditProjectGates.map((x) => `- ${x.project}: ${x.status}. Pre-audit ${x.preAudit}%, live audit ${x.liveAudit}%, payment gate ${x.paymentGate}%, post-audit ${x.postAudit}%, payment released ${x.paymentReleased}%.`).join("\\n")}
+
+Alerts:
+${coaAuditAlerts.map((x) => `- ${x.alert}: severity ${x.severity}, action: ${x.action}`).join("\\n")}
+
+Recommendation:
+Make COA audit real-time by requiring technical and procurement pre-audit, geotagged live validation, independent inspection before payment, and rainy-season flood-performance testing after completion.
+`;
+                downloadTextFile("real_time_coa_audit_memo.txt", content);
+                setLastExport("Real-time COA audit memo downloaded");
+              }}
+            >
+              <Download size={16} />
+              Download COA audit memo
+            </button>
+          </div>
+        </div>
+
+
+        <div className="assetRecoveryCoreDashboard glass">
+          <div className="assetRecoveryHeader">
+            <div>
+              <p className="eyebrow">Module 9 asset recovery engine</p>
+              <h2>{assetRecoveryOperatingModel.title}</h2>
+              <p>{assetRecoveryOperatingModel.purpose}</p>
+            </div>
+
+            <div className="assetRecoveryVault">
+              <div className="assetVaultRing one"></div>
+              <div className="assetVaultRing two"></div>
+              <div className="assetVaultRing three"></div>
+              <Scale size={38} />
+              <strong>Recover</strong>
+              <span>Trace, freeze, forfeit, return</span>
+            </div>
+          </div>
+
+          <div className="assetRecoveryRule">
+            <Siren size={22} />
+            <p>
+              <strong>{assetRecoveryOperatingModel.policyRule}</strong> Lifestyle checks, asset tracing,
+              bond seizure, forfeiture, tax review, and plea bargaining must be evidence-based and legally justified.
+            </p>
+          </div>
+
+          <div className="assetRecoveryStageGrid">
+            {assetRecoveryOperatingModel.recoveryStages.map((stage, index) => (
+              <motion.div
+                className={`assetStageCard ${stage.colour}`}
+                key={stage.stage}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -8, rotateX: 3, rotateY: -3 }}
+                transition={{ delay: index * 0.07 }}
+              >
+                <div className="assetStageTop">
+                  <span>{stage.icon}</span>
+                  <b>{stage.score}</b>
+                </div>
+                <h3>{stage.stage}</h3>
+                <h4>{stage.title}</h4>
+                <p>{stage.control}</p>
+                <div className="assetStageOutput">
+                  <strong>Output</strong>
+                  <span>{stage.output}</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="assetRecoveryVisualGrid">
+            <div className="assetRecoveryCommandPanel">
+              <h3>Recovery target scorecards</h3>
+
+              <div className="assetTargetGrid">
+                {assetRecoveryTargets.map((item, index) => (
+                  <motion.div
+                    className={`assetTargetCard ${item.colour}`}
+                    key={item.target}
+                    initial={{ opacity: 0, x: -18 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ delay: index * 0.06 }}
+                  >
+                    <div className="assetTargetTop">
+                      <strong>{item.target}</strong>
+                      <span>{item.status}</span>
+                    </div>
+
+                    <p>{item.reason}</p>
+
+                    <div className="assetRecoveryAmount">
+                      <span>Recovery potential</span>
+                      <b>₱{item.recoveryPotential.toLocaleString()}M</b>
+                    </div>
+
+                    <div className="assetBars">
+                      <label>Bank freeze <b>{item.bankFreeze}</b></label>
+                      <div className="bar"><i style={{ width: `${item.bankFreeze}%` }}></i></div>
+
+                      <label>Bond seizure <b>{item.bondSeizure}</b></label>
+                      <div className="bar"><i style={{ width: `${item.bondSeizure}%` }}></i></div>
+
+                      <label>Property attachment <b>{item.propertyAttachment}</b></label>
+                      <div className="bar"><i style={{ width: `${item.propertyAttachment}%` }}></i></div>
+
+                      <label>Tax audit <b>{item.taxAudit}</b></label>
+                      <div className="bar"><i style={{ width: `${item.taxAudit}%` }}></i></div>
+
+                      <label>Lifestyle check <b>{item.lifestyleCheck}</b></label>
+                      <div className="bar"><i style={{ width: `${item.lifestyleCheck}%` }}></i></div>
+
+                      <label>International trace <b>{item.internationalTrace}</b></label>
+                      <div className="bar"><i style={{ width: `${item.internationalTrace}%` }}></i></div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            <div className="assetRecoveryChartPanel">
+              <h3>Recovery timeline simulator</h3>
+              <ResponsiveContainer width="100%" height={320}>
+                <ComposedChart data={assetRecoveryTimeline}>
+                  <CartesianGrid strokeDasharray="3 3" opacity={0.16} />
+                  <XAxis dataKey="phase" />
+                  <YAxis />
+                  <Tooltip />
+                  <Legend />
+                  <Bar dataKey="fundsTraced" name="Funds traced" fill="#22d3ee" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="fundsFrozen" name="Funds frozen" fill="#a78bfa" radius={[8, 8, 0, 0]} />
+                  <Line dataKey="fundsRecovered" name="Funds recovered" stroke="#22c55e" strokeWidth={3} />
+                  <Line dataKey="legalReadiness" name="Legal readiness" stroke="#f59e0b" strokeWidth={3} />
+                </ComposedChart>
+              </ResponsiveContainer>
+
+              <h3>Recovery tool matrix</h3>
+              <ResponsiveContainer width="100%" height={320}>
+                <RadarChart data={assetRecoveryToolMatrix}>
+                  <PolarGrid />
+                  <PolarAngleAxis dataKey="tool" />
+                  <PolarRadiusAxis angle={30} domain={[0, 100]} />
+                  <Radar name="Recovery power" dataKey="recovery" stroke="#22c55e" fill="#22c55e" fillOpacity={0.22} />
+                  <Radar name="Speed" dataKey="speed" stroke="#22d3ee" fill="#22d3ee" fillOpacity={0.18} />
+                  <Radar name="Legal complexity" dataKey="legalComplexity" stroke="#fb7185" fill="#fb7185" fillOpacity={0.12} />
+                  <Legend />
+                  <Tooltip />
+                </RadarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          <div className="assetRecoveryToolsGrid">
+            {assetRecoveryOperatingModel.recoveryTools.map((tool, index) => (
+              <motion.div
+                className="assetToolCard"
+                key={tool}
+                initial={{ opacity: 0, scale: 0.84 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                whileHover={{ y: -6 }}
+                transition={{ delay: index * 0.045, type: "spring", stiffness: 130 }}
+              >
+                <span>{index + 1}</span>
+                <p>{tool}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="assetRecoveryAlertGrid">
+            {assetRecoveryRedFlags.map((item, index) => (
+              <motion.div
+                className="assetRecoveryAlert"
+                key={item.flag}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -5 }}
+                transition={{ delay: index * 0.05 }}
+              >
+                <div>
+                  <strong>{item.flag}</strong>
+                  <p>{item.evidence}</p>
+                  <span>{item.action}</span>
+                </div>
+                <b>{item.severity}</b>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="assetRecoveryDecisionRoutes">
+            {assetRecoveryOperatingModel.decisionRoutes.map((route) => (
+              <div className={`assetRecoveryRoute ${route.colour}`} key={route.route}>
+                <strong>{route.route}</strong>
+                <span>{route.threshold}</span>
+                <p>{route.action}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="assetRecoveryScope">
+            <h3>Legally justified lifestyle-check and asset-tracing scope</h3>
+            <div>
+              {assetRecoveryOperatingModel.legallyJustifiedScope.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+            </div>
+          </div>
+
+          <div className="assetRecoveryFlow">
+            {assetRecoveryOperatingModel.recoveryFlow.map((step, index) => (
+              <motion.div
+                className="assetFlowStep"
+                key={step}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.04, type: "spring", stiffness: 130 }}
+              >
+                <span>{index + 1}</span>
+                <p>{step}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="assetDueProcess">
+            <ShieldCheck size={22} />
+            <p>{assetRecoveryOperatingModel.dueProcess}</p>
+          </div>
+
+          <div className="forensicActions">
+            <button onClick={() => scrollToSection("#warroom")}>
+              <Gauge size={16} />
+              Open recovery War Room
+            </button>
+
+            <button onClick={() => scrollToSection("#legalcase")}>
+              <Scale size={16} />
+              Open legal case builder
+            </button>
+
+            <button onClick={() => scrollToSection("#ownership")}>
+              <Network size={16} />
+              Open ownership graph
+            </button>
+
+            <button onClick={() => launchWorkflow("recover", selectedProject)}>
+              <Siren size={16} />
+              Launch recovery workflow
+            </button>
+
+            <button
+              onClick={() => {
+                const content = `Aggressive Asset Recovery Memo
+
+Principle:
+${assetRecoveryOperatingModel.principle}
+
+Policy rule:
+${assetRecoveryOperatingModel.policyRule}
+
+Recovery tools:
+${assetRecoveryOperatingModel.recoveryTools.map((x, i) => `${i + 1}. ${x}`).join("\\n")}
+
+Legally justified scope:
+${assetRecoveryOperatingModel.legallyJustifiedScope.map((x) => `- ${x}`).join("\\n")}
+
+Recovery targets:
+${assetRecoveryTargets.map((x) => `- ${x.target}: ${x.status}, suspicious payments PHP ${x.suspiciousPayments}M, recovery potential PHP ${x.recoveryPotential}M. Reason: ${x.reason}`).join("\\n")}
+
+Red flags:
+${assetRecoveryRedFlags.map((x) => `- ${x.flag}: severity ${x.severity}, action: ${x.action}`).join("\\n")}
+
+Due process:
+${assetRecoveryOperatingModel.dueProcess}
+
+Recommendation:
+Create a recovery-first system that traces money, freezes accounts, seizes contractor bonds, attaches properties, uses tax and lifestyle checks where legally justified, traces international assets, and permits plea bargains only when money is returned and higher-level protectors are identified.
+`;
+                downloadTextFile("aggressive_asset_recovery_memo.txt", content);
+                setLastExport("Aggressive asset recovery memo downloaded");
+              }}
+            >
+              <Download size={16} />
+              Download asset recovery memo
+            </button>
+          </div>
+        </div>
+
+
+        <div className="whistleblowerShieldDashboard glass">
+          <div className="whistleblowerShieldHeader">
+            <div>
+              <p className="eyebrow">Module 10 protection engine</p>
+              <h2>{whistleblowerProtectionOperatingModel.title}</h2>
+              <p>{whistleblowerProtectionOperatingModel.purpose}</p>
+            </div>
+
+            <div className="whistleblowerShieldOrb">
+              <div className="shieldPulse one"></div>
+              <div className="shieldPulse two"></div>
+              <div className="shieldPulse three"></div>
+              <LockKeyhole size={38} />
+              <strong>Protected</strong>
+              <span>Anonymous, safe, tracked</span>
+            </div>
+          </div>
+
+          <div className="whistleblowerPolicyRule">
+            <ShieldCheck size={22} />
+            <p>
+              <strong>{whistleblowerProtectionOperatingModel.policyRule}</strong> The system must protect honest
+              engineers, COA staff, LGU officers, and citizens while screening false or malicious reports.
+            </p>
+          </div>
+
+          <div className="protectionStageGrid">
+            {whistleblowerProtectionOperatingModel.protectionStages.map((stage, index) => (
+              <motion.div
+                className={`protectionStageCard ${stage.colour}`}
+                key={stage.stage}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -8, rotateX: 3, rotateY: -3 }}
+                transition={{ delay: index * 0.06 }}
+              >
+                <div className="protectionStageTop">
+                  <span>{stage.icon}</span>
+                  <b>{stage.score}</b>
+                </div>
+                <h3>{stage.stage}</h3>
+                <p>{stage.control}</p>
+                <div className="protectionStageOutput">
+                  <strong>Output</strong>
+                  <span>{stage.output}</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="whistleblowerVisualGrid">
+            <div className="whistleblowerCasesPanel">
+              <h3>Protected disclosure case cards</h3>
+
+              <div className="whistleblowerCaseGrid">
+                {whistleblowerProtectionCases.map((item, index) => (
+                  <motion.div
+                    className={`whistleblowerCaseCard ${item.colour}`}
+                    key={item.caseId}
+                    initial={{ opacity: 0, x: -18 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ delay: index * 0.06 }}
+                  >
+                    <div className="whistleblowerCaseTop">
+                      <strong>{item.caseId}</strong>
+                      <span>{item.status}</span>
+                    </div>
+
+                    <h3>{item.reportType}</h3>
+                    <p>{item.reporter} · {item.project}</p>
+
+                    <div className="whistleblowerReward">
+                      <span>Recovery potential</span>
+                      <b>₱{item.recoveryPotential.toLocaleString()}M</b>
+                    </div>
+
+                    <div className="whistleblowerBars">
+                      <label>Evidence strength <b>{item.evidence}</b></label>
+                      <div className="bar"><i style={{ width: `${item.evidence}%` }}></i></div>
+
+                      <label>Retaliation risk <b>{item.retaliationRisk}</b></label>
+                      <div className="bar dangerBar"><i style={{ width: `${item.retaliationRisk}%` }}></i></div>
+
+                      <label>Triage confidence <b>{item.triage}</b></label>
+                      <div className="bar"><i style={{ width: `${item.triage}%` }}></i></div>
+
+                      <label>Protection readiness <b>{item.protection}</b></label>
+                      <div className="bar"><i style={{ width: `${item.protection}%` }}></i></div>
+                    </div>
+
+                    <button onClick={() => launchWorkflow("whistleblower", selectedProject)}>
+                      {item.action}
+                    </button>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            <div className="whistleblowerChartsPanel">
+              <h3>Protection and outcome timeline</h3>
+              <ResponsiveContainer width="100%" height={320}>
+                <ComposedChart data={whistleblowerOutcomeTimeline}>
+                  <CartesianGrid strokeDasharray="3 3" opacity={0.16} />
+                  <XAxis dataKey="month" />
+                  <YAxis />
+                  <Tooltip />
+                  <Legend />
+                  <Bar dataKey="reports" name="Reports" fill="#22d3ee" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="protected" name="Protected reporters" fill="#a78bfa" radius={[8, 8, 0, 0]} />
+                  <Line dataKey="resolved" name="Resolved outcomes" stroke="#22c55e" strokeWidth={3} />
+                  <Line dataKey="recovered" name="Recovery-linked cases" stroke="#f59e0b" strokeWidth={3} />
+                </ComposedChart>
+              </ResponsiveContainer>
+
+              <h3>Protection trust gap</h3>
+              <ResponsiveContainer width="100%" height={320}>
+                <RadarChart data={protectionTrustRadar}>
+                  <PolarGrid />
+                  <PolarAngleAxis dataKey="criterion" />
+                  <PolarRadiusAxis angle={30} domain={[0, 100]} />
+                  <Radar name="Current" dataKey="current" stroke="#fb7185" fill="#fb7185" fillOpacity={0.16} />
+                  <Radar name="Target" dataKey="target" stroke="#22c55e" fill="#22c55e" fillOpacity={0.22} />
+                  <Legend />
+                  <Tooltip />
+                </RadarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          <div className="complaintOutcomeGrid">
+            {whistleblowerProtectionOperatingModel.complaintOutcomes.map((item) => (
+              <div className={`complaintOutcomeCard ${item.colour}`} key={item.outcome}>
+                <strong>{item.outcome}</strong>
+                <p>{item.meaning}</p>
+                <span>{item.publicStatus}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="retaliationSignalGrid">
+            {whistleblowerProtectionOperatingModel.retaliationSignals.map((item, index) => (
+              <motion.div
+                className="retaliationSignalCard"
+                key={item.signal}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -5 }}
+                transition={{ delay: index * 0.05 }}
+              >
+                <div>
+                  <strong>{item.signal}</strong>
+                  <p>{item.evidence}</p>
+                  <span>{item.action}</span>
+                </div>
+                <b>{item.severity}</b>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="protectedGroupCloud">
+            <h3>People who must be protected</h3>
+            <div>
+              {whistleblowerProtectionOperatingModel.protectedGroups.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+            </div>
+          </div>
+
+          <div className="rewardRulesPanel">
+            <h3>Financial reward rules for verified recovery</h3>
+            <div>
+              {whistleblowerProtectionOperatingModel.rewardRules.map((item, index) => (
+                <div key={item}>
+                  <span>{index + 1}</span>
+                  <p>{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="protectionFlow">
+            {whistleblowerProtectionOperatingModel.protectionFlow.map((step, index) => (
+              <motion.div
+                className="protectionFlowStep"
+                key={step}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.04, type: "spring", stiffness: 130 }}
+              >
+                <span>{index + 1}</span>
+                <p>{step}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="whistleblowerDueProcess">
+            <Scale size={22} />
+            <p>{whistleblowerProtectionOperatingModel.dueProcess}</p>
+          </div>
+
+          <div className="forensicActions">
+            <button onClick={() => scrollToSection("#whistleblower")}>
+              <LockKeyhole size={16} />
+              Open protected intake
+            </button>
+
+            <button onClick={() => scrollToSection("#publicportal")}>
+              <Eye size={16} />
+              Open public outcome tracker
+            </button>
+
+            <button onClick={() => scrollToSection("#legalcase")}>
+              <Scale size={16} />
+              Open legal safeguards
+            </button>
+
+            <button onClick={() => launchWorkflow("whistleblower", selectedProject)}>
+              <Siren size={16} />
+              Launch protection workflow
+            </button>
+
+            <button
+              onClick={() => {
+                const content = `Whistleblower and Engineer Protection Memo
+
+Principle:
+${whistleblowerProtectionOperatingModel.principle}
+
+Purpose:
+${whistleblowerProtectionOperatingModel.purpose}
+
+Solution needs:
+${whistleblowerProtectionOperatingModel.solutionNeeds.map((x, i) => `${i + 1}. ${x}`).join("\\n")}
+
+Protected groups:
+${whistleblowerProtectionOperatingModel.protectedGroups.map((x) => `- ${x}`).join("\\n")}
+
+Protection stages:
+${whistleblowerProtectionOperatingModel.protectionStages.map((x, i) => `${i + 1}. ${x.stage}: ${x.control}. Output: ${x.output}`).join("\\n")}
+
+Retaliation signals:
+${whistleblowerProtectionOperatingModel.retaliationSignals.map((x) => `- ${x.signal}: severity ${x.severity}, action: ${x.action}`).join("\\n")}
+
+Reward rules:
+${whistleblowerProtectionOperatingModel.rewardRules.map((x, i) => `${i + 1}. ${x}`).join("\\n")}
+
+Due process:
+${whistleblowerProtectionOperatingModel.dueProcess}
+
+Recommendation:
+Build a permanent protection system for anonymous reporting, witness protection, recovery-linked rewards, anti-retaliation enforcement, independent complaint review, and public tracking of outcomes.
+`;
+                downloadTextFile("whistleblower_engineer_protection_memo.txt", content);
+                setLastExport("Whistleblower and engineer protection memo downloaded");
+              }}
+            >
+              <Download size={16} />
+              Download protection memo
+            </button>
+          </div>
+        </div>
+
+
+        <div className="engineeringBoardDashboard glass">
+          <div className="engineeringBoardHeader">
+            <div>
+              <p className="eyebrow">Module 11 technical independence engine</p>
+              <h2>{independentEngineeringBoardOperatingModel.title}</h2>
+              <p>{independentEngineeringBoardOperatingModel.purpose}</p>
+            </div>
+
+            <div className="engineeringBoardOrb">
+              <div className="engOrbit ringA"></div>
+              <div className="engOrbit ringB"></div>
+              <div className="engOrbit ringC"></div>
+              <Users size={38} />
+              <strong>Independent Board</strong>
+              <span>Technical decision, not pressure</span>
+            </div>
+          </div>
+
+          <div className="engineeringPolicyRule">
+            <Landmark size={22} />
+            <p>
+              <strong>{independentEngineeringBoardOperatingModel.policyRule}</strong> District engineering
+              offices can remain close to implementation, but high-value technical approval must be reviewed outside
+              local political pressure.
+            </p>
+          </div>
+
+          <div className="boardCompositionCloud">
+            <h3>National technical board composition</h3>
+            <div>
+              {independentEngineeringBoardOperatingModel.boardComposition.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+            </div>
+          </div>
+
+          <div className="engineeringStageGrid">
+            {independentEngineeringBoardOperatingModel.decisionStages.map((stage, index) => (
+              <motion.div
+                className={`engineeringStageCard ${stage.colour}`}
+                key={stage.stage}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -8, rotateX: 3, rotateY: -3 }}
+                transition={{ delay: index * 0.06 }}
+              >
+                <div className="engineeringStageTop">
+                  <span>{stage.icon}</span>
+                  <b>{stage.score}</b>
+                </div>
+                <h3>{stage.stage}</h3>
+                <p>{stage.control}</p>
+                <div className="engineeringStageOutput">
+                  <strong>Output</strong>
+                  <span>{stage.output}</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="engineeringBoardVisualGrid">
+            <div className="engineeringReviewPanel">
+              <h3>High-value project technical review cards</h3>
+
+              <div className="engineeringReviewGrid">
+                {engineeringBoardReviewProjects.map((item, index) => (
+                  <motion.div
+                    className={`engineeringReviewCard ${item.colour}`}
+                    key={item.project}
+                    initial={{ opacity: 0, x: -18 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ delay: index * 0.06 }}
+                  >
+                    <div className="engineeringReviewTop">
+                      <strong>{item.project}</strong>
+                      <span>₱{item.value.toLocaleString()}M</span>
+                    </div>
+
+                    <h3>{item.decision}</h3>
+                    <p>{item.reason}</p>
+
+                    <div className="engineeringBars">
+                      <label>Local political pressure <b>{item.localPressure}</b></label>
+                      <div className="bar dangerBar"><i style={{ width: `${item.localPressure}%` }}></i></div>
+
+                      <label>Hydrology strength <b>{item.hydrology}</b></label>
+                      <div className="bar"><i style={{ width: `${item.hydrology}%` }}></i></div>
+
+                      <label>Engineering design <b>{item.design}</b></label>
+                      <div className="bar"><i style={{ width: `${item.design}%` }}></i></div>
+
+                      <label>Watershed fit <b>{item.watershed}</b></label>
+                      <div className="bar"><i style={{ width: `${item.watershed}%` }}></i></div>
+
+                      <label>Maintenance feasibility <b>{item.maintenance}</b></label>
+                      <div className="bar"><i style={{ width: `${item.maintenance}%` }}></i></div>
+
+                      <label>Panel independence <b>{item.independence}</b></label>
+                      <div className="bar"><i style={{ width: `${item.independence}%` }}></i></div>
+                    </div>
+
+                    <button
+                      onClick={() => {
+                        const p = projectData.find((x) => x.name === item.project) || selectedProject;
+                        launchWorkflow(item.decision.toLowerCase().includes("freeze") ? "freeze" : "inspect", p);
+                      }}
+                    >
+                      Launch board review workflow
+                    </button>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            <div className="engineeringChartsPanel">
+              <h3>Independent board decisions</h3>
+              <ResponsiveContainer width="100%" height={320}>
+                <ComposedChart data={engineeringBoardDecisionTrend}>
+                  <CartesianGrid strokeDasharray="3 3" opacity={0.16} />
+                  <XAxis dataKey="month" />
+                  <YAxis />
+                  <Tooltip />
+                  <Legend />
+                  <Bar dataKey="submitted" name="Submitted" fill="#22d3ee" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="approved" name="Approved" fill="#22c55e" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="redesign" name="Redesign" fill="#f59e0b" radius={[8, 8, 0, 0]} />
+                  <Line dataKey="rejected" name="Rejected" stroke="#fb7185" strokeWidth={3} />
+                </ComposedChart>
+              </ResponsiveContainer>
+
+              <h3>District-only versus independent review</h3>
+              <ResponsiveContainer width="100%" height={320}>
+                <RadarChart data={engineeringBoardRadar}>
+                  <PolarGrid />
+                  <PolarAngleAxis dataKey="criterion" />
+                  <PolarRadiusAxis angle={30} domain={[0, 100]} />
+                  <Radar name="District-only" dataKey="district" stroke="#fb7185" fill="#fb7185" fillOpacity={0.16} />
+                  <Radar name="Independent board" dataKey="independent" stroke="#22d3ee" fill="#22d3ee" fillOpacity={0.24} />
+                  <Legend />
+                  <Tooltip />
+                </RadarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          <div className="engineeringRouteGrid">
+            {independentEngineeringBoardOperatingModel.decisionRoutes.map((route) => (
+              <div className={`engineeringRouteCard ${route.colour}`} key={route.route}>
+                <strong>{route.route}</strong>
+                <span>{route.threshold}</span>
+                <p>{route.action}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="engineeringControlsGrid">
+            <div>
+              <h3>Independence checks</h3>
+              {independentEngineeringBoardOperatingModel.independenceChecks.map((item) => (
+                <div className="engineeringControlLine" key={item}>
+                  <ShieldCheck size={15} />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+
+            <div>
+              <h3>Technical review criteria</h3>
+              {independentEngineeringBoardOperatingModel.technicalReviewCriteria.map((item) => (
+                <div className="engineeringControlLine" key={item}>
+                  <ClipboardCheck size={15} />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="engineeringDecisionFlow">
+            {independentEngineeringBoardOperatingModel.decisionFlow.map((step, index) => (
+              <motion.div
+                className="engineeringFlowStep"
+                key={step}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.04, type: "spring", stiffness: 130 }}
+              >
+                <span>{index + 1}</span>
+                <p>{step}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="engineeringDueProcess">
+            <Scale size={22} />
+            <p>{independentEngineeringBoardOperatingModel.dueProcess}</p>
+          </div>
+
+          <div className="forensicActions">
+            <button onClick={() => scrollToSection("#maintenance")}>
+              <Activity size={16} />
+              Open maintenance evidence
+            </button>
+
+            <button onClick={() => scrollToSection("#geomap")}>
+              <MapPinned size={16} />
+              Open geospatial proof
+            </button>
+
+            <button onClick={() => scrollToSection("#budgetsim")}>
+              <BarChart3 size={16} />
+              Open budget prioritisation
+            </button>
+
+            <button onClick={() => launchWorkflow("inspect", selectedProject)}>
+              <Satellite size={16} />
+              Launch technical review
+            </button>
+
+            <button
+              onClick={() => {
+                const content = `Independent Engineering Board Memo
+
+Principle:
+${independentEngineeringBoardOperatingModel.principle}
+
+Purpose:
+${independentEngineeringBoardOperatingModel.purpose}
+
+Policy rule:
+${independentEngineeringBoardOperatingModel.policyRule}
+
+Why needed:
+${independentEngineeringBoardOperatingModel.vulnerability}
+
+Board composition:
+${independentEngineeringBoardOperatingModel.boardComposition.map((x, i) => `${i + 1}. ${x}`).join("\\n")}
+
+Decision stages:
+${independentEngineeringBoardOperatingModel.decisionStages.map((x, i) => `${i + 1}. ${x.stage}: ${x.control}. Output: ${x.output}`).join("\\n")}
+
+Decision routes:
+${independentEngineeringBoardOperatingModel.decisionRoutes.map((x) => `- ${x.route}: ${x.action}`).join("\\n")}
+
+Independence checks:
+${independentEngineeringBoardOperatingModel.independenceChecks.map((x) => `- ${x}`).join("\\n")}
+
+Technical review criteria:
+${independentEngineeringBoardOperatingModel.technicalReviewCriteria.map((x) => `- ${x}`).join("\\n")}
+
+Due process:
+${independentEngineeringBoardOperatingModel.dueProcess}
+
+Recommendation:
+Create a permanent national technical board so high-value flood-control projects cannot be approved only by offices exposed to local political pressure.
+`;
+                downloadTextFile("independent_engineering_board_memo.txt", content);
+                setLastExport("Independent Engineering Board memo downloaded");
+              }}
+            >
+              <Download size={16} />
+              Download engineering board memo
+            </button>
+          </div>
+        </div>
+
+
+        <div className="integratedFloodDashboard glass">
+          <div className="integratedFloodHeader">
+            <div>
+              <p className="eyebrow">Module 12 integrated flood-risk system</p>
+              <h2>{integratedFloodManagementOperatingModel.title}</h2>
+              <p>{integratedFloodManagementOperatingModel.purpose}</p>
+            </div>
+
+            <div className="integratedFloodOrb">
+              <div className="floodOrbit orbitA"></div>
+              <div className="floodOrbit orbitB"></div>
+              <div className="floodOrbit orbitC"></div>
+              <Waves size={38} />
+              <strong>Risk Reduction</strong>
+              <span>Not contract generation</span>
+            </div>
+          </div>
+
+          <div className="integratedFloodRule">
+            <Leaf size={22} />
+            <p>
+              <strong>{integratedFloodManagementOperatingModel.policyRule}</strong> Flood control should be judged by
+              flood-depth reduction, duration reduction, households protected, drainage performance, warning lead time,
+              and climate resilience.
+            </p>
+          </div>
+
+          <div className="integratedMeasuresCloud">
+            <h3>Broader flood-control system</h3>
+            <div>
+              {integratedFloodManagementOperatingModel.integratedMeasures.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+            </div>
+          </div>
+
+          <div className="integratedSystemStage">
+            <div className="integratedSystemCore">
+              <div className="waterPulse pulseA"></div>
+              <div className="waterPulse pulseB"></div>
+              <div className="waterPulse pulseC"></div>
+              <Waves size={42} />
+              <strong>Integrated Flood Management</strong>
+              <span>watershed, drainage, zoning, nature, warning, climate</span>
+            </div>
+
+            {integratedFloodManagementOperatingModel.systemLayers.map((layer, index) => {
+              const angle = (index / integratedFloodManagementOperatingModel.systemLayers.length) * Math.PI * 2 - Math.PI / 2;
+              const radius = 41;
+              const x = 50 + Math.cos(angle) * radius;
+              const y = 50 + Math.sin(angle) * radius;
+
+              return (
+                <motion.div
+                  className={`integratedLayerNode ${layer.colour}`}
+                  key={layer.layer}
+                  style={{ left: `${x}%`, top: `${y}%` }}
+                  initial={{ opacity: 0, scale: 0.4 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  whileHover={{ scale: 1.1, y: -4 }}
+                  transition={{ delay: index * 0.06, type: "spring", stiffness: 120 }}
+                >
+                  <span>{layer.icon}</span>
+                  <strong>{layer.layer}</strong>
+                  <b>{layer.score}</b>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          <div className="integratedFloodVisualGrid">
+            <div className="integratedFloodPanel wideIntegratedFlood">
+              <h3>Concrete-only versus integrated flood management</h3>
+
+              <ResponsiveContainer width="100%" height={340}>
+                <RadarChart data={integratedFloodRadar}>
+                  <PolarGrid />
+                  <PolarAngleAxis dataKey="criterion" />
+                  <PolarRadiusAxis angle={30} domain={[0, 100]} />
+                  <Radar name="Concrete-only model" dataKey="concreteOnly" stroke="#fb7185" fill="#fb7185" fillOpacity={0.16} />
+                  <Radar name="Integrated model" dataKey="integrated" stroke="#22d3ee" fill="#22d3ee" fillOpacity={0.25} />
+                  <Legend />
+                  <Tooltip />
+                </RadarChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="integratedFloodPanel">
+              <h3>Reform transition scenario</h3>
+
+              <ResponsiveContainer width="100%" height={340}>
+                <ComposedChart data={integratedFloodScenarioTrend}>
+                  <CartesianGrid strokeDasharray="3 3" opacity={0.16} />
+                  <XAxis dataKey="year" />
+                  <YAxis />
+                  <Tooltip />
+                  <Legend />
+                  <Bar dataKey="concreteOnly" name="Concrete-only dependence" fill="#fb7185" radius={[8, 8, 0, 0]} />
+                  <Line dataKey="integratedRisk" name="Integrated risk management" stroke="#22d3ee" strokeWidth={3} />
+                  <Line dataKey="publicProtection" name="Public protection" stroke="#22c55e" strokeWidth={3} />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          <div className="integratedProjectGrid">
+            {integratedFloodManagementProjects.map((item, index) => (
+              <motion.div
+                className={`integratedProjectCard ${item.colour}`}
+                key={item.area}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -8, rotateX: 3, rotateY: -3 }}
+                transition={{ delay: index * 0.06 }}
+              >
+                <div className="integratedProjectTop">
+                  <span>{item.decision}</span>
+                  <b>{item.integratedScore}</b>
+                </div>
+
+                <h3>{item.area}</h3>
+                <p>{item.reason}</p>
+
+                <div className="integratedBars">
+                  <label>Concrete dependence <strong>{item.concreteDependence}</strong></label>
+                  <div className="bar dangerBar"><i style={{ width: `${item.concreteDependence}%` }}></i></div>
+
+                  <label>Watershed <strong>{item.watershed}</strong></label>
+                  <div className="bar"><i style={{ width: `${item.watershed}%` }}></i></div>
+
+                  <label>Drainage <strong>{item.drainage}</strong></label>
+                  <div className="bar"><i style={{ width: `${item.drainage}%` }}></i></div>
+
+                  <label>Zoning <strong>{item.zoning}</strong></label>
+                  <div className="bar"><i style={{ width: `${item.zoning}%` }}></i></div>
+
+                  <label>Nature-based protection <strong>{item.natureBased}</strong></label>
+                  <div className="bar"><i style={{ width: `${item.natureBased}%` }}></i></div>
+
+                  <label>Warning systems <strong>{item.warning}</strong></label>
+                  <div className="bar"><i style={{ width: `${item.warning}%` }}></i></div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="rootCauseGrid">
+            {floodSystemRootCauses.map((item, index) => (
+              <motion.div
+                className="rootCauseCard"
+                key={item.cause}
+                initial={{ opacity: 0, x: -18 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: index * 0.06 }}
+                whileHover={{ scale: 1.02 }}
+              >
+                <div className="rootCauseTop">
+                  <AlertTriangle size={18} />
+                  <strong>{item.cause}</strong>
+                  <b>{item.severity}</b>
+                </div>
+
+                <p><span>Concrete-only failure:</span> {item.concreteOnlyFailure}</p>
+                <p><span>Integrated fix:</span> {item.integratedFix}</p>
+
+                <div className="bar">
+                  <i style={{ width: `${item.severity}%` }}></i>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="integratedRouteGrid">
+            {integratedFloodManagementOperatingModel.decisionRoutes.map((route) => (
+              <div className={`integratedRouteCard ${route.colour}`} key={route.route}>
+                <strong>{route.route}</strong>
+                <span>{route.threshold}</span>
+                <p>{route.action}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="integratedControlsGrid">
+            <div>
+              <h3>Risk-reduction metrics</h3>
+              {integratedFloodManagementOperatingModel.riskReductionMetrics.map((item) => (
+                <div className="integratedControlLine" key={item}>
+                  <Activity size={15} />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+
+            <div>
+              <h3>Anti-corruption controls</h3>
+              {integratedFloodManagementOperatingModel.antiCorruptionControls.map((item) => (
+                <div className="integratedControlLine" key={item}>
+                  <ShieldCheck size={15} />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="integratedFlow">
+            {integratedFloodManagementOperatingModel.implementationFlow.map((step, index) => (
+              <motion.div
+                className="integratedFlowStep"
+                key={step}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.04, type: "spring", stiffness: 130 }}
+              >
+                <span>{index + 1}</span>
+                <p>{step}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="integratedWhyBox">
+            <Leaf size={22} />
+            <p>{integratedFloodManagementOperatingModel.whyItMatters}</p>
+          </div>
+
+          <div className="forensicActions">
+            <button onClick={() => scrollToSection("#digitaltwin")}>
+              <Waves size={16} />
+              Open flood digital twin
+            </button>
+
+            <button onClick={() => scrollToSection("#maintenance")}>
+              <Activity size={16} />
+              Open maintenance module
+            </button>
+
+            <button onClick={() => scrollToSection("#budgetsim")}>
+              <BarChart3 size={16} />
+              Open budget redesign
+            </button>
+
+            <button onClick={() => scrollToSection("#geomap")}>
+              <MapPinned size={16} />
+              Open flood map
+            </button>
+
+            <button
+              onClick={() => {
+                const content = `Integrated Flood Management Memo
+
+Principle:
+${integratedFloodManagementOperatingModel.principle}
+
+Purpose:
+${integratedFloodManagementOperatingModel.purpose}
+
+Policy rule:
+${integratedFloodManagementOperatingModel.policyRule}
+
+Why this matters:
+${integratedFloodManagementOperatingModel.whyItMatters}
+
+Integrated measures:
+${integratedFloodManagementOperatingModel.integratedMeasures.map((x, i) => `${i + 1}. ${x}`).join("\\n")}
+
+System layers:
+${integratedFloodManagementOperatingModel.systemLayers.map((x, i) => `${i + 1}. ${x.layer}: ${x.role}. Evidence: ${x.evidence}`).join("\\n")}
+
+Decision routes:
+${integratedFloodManagementOperatingModel.decisionRoutes.map((x) => `- ${x.route}: ${x.action}`).join("\\n")}
+
+Risk-reduction metrics:
+${integratedFloodManagementOperatingModel.riskReductionMetrics.map((x) => `- ${x}`).join("\\n")}
+
+Anti-corruption controls:
+${integratedFloodManagementOperatingModel.antiCorruptionControls.map((x) => `- ${x}`).join("\\n")}
+
+Recommendation:
+Shift from concrete-only flood control to integrated flood management, where budgets are justified by measurable risk reduction, maintenance performance, watershed logic, drainage function, land-use control, early warning, and climate resilience.
+`;
+                downloadTextFile("integrated_flood_management_memo.txt", content);
+                setLastExport("Integrated Flood Management memo downloaded");
+              }}
+            >
+              <Download size={16} />
+              Download integrated flood memo
+            </button>
+          </div>
+        </div>
+
+
+        <div className="citizenAuditDashboard glass">
+          <div className="citizenAuditHeader">
+            <div>
+              <p className="eyebrow">Module 13 citizen science audit</p>
+              <h2>{citizenScienceAuditOperatingModel.title}</h2>
+              <p>{citizenScienceAuditOperatingModel.purpose}</p>
+            </div>
+
+            <div className="citizenPhoneMockup">
+              <div className="phoneGlow"></div>
+              <div className="phoneTop"></div>
+              <div className="phoneScreen">
+                <span className="phoneSignal">GPS locked</span>
+                <h3>Submit flood-control report</h3>
+                <div className="phonePhotoBox">
+                  <MapPinned size={26} />
+                  <strong>Photo + GPS</strong>
+                </div>
+                <div className="phoneMiniRows">
+                  <span>Project unfinished</span>
+                  <span>Flooding still severe</span>
+                  <span>Blocked drainage</span>
+                </div>
+                <button>Generate case token</button>
+              </div>
+            </div>
+          </div>
+
+          <div className="citizenAuditRule">
+            <Eye size={22} />
+            <p>
+              <strong>{citizenScienceAuditOperatingModel.publicRule}</strong> Reports must be mapped,
+              connected to the ledger, screened for duplication, and routed to inspection, maintenance,
+              payment review, or public resolution.
+            </p>
+          </div>
+
+          <div className="citizenReportTypeGrid">
+            {citizenAuditReportTypes.map((item, index) => (
+              <motion.div
+                className={`citizenReportTypeCard ${item.colour}`}
+                key={item.type}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -8, rotateX: 4, rotateY: -4 }}
+                transition={{ delay: index * 0.04 }}
+              >
+                <div className="citizenReportIcon">{item.icon}</div>
+                <div className="citizenReportTop">
+                  <strong>{item.type}</strong>
+                  <b>{item.severity}</b>
+                </div>
+                <p>{item.evidence}</p>
+                <span>{item.action}</span>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="citizenAuditMapGrid">
+            <div className="citizenAuditMapPanel">
+              <h3>Mapped citizen reports connected to project ledger</h3>
+
+              <div className="citizenAuditMap">
+                <div className="citizenWaterLabel west">West Philippine Sea</div>
+                <div className="citizenWaterLabel east">Philippine Sea</div>
+
+                <div className="citizenIsland citizenLuzon"></div>
+                <div className="citizenIsland citizenVisayas"></div>
+                <div className="citizenIsland citizenMindanao"></div>
+
+                {citizenAuditReports.map((report, index) => (
+                  <motion.button
+                    key={report.id}
+                    className={`citizenReportPin ${report.severity >= 88 ? "high" : report.severity >= 75 ? "medium" : "low"}`}
+                    style={{ left: `${report.x}%`, top: `${report.y}%` }}
+                    initial={{ opacity: 0, scale: 0.3 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    whileHover={{ scale: 1.18 }}
+                    transition={{ delay: index * 0.07, type: "spring", stiffness: 120 }}
+                    onClick={() => {
+                      const p = projectData.find((x) => x.name === report.project) || selectedProject;
+                      setSelectedProject(p);
+                      setSelectedMapProject(realisticMapProjects.find((x) => x.project === report.project) || selectedMapProject);
+                      launchWorkflow("whistleblower", p);
+                    }}
+                    title={`${report.id}: ${report.type}, ${report.project}`}
+                  >
+                    <span>{report.severity}</span>
+                    <b>{report.duplicates}</b>
+                  </motion.button>
+                ))}
+
+                <div className="citizenPulseRing ring1"></div>
+                <div className="citizenPulseRing ring2"></div>
+                <div className="citizenPulseRing ring3"></div>
+              </div>
+            </div>
+
+            <div className="citizenAuditPanel">
+              <h3>Report-to-ledger connection</h3>
+
+              {citizenAuditLedgerLinks.map((item) => (
+                <div className="citizenLedgerLink" key={item.ledgerField}>
+                  <div>
+                    <strong>{item.ledgerField}</strong>
+                    <span>{item.citizenInput}</span>
+                    <p>{item.purpose}</p>
+                  </div>
+                  <b>{item.readiness}</b>
+                  <div className="bar">
+                    <i style={{ width: `${item.readiness}%` }}></i>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="citizenReportTable">
+            <h3>Live citizen audit queue</h3>
+
+            <div className="citizenAuditRows">
+              {citizenAuditReports.map((report) => (
+                <motion.div className="citizenAuditRow" key={report.id} whileHover={{ x: 6 }}>
+                  <div>
+                    <strong>{report.id}</strong>
+                    <span>{report.type}</span>
+                  </div>
+                  <div>
+                    <strong>{report.project}</strong>
+                    <span>{report.province}</span>
+                  </div>
+                  <div>
+                    <strong>{report.status}</strong>
+                    <span>{report.outcome}</span>
+                  </div>
+                  <div className="citizenAuditMiniStats">
+                    <span>{report.photos} photos</span>
+                    <span>{report.duplicates} duplicates</span>
+                    <span>{report.gpsMatch}% GPS match</span>
+                  </div>
+                  <button
+                    onClick={() => {
+                      const p = projectData.find((x) => x.name === report.project) || selectedProject;
+                      setSelectedProject(p);
+                      launchWorkflow(
+                        report.type.includes("Blocked") ? "inspect" :
+                        report.type.includes("Flooding") ? "brief" :
+                        "whistleblower",
+                        p
+                      );
+                    }}
+                  >
+                    Open case
+                  </button>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          <div className="citizenAuditChartGrid">
+            <div className="citizenAuditPanel wideCitizenAudit">
+              <h3>Citizen reports, verification, resolution, and trust</h3>
+
+              <ResponsiveContainer width="100%" height={340}>
+                <ComposedChart data={citizenAuditTrustTrend}>
+                  <CartesianGrid strokeDasharray="3 3" opacity={0.16} />
+                  <XAxis dataKey="month" />
+                  <YAxis />
+                  <Tooltip />
+                  <Legend />
+                  <Bar dataKey="reports" name="Reports submitted" fill="#38bdf8" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="verified" name="Verified reports" fill="#22c55e" radius={[8, 8, 0, 0]} />
+                  <Line dataKey="trust" name="Public trust" stroke="#fbbf24" strokeWidth={3} />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="citizenAuditPanel">
+              <h3>Triage routes</h3>
+
+              <div className="citizenTriageRouteGrid">
+                {citizenScienceAuditOperatingModel.triageRules.map((rule) => (
+                  <div className={`citizenTriageRoute ${rule.colour}`} key={rule.route}>
+                    <strong>{rule.route}</strong>
+                    <span>{rule.trigger}</span>
+                    <p>{rule.action}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="citizenAuditFlow">
+            {citizenScienceAuditOperatingModel.reportFlow.map((step, index) => (
+              <motion.div
+                className="citizenAuditFlowStep"
+                key={step}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.04, type: "spring", stiffness: 130 }}
+              >
+                <span>{index + 1}</span>
+                <p>{step}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="citizenSafeguardGrid">
+            {citizenScienceAuditOperatingModel.publicSafeguards.map((item) => (
+              <div className="citizenSafeguardCard" key={item}>
+                <ShieldCheck size={16} />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="citizenLedgerBanner">
+            <Database size={22} />
+            <p>{citizenScienceAuditOperatingModel.ledgerConnection}</p>
+          </div>
+
+          <div className="forensicActions">
+            <button onClick={() => scrollToSection("#whistleblower")}>
+              <MessageSquareWarning size={16} />
+              Open protected reporting
+            </button>
+
+            <button onClick={() => scrollToSection("#publicportal")}>
+              <Eye size={16} />
+              Open public portal
+            </button>
+
+            <button onClick={() => scrollToSection("#ledger")}>
+              <Database size={16} />
+              Open project ledger
+            </button>
+
+            <button onClick={() => scrollToSection("#geomap")}>
+              <MapPinned size={16} />
+              Open mapped evidence
+            </button>
+
+            <button
+              onClick={() => {
+                const content = `Citizen Science Flood-Control Audit Memo
+
+Principle:
+${citizenScienceAuditOperatingModel.principle}
+
+Purpose:
+${citizenScienceAuditOperatingModel.purpose}
+
+Public rule:
+${citizenScienceAuditOperatingModel.publicRule}
+
+Report types:
+${citizenScienceAuditOperatingModel.reportTypes.map((x, i) => `${i + 1}. ${x}`).join("\\n")}
+
+Evidence required:
+${citizenScienceAuditOperatingModel.evidenceRequired.map((x) => `- ${x}`).join("\\n")}
+
+Triage routes:
+${citizenScienceAuditOperatingModel.triageRules.map((x) => `- ${x.route}: ${x.action}`).join("\\n")}
+
+Current sample reports:
+${citizenAuditReports.map((x) => `- ${x.id}: ${x.type}, ${x.project}, severity ${x.severity}, status ${x.status}, outcome: ${x.outcome}`).join("\\n")}
+
+Ledger connection:
+${citizenScienceAuditOperatingModel.ledgerConnection}
+
+Recommendation:
+Build the public audit app so every report is GPS-mapped, tokenised, linked to the project ledger, screened for duplication, routed to inspection or maintenance, and updated publicly without exposing reporter identity.
+`;
+                downloadTextFile("citizen_science_flood_control_audit_memo.txt", content);
+                setLastExport("Citizen science audit memo downloaded");
+              }}
+            >
+              <Download size={16} />
+              Download citizen audit memo
+            </button>
+          </div>
+        </div>
+
+
+        <div className="openContractingDashboard glass">
+          <div className="openContractingHeader">
+            <div>
+              <p className="eyebrow">Module 14 open contracting data</p>
+              <h2>{openContractingOperatingModel.title}</h2>
+              <p>{openContractingOperatingModel.purpose}</p>
+            </div>
+
+            <div className="openDataCube">
+              <div className="cubeFace front">CSV</div>
+              <div className="cubeFace back">API</div>
+              <div className="cubeFace left">JSON</div>
+              <div className="cubeFace right">BOQ</div>
+              <div className="cubeFace top">BIDS</div>
+              <div className="cubeFace bottom">AUDIT</div>
+            </div>
+          </div>
+
+          <div className="openContractingRule">
+            <Database size={22} />
+            <p>
+              <strong>{openContractingOperatingModel.publicRule}</strong> The public should see bidders,
+              bid prices, winning justification, disqualified bidders, contractor ownership, project changes,
+              payment history, and inspection reports.
+            </p>
+          </div>
+
+          <div className="openDataFieldGrid">
+            {openContractingFieldMatrix.map((item, index) => (
+              <motion.div
+                className="openDataFieldCard"
+                key={item.field}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -8, rotateX: 4, rotateY: -4 }}
+                transition={{ delay: index * 0.04 }}
+              >
+                <div className="openDataFieldTop">
+                  <strong>{item.field}</strong>
+                  <b>{item.riskValue}</b>
+                </div>
+                <p>{item.use}</p>
+
+                <span>Completeness {item.completeness}%</span>
+                <div className="bar">
+                  <i style={{ width: `${item.completeness}%` }}></i>
+                </div>
+
+                <span>Risk value {item.riskValue}%</span>
+                <div className="bar riskBar">
+                  <i style={{ width: `${item.riskValue}%` }}></i>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="openContractingPackageGrid">
+            {openContractingPackages.map((pkg, index) => (
+              <motion.div
+                className={`openContractPackage ${pkg.colour}`}
+                key={pkg.packageId}
+                initial={{ opacity: 0, scale: 0.92 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                whileHover={{ y: -8 }}
+                transition={{ delay: index * 0.05 }}
+              >
+                <div className="packageTop">
+                  <span>{pkg.packageId}</span>
+                  <b>{pkg.risk}</b>
+                </div>
+
+                <h3>{pkg.project}</h3>
+                <p>{pkg.status}</p>
+
+                <div className="packageStats">
+                  <div><span>Bidders</span><strong>{pkg.bidders}</strong></div>
+                  <div><span>Disqualified</span><strong>{pkg.disqualified}</strong></div>
+                  <div><span>Bid spread</span><strong>{pkg.bidSpread}%</strong></div>
+                  <div><span>Changes</span><strong>{pkg.changes}</strong></div>
+                </div>
+
+                <div className="packageBars">
+                  <label>Ownership <strong>{pkg.ownershipScore}</strong></label>
+                  <div className="bar"><i style={{ width: `${pkg.ownershipScore}%` }}></i></div>
+
+                  <label>Payments <strong>{pkg.payments}%</strong></label>
+                  <div className="bar"><i style={{ width: `${pkg.payments}%` }}></i></div>
+
+                  <label>Inspections <strong>{pkg.inspections}%</strong></label>
+                  <div className="bar"><i style={{ width: `${pkg.inspections}%` }}></i></div>
+
+                  <label>Open-data score <strong>{pkg.openness}%</strong></label>
+                  <div className="bar"><i style={{ width: `${pkg.openness}%` }}></i></div>
+                </div>
+
+                <button
+                  onClick={() => {
+                    const p = projectData.find((x) => x.name === pkg.project) || selectedProject;
+                    setSelectedProject(p);
+                    launchWorkflow(pkg.risk >= 85 ? "freeze" : pkg.risk >= 65 ? "brief" : "export", p);
+                  }}
+                >
+                  {pkg.action}
+                </button>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="openContractingChartGrid">
+            <div className="openContractingPanel wideOpenContracting">
+              <h3>Open data maturity reduces procurement risk</h3>
+
+              <ResponsiveContainer width="100%" height={340}>
+                <ComposedChart data={openContractingTrend}>
+                  <CartesianGrid strokeDasharray="3 3" opacity={0.16} />
+                  <XAxis dataKey="month" />
+                  <YAxis />
+                  <Tooltip />
+                  <Legend />
+                  <Bar dataKey="openData" name="Open-data maturity" fill="#38bdf8" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="anomalyDetection" name="Anomaly detection" fill="#22c55e" radius={[8, 8, 0, 0]} />
+                  <Line dataKey="procurementRisk" name="Procurement risk" stroke="#fb7185" strokeWidth={3} />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="openContractingPanel">
+              <h3>Who can use the data?</h3>
+
+              <div className="openContractingUserGrid">
+                {openContractingUserGroups.map((group) => (
+                  <div className="openContractingUserCard" key={group.group}>
+                    <div>
+                      <strong>{group.group}</strong>
+                      <b>{group.value}</b>
+                    </div>
+                    <p>{group.mission}</p>
+                    <span>{group.tools.join(" · ")}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="openDataAnomalyGrid">
+            {openContractingOperatingModel.anomalyUseCases.map((item, index) => (
+              <motion.div
+                className={`openDataAnomalyCard ${item.colour}`}
+                key={item.pattern}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -6 }}
+                transition={{ delay: index * 0.04 }}
+              >
+                <div>
+                  <strong>{item.pattern}</strong>
+                  <b>{item.severity}</b>
+                </div>
+                <p>{item.signal}</p>
+                <span>{item.users}</span>
+                <em>{item.action}</em>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="openDataFlow">
+            {openContractingOperatingModel.openDataFlow.map((step, index) => (
+              <motion.div
+                className="openDataFlowStep"
+                key={step}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.035, type: "spring", stiffness: 130 }}
+              >
+                <span>{index + 1}</span>
+                <p>{step}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="openDownloadGrid">
+            {openContractingDownloads.map((item) => (
+              <motion.div className="openDownloadCard" key={item.name} whileHover={{ y: -5 }}>
+                <div>
+                  <Download size={18} />
+                  <strong>{item.name}</strong>
+                  <span>{item.format} · {item.rows}</span>
+                </div>
+                <p>{item.contents}</p>
+                <button
+                  onClick={() => {
+                    const content = `Dataset: ${item.name}
+Format: ${item.format}
+Rows: ${item.rows}
+Contents: ${item.contents}
+
+Generated by:
+aAidea Flood Integrity Command Studio
+
+Purpose:
+Machine-readable open contracting data for journalists, universities, civic groups, auditors, engineers, AI tools, and public accountability.
+
+Fields:
+${openContractingOperatingModel.publicDataFields.map((x) => `- ${x}`).join("\\n")}
+
+Governance rules:
+${openContractingOperatingModel.governanceRules.map((x) => `- ${x}`).join("\\n")}
+`;
+                    downloadTextFile(item.action.replace("Download ", "").replaceAll(".", "_demo.") + "txt", content);
+                    setLastExport(`${item.name} demo export downloaded`);
+                  }}
+                >
+                  {item.action}
+                </button>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="openGovernanceGrid">
+            {openContractingOperatingModel.governanceRules.map((rule) => (
+              <div className="openGovernanceCard" key={rule}>
+                <CheckCircle2 size={16} />
+                <span>{rule}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="forensicActions">
+            <button onClick={() => scrollToSection("#registry")}>
+              <Database size={16} />
+              Open registry
+            </button>
+
+            <button onClick={() => scrollToSection("#ownership")}>
+              <Network size={16} />
+              Open ownership graph
+            </button>
+
+            <button onClick={() => scrollToSection("#analytics")}>
+              <BarChart3 size={16} />
+              Open anomaly analytics
+            </button>
+
+            <button onClick={() => exportDataset("Project ledger CSV")}>
+              <Download size={16} />
+              Export project ledger
+            </button>
+
+            <button
+              onClick={() => {
+                const content = `Open Contracting Data Reform Memo
+
+Principle:
+${openContractingOperatingModel.principle}
+
+Purpose:
+${openContractingOperatingModel.purpose}
+
+Public data fields:
+${openContractingOperatingModel.publicDataFields.map((x, i) => `${i + 1}. ${x}`).join("\\n")}
+
+Data standards:
+${openContractingOperatingModel.dataStandards.map((x) => `- ${x}`).join("\\n")}
+
+Anomaly use cases:
+${openContractingOperatingModel.anomalyUseCases.map((x) => `- ${x.pattern}: ${x.signal} Action: ${x.action}`).join("\\n")}
+
+Sample procurement packages:
+${openContractingPackages.map((x) => `- ${x.packageId}, ${x.project}: risk ${x.risk}, openness ${x.openness}, status: ${x.status}`).join("\\n")}
+
+Recommendation:
+Make all bidding, award, variation, payment, ownership, and inspection records machine-readable and downloadable so journalists, universities, civic groups, auditors, engineers, citizens, and AI tools can detect suspicious procurement patterns.
+`;
+                downloadTextFile("open_contracting_data_reform_memo.txt", content);
+                setLastExport("Open contracting reform memo downloaded");
+              }}
+            >
+              <Download size={16} />
+              Download open contracting memo
+            </button>
+          </div>
+        </div>
+
+
+        <div className="aiCorruptionDashboard glass">
+          <div className="aiCorruptionHeader">
+            <div>
+              <p className="eyebrow">Module 15 AI corruption pattern detection</p>
+              <h2>{aiCorruptionOperatingModel.title}</h2>
+              <p>{aiCorruptionOperatingModel.purpose}</p>
+            </div>
+
+            <div className="aiBrainCore">
+              <div className="aiBrainRing one"></div>
+              <div className="aiBrainRing two"></div>
+              <div className="aiBrainRing three"></div>
+              <Brain size={42} />
+              <strong>AI Pattern Radar</strong>
+              <span>Human-in-loop investigation</span>
+            </div>
+          </div>
+
+          <div className="aiOversightRule">
+            <ShieldCheck size={22} />
+            <p><strong>{aiCorruptionOperatingModel.humanOversightRule}</strong></p>
+          </div>
+
+          <div className="aiFlagGrid">
+            {aiCorruptionOperatingModel.aiFlags.map((flag, index) => (
+              <motion.div
+                className="aiFlagCard"
+                key={flag}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -8, rotateX: 4, rotateY: -4 }}
+                transition={{ delay: index * 0.035 }}
+              >
+                <span>{index + 1}</span>
+                <p>{flag}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="aiModelLayerGrid">
+            {aiCorruptionOperatingModel.modelLayers.map((layer, index) => (
+              <motion.div
+                className={`aiModelLayerCard ${layer.colour}`}
+                key={layer.layer}
+                initial={{ opacity: 0, scale: 0.92 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                whileHover={{ y: -8 }}
+                transition={{ delay: index * 0.05 }}
+              >
+                <div className="aiModelLayerTop">
+                  <Brain size={18} />
+                  <span>Layer {index + 1}</span>
+                </div>
+                <h3>{layer.layer}</h3>
+                <p><strong>Method:</strong> {layer.method}</p>
+                <p><strong>Detects:</strong> {layer.detects}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="aiCorruptionGrid">
+            <div className="aiCorruptionPanel wideAi">
+              <h3>Live AI alert queue</h3>
+
+              <div className="aiAlertGrid">
+                {aiCorruptionAlerts.map((item, index) => (
+                  <motion.div
+                    className={`aiAlertCard ${item.colour}`}
+                    key={item.alert}
+                    initial={{ opacity: 0, x: -16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    whileHover={{ y: -5 }}
+                    transition={{ delay: index * 0.04 }}
+                  >
+                    <div className="aiAlertTop">
+                      <span>{item.model}</span>
+                      <b>{item.severity}</b>
+                    </div>
+                    <h3>{item.alert}</h3>
+                    <p>{item.signal}</p>
+                    <em>Affected: {item.affected}</em>
+
+                    <div className="aiAlertMeter">
+                      <span>AI confidence <strong>{item.confidence}%</strong></span>
+                      <div className="bar">
+                        <i style={{ width: `${item.confidence}%` }}></i>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={() => {
+                        const p = projectData.find((x) => item.affected.includes(x.name)) || selectedProject;
+                        launchWorkflow(
+                          item.action.toLowerCase().includes("freeze") ? "freeze" :
+                          item.action.toLowerCase().includes("drone") ? "inspect" :
+                          item.action.toLowerCase().includes("audit") ? "inspect" :
+                          "brief",
+                          p
+                        );
+                      }}
+                    >
+                      {item.action}
+                    </button>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            <div className="aiCorruptionPanel">
+              <h3>Top AI risk drivers</h3>
+              <ResponsiveContainer width="100%" height={360}>
+                <BarChart data={aiCorruptionFeatureImportance} layout="vertical" margin={{ left: 40 }}>
+                  <CartesianGrid strokeDasharray="3 3" opacity={0.16} />
+                  <XAxis type="number" />
+                  <YAxis type="category" dataKey="feature" width={150} />
+                  <Tooltip />
+                  <Bar dataKey="importance" fill="#a78bfa" radius={[0, 8, 8, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="aiCorruptionPanel">
+              <h3>Model comparison</h3>
+              <ResponsiveContainer width="100%" height={360}>
+                <RadarChart data={aiCorruptionModelPerformance}>
+                  <PolarGrid />
+                  <PolarAngleAxis dataKey="model" />
+                  <PolarRadiusAxis angle={30} domain={[0, 100]} />
+                  <Radar name="Precision" dataKey="precision" stroke="#22d3ee" fill="#22d3ee" fillOpacity={0.22} />
+                  <Radar name="Recall" dataKey="recall" stroke="#fb7185" fill="#fb7185" fillOpacity={0.16} />
+                  <Radar name="Explainability" dataKey="explainability" stroke="#22c55e" fill="#22c55e" fillOpacity={0.14} />
+                  <Legend />
+                  <Tooltip />
+                </RadarChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="aiCorruptionPanel wideAi">
+              <h3>Animated corruption-pattern network</h3>
+
+              <div className="aiNetworkCanvas">
+                <div className="aiNetworkGlow one"></div>
+                <div className="aiNetworkGlow two"></div>
+                <div className="aiNetworkCenter">
+                  <Brain size={32} />
+                  <strong>Flood Integrity AI</strong>
+                </div>
+
+                {aiCorruptionNetworkNodes.map((node, index) => (
+                  <motion.div
+                    key={node.label}
+                    className={`aiNetworkNode ${node.risk >= 85 ? "high" : node.risk >= 78 ? "medium" : "low"}`}
+                    style={{
+                      left: `${node.x}%`,
+                      top: `${node.y}%`,
+                      width: `${node.size}px`,
+                      height: `${node.size}px`
+                    }}
+                    initial={{ opacity: 0, scale: 0.4 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    whileHover={{ scale: 1.12 }}
+                    transition={{ delay: index * 0.06, type: "spring", stiffness: 120 }}
+                  >
+                    <span>{node.risk}</span>
+                    <b>{node.label}</b>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            <div className="aiCorruptionPanel wideAi">
+              <h3>Human-in-loop investigation queue</h3>
+
+              <div className="aiQueueTable">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Rank</th>
+                      <th>Case ID</th>
+                      <th>Project or portfolio</th>
+                      <th>Top AI driver</th>
+                      <th>Score</th>
+                      <th>Human action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {aiCorruptionInvestigationQueue.map((item) => (
+                      <tr key={item.caseId}>
+                        <td>{item.rank}</td>
+                        <td>{item.caseId}</td>
+                        <td>{item.project}</td>
+                        <td>{item.topDriver}</td>
+                        <td>
+                          <span className={`pill ${item.score >= 85 ? "danger" : item.score >= 75 ? "warning" : "info"}`}>
+                            {item.score}
+                          </span>
+                        </td>
+                        <td>
+                          <button
+                            className="tableMapButton"
+                            onClick={() => {
+                              const p = projectData.find((x) => item.project.includes(x.name)) || selectedProject;
+                              launchWorkflow(item.workflow, p);
+                            }}
+                          >
+                            Launch review
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="aiFlow">
+                {aiCorruptionOperatingModel.analyticsFlow.map((step, index) => (
+                  <motion.div
+                    className="aiFlowStep"
+                    key={step}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: index * 0.035, type: "spring", stiffness: 130 }}
+                  >
+                    <span>{index + 1}</span>
+                    <p>{step}</p>
+                  </motion.div>
+                ))}
+              </div>
+
+              <div className="aiGovernanceGrid">
+                {aiCorruptionOperatingModel.governanceControls.map((control) => (
+                  <div className="aiGovernanceCard" key={control}>
+                    <ShieldCheck size={16} />
+                    <span>{control}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="forensicActions">
+                <button onClick={() => scrollToSection("#analytics")}>
+                  <BarChart3 size={16} />
+                  Open analytics
+                </button>
+
+                <button onClick={() => scrollToSection("#ownership")}>
+                  <Network size={16} />
+                  Open ownership graph
+                </button>
+
+                <button onClick={() => scrollToSection("#forensics")}>
+                  <Search size={16} />
+                  Open forensic lab
+                </button>
+
+                <button onClick={() => launchWorkflow("freeze", selectedProject)}>
+                  <Siren size={16} />
+                  Freeze highest-risk payment
+                </button>
+
+                <button
+                  onClick={() => {
+                    const content = `AI Corruption Pattern Detection Memo
+
+Platform:
+${aiCorruptionOperatingModel.title}
+
+Principle:
+${aiCorruptionOperatingModel.principle}
+
+Human oversight rule:
+${aiCorruptionOperatingModel.humanOversightRule}
+
+AI flags:
+${aiCorruptionOperatingModel.aiFlags.map((x, i) => `${i + 1}. ${x}`).join("\\n")}
+
+Model layers:
+${aiCorruptionOperatingModel.modelLayers.map((x) => `- ${x.layer}: ${x.detects}. Method: ${x.method}`).join("\\n")}
+
+Current AI alerts:
+${aiCorruptionAlerts.map((x) => `- ${x.alert}: severity ${x.severity}, confidence ${x.confidence}%, action: ${x.action}`).join("\\n")}
+
+Top risk drivers:
+${aiCorruptionFeatureImportance.map((x) => `- ${x.feature}: ${x.importance}`).join("\\n")}
+
+Governance controls:
+${aiCorruptionOperatingModel.governanceControls.map((x) => `- ${x}`).join("\\n")}
+
+Recommendation:
+Use AI to rank suspicious patterns, then send each alert to human investigators, engineers, auditors, and legal reviewers for evidence validation. AI should accelerate pattern discovery, not replace due process.
+`;
+                    downloadTextFile("ai_corruption_pattern_detection_memo.txt", content);
+                    setLastExport("AI corruption pattern detection memo downloaded");
+                  }}
+                >
+                  <Download size={16} />
+                  Download AI detection memo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div className="floodImpactDashboard glass">
+          <div className="floodImpactHeader">
+            <div>
+              <p className="eyebrow">Module 16 measurable flood-control impact</p>
+              <h2>{floodImpactOperatingModel.title}</h2>
+              <p>{floodImpactOperatingModel.purpose}</p>
+            </div>
+
+            <div className="impactCore">
+              <div className="impactWave one"></div>
+              <div className="impactWave two"></div>
+              <div className="impactWave three"></div>
+              <Waves size={42} />
+              <strong>Impact, not concrete</strong>
+              <span>{floodImpactOperatingModel.fundingRule}</span>
+            </div>
+          </div>
+
+          <div className="impactFundingRule">
+            <AlertTriangle size={22} />
+            <p><strong>{floodImpactOperatingModel.fundingRule}</strong> A completed project must show measurable reduction in flooding, disruption, evacuation need, agricultural loss, or public exposure before it receives repeat funding.</p>
+          </div>
+
+          <div className="impactMetricGrid">
+            {floodImpactOperatingModel.impactMetrics.map((metric, index) => (
+              <motion.div
+                className="impactMetricCard"
+                key={metric}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -8, rotateX: 4, rotateY: -4 }}
+                transition={{ delay: index * 0.04 }}
+              >
+                <span>{index + 1}</span>
+                <p>{metric}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="impactProjectGrid">
+            {floodImpactProjects.map((item, index) => (
+              <motion.div
+                className={`impactProjectCard ${item.colour}`}
+                key={item.project}
+                initial={{ opacity: 0, scale: 0.92 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                whileHover={{ y: -8 }}
+                transition={{ delay: index * 0.05 }}
+              >
+                <div className="impactProjectTop">
+                  <span>{item.decision}</span>
+                  <b>{item.impactScore}</b>
+                </div>
+
+                <h3>{item.project}</h3>
+                <p>{item.reason}</p>
+
+                <div className="impactBeforeAfter">
+                  <div>
+                    <span>Depth before</span>
+                    <strong>{item.baselineDepth} m</strong>
+                  </div>
+                  <div>
+                    <span>Depth after</span>
+                    <strong>{item.afterDepth} m</strong>
+                  </div>
+                  <div>
+                    <span>Duration before</span>
+                    <strong>{item.baselineDuration} h</strong>
+                  </div>
+                  <div>
+                    <span>Duration after</span>
+                    <strong>{item.afterDuration} h</strong>
+                  </div>
+                </div>
+
+                <div className="impactBars">
+                  <label>Roads passable <strong>{item.roadsPassable}%</strong></label>
+                  <div className="bar"><i style={{ width: `${item.roadsPassable}%` }}></i></div>
+
+                  <label>Evacuation need reduced <strong>{item.evacuationReduction}%</strong></label>
+                  <div className="bar"><i style={{ width: `${item.evacuationReduction}%` }}></i></div>
+
+                  <label>Agricultural losses reduced <strong>{item.agriLossReduction}%</strong></label>
+                  <div className="bar"><i style={{ width: `${item.agriLossReduction}%` }}></i></div>
+
+                  <label>Storm performance <strong>{item.stormPerformance}%</strong></label>
+                  <div className="bar"><i style={{ width: `${item.stormPerformance}%` }}></i></div>
+                </div>
+
+                <div className="impactHouseholds">
+                  <Users size={16} />
+                  <span>{item.households.toLocaleString()} households protected</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="impactAnalyticsGrid">
+            <div className="impactPanel">
+              <h3>Storm-normalised flood-depth test</h3>
+              <ResponsiveContainer width="100%" height={340}>
+                <ComposedChart data={floodImpactStormTests}>
+                  <CartesianGrid strokeDasharray="3 3" opacity={0.16} />
+                  <XAxis dataKey="storm" />
+                  <YAxis />
+                  <Tooltip />
+                  <Legend />
+                  <Bar dataKey="rainfall" name="Rainfall mm" fill="#38bdf8" radius={[8, 8, 0, 0]} />
+                  <Line dataKey="beforeDepth" name="Before depth m" stroke="#fb7185" strokeWidth={3} />
+                  <Line dataKey="afterDepth" name="After depth m" stroke="#22c55e" strokeWidth={3} />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="impactPanel">
+              <h3>Impact outcome radar</h3>
+              <ResponsiveContainer width="100%" height={340}>
+                <RadarChart data={floodImpactOutcomeRadar}>
+                  <PolarGrid />
+                  <PolarAngleAxis dataKey="metric" />
+                  <PolarRadiusAxis angle={30} domain={[0, 100]} />
+                  <Radar name="Current outcome" dataKey="current" stroke="#22d3ee" fill="#22d3ee" fillOpacity={0.22} />
+                  <Radar name="Target outcome" dataKey="target" stroke="#22c55e" fill="#22c55e" fillOpacity={0.16} />
+                  <Legend />
+                  <Tooltip />
+                </RadarChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="impactPanel wideImpact">
+              <h3>Impact evidence checklist</h3>
+
+              <div className="impactEvidenceGrid">
+                {floodImpactEvidenceChecklist.map((item) => (
+                  <motion.div className="impactEvidenceCard" key={item.evidence} whileHover={{ y: -5 }}>
+                    <div>
+                      <strong>{item.evidence}</strong>
+                      <p>{item.purpose}</p>
+                    </div>
+                    <b>{item.readiness}%</b>
+                    <div className="bar">
+                      <i style={{ width: `${item.readiness}%` }}></i>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            <div className="impactPanel wideImpact">
+              <h3>Repeat-funding decision rules</h3>
+
+              <div className="impactDecisionGrid">
+                {floodImpactOperatingModel.decisionRules.map((rule) => (
+                  <div className={`impactDecisionCard ${rule.colour}`} key={rule.route}>
+                    <strong>{rule.route}</strong>
+                    <span>{rule.threshold}</span>
+                    <p>{rule.action}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="impactFlow">
+                {floodImpactOperatingModel.measurementFlow.map((step, index) => (
+                  <motion.div
+                    className="impactFlowStep"
+                    key={step}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: index * 0.035, type: "spring", stiffness: 130 }}
+                  >
+                    <span>{index + 1}</span>
+                    <p>{step}</p>
+                  </motion.div>
+                ))}
+              </div>
+
+              <div className="forensicActions">
+                <button onClick={() => scrollToSection("#maintenance")}>
+                  <Activity size={16} />
+                  Open maintenance module
+                </button>
+
+                <button onClick={() => scrollToSection("#publicportal")}>
+                  <Eye size={16} />
+                  Open public reports
+                </button>
+
+                <button onClick={() => scrollToSection("#budgetsim")}>
+                  <BarChart3 size={16} />
+                  Open budget simulator
+                </button>
+
+                <button onClick={() => launchWorkflow("brief", selectedProject)}>
+                  <FileText size={16} />
+                  Create impact briefing
+                </button>
+
+                <button
+                  onClick={() => {
+                    const content = `Flood-Control Impact Measurement Memo
+
+Platform:
+${floodImpactOperatingModel.title}
+
+Principle:
+${floodImpactOperatingModel.principle}
+
+Funding rule:
+${floodImpactOperatingModel.fundingRule}
+
+Measurable outcomes:
+${floodImpactOperatingModel.impactMetrics.map((x, i) => `${i + 1}. ${x}`).join("\\n")}
+
+Project impact scores:
+${floodImpactProjects.map((x) => `- ${x.project}: impact ${x.impactScore}/100, decision: ${x.decision}, households protected: ${x.households}`).join("\\n")}
+
+Storm tests:
+${floodImpactStormTests.map((x) => `- ${x.storm}: rainfall ${x.rainfall} mm, depth ${x.beforeDepth} m to ${x.afterDepth} m, duration ${x.beforeDuration} h to ${x.afterDuration} h, households protected ${x.householdsProtected}`).join("\\n")}
+
+Evidence checklist:
+${floodImpactEvidenceChecklist.map((x) => `- ${x.evidence}: readiness ${x.readiness}%, purpose: ${x.purpose}`).join("\\n")}
+
+Decision rules:
+${floodImpactOperatingModel.decisionRules.map((x) => `- ${x.route}: ${x.action}`).join("\\n")}
+
+Recommendation:
+Judge flood-control projects by measurable flood reduction, not only visible construction. Projects with no measurable reduction in flood depth, flood duration, evacuation need, road disruption, or economic loss should not receive repeat funding until redesigned or repaired.
+`;
+                    downloadTextFile("flood_control_impact_measurement_memo.txt", content);
+                    setLastExport("Flood-control impact memo downloaded");
+                  }}
+                >
+                  <Download size={16} />
+                  Download impact memo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div className="prosecuteUpwardDashboard glass">
+          <div className="upwardHeader">
+            <div>
+              <p className="eyebrow">Module 17 upward prosecution engine</p>
+              <h2>{prosecuteUpwardOperatingModel.title}</h2>
+              <p>{prosecuteUpwardOperatingModel.purpose}</p>
+            </div>
+
+            <div className="upwardCore">
+              <div className="upwardRing one"></div>
+              <div className="upwardRing two"></div>
+              <div className="upwardRing three"></div>
+              <Scale size={42} />
+              <strong>Follow the Money</strong>
+              <span>Project → payment → owner → protector → assets</span>
+            </div>
+          </div>
+
+          <div className="upwardWarning">
+            <AlertTriangle size={22} />
+            <p>{prosecuteUpwardOperatingModel.warning}</p>
+          </div>
+
+          <div className="upwardLayerGrid">
+            {prosecuteUpwardOperatingModel.escalationLayers.map((layer, index) => (
+              <motion.div
+                className={`upwardLayerCard ${layer.colour}`}
+                key={layer.layer}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -8, rotateX: 4, rotateY: -4 }}
+                transition={{ delay: index * 0.06 }}
+              >
+                <div className="upwardLayerTop">
+                  <span>{index + 1}</span>
+                  <b>{layer.risk}</b>
+                </div>
+                <h3>{layer.layer}</h3>
+                <p><strong>Actors:</strong> {layer.actors}</p>
+                <p><strong>Evidence:</strong> {layer.evidence}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="upwardVisualGrid">
+            <div className="upwardNetworkPanel">
+              <h3>Animated upward money-trail map</h3>
+
+              <div className="upwardNetworkCanvas">
+                <div className="upwardGlow glowA"></div>
+                <div className="upwardGlow glowB"></div>
+
+                <svg className="upwardSvg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  {upwardMoneyTrailEdges.map(([fromId, toId, label, risk]) => {
+                    const from = upwardMoneyTrailNodes.find((n) => n.id === fromId);
+                    const to = upwardMoneyTrailNodes.find((n) => n.id === toId);
+                    if (!from || !to) return null;
+
+                    return (
+                      <motion.line
+                        key={`${fromId}-${toId}`}
+                        x1={from.x}
+                        y1={from.y}
+                        x2={to.x}
+                        y2={to.y}
+                        className={risk >= 85 ? "upwardEdgeHigh" : risk >= 70 ? "upwardEdgeMed" : "upwardEdgeLow"}
+                        initial={{ pathLength: 0, opacity: 0 }}
+                        whileInView={{ pathLength: 1, opacity: 0.82 }}
+                        transition={{ duration: 1.35, delay: risk / 260 }}
+                      />
+                    );
+                  })}
+                </svg>
+
+                {upwardMoneyTrailEdges.map(([fromId, toId, label, risk], index) => {
+                  const from = upwardMoneyTrailNodes.find((n) => n.id === fromId);
+                  const to = upwardMoneyTrailNodes.find((n) => n.id === toId);
+                  if (!from || !to) return null;
+                  const x = (from.x + to.x) / 2;
+                  const y = (from.y + to.y) / 2;
+
+                  return (
+                    <motion.div
+                      key={`${fromId}-${toId}-label`}
+                      className="upwardEdgeLabel"
+                      style={{ left: `${x}%`, top: `${y}%` }}
+                      initial={{ opacity: 0, scale: 0.7 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.28 + index * 0.04 }}
+                    >
+                      {label}
+                    </motion.div>
+                  );
+                })}
+
+                {upwardMoneyTrailNodes.map((node, index) => (
+                  <motion.div
+                    key={node.id}
+                    className={`upwardNode ${node.risk >= 85 ? "high" : node.risk >= 70 ? "medium" : "low"}`}
+                    style={{ left: `${node.x}%`, top: `${node.y}%` }}
+                    initial={{ opacity: 0, scale: 0.35 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: index * 0.06, type: "spring", stiffness: 130 }}
+                    whileHover={{ scale: 1.12 }}
+                  >
+                    <span>{node.risk}</span>
+                    <b>{node.label}</b>
+                    <i>{node.type}</i>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            <div className="upwardReadinessPanel">
+              <h3>Case-readiness metrics</h3>
+
+              {upwardReadinessMetrics.map((item) => (
+                <div className="upwardReadinessItem" key={item.metric}>
+                  <div>
+                    <strong>{item.metric}</strong>
+                    <span>{item.score}% ready</span>
+                  </div>
+                  <div className="bar">
+                    <i style={{ width: `${item.score}%` }}></i>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="upwardSignalGrid">
+            {upwardCaseSignals.map((signal, index) => (
+              <motion.div
+                className="upwardSignalCard"
+                key={signal.signal}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -6 }}
+                transition={{ delay: index * 0.045 }}
+              >
+                <div className="upwardSignalTop">
+                  <span>{signal.layer}</span>
+                  <b>{signal.severity}</b>
+                </div>
+                <h3>{signal.signal}</h3>
+                <p><strong>Evidence:</strong> {signal.evidence}</p>
+                <p><strong>Action:</strong> {signal.action}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="upwardPathwayGrid">
+            {prosecuteUpwardOperatingModel.casePathways.map((pathway) => (
+              <div className={`upwardPathwayCard ${pathway.colour}`} key={pathway.route}>
+                <strong>{pathway.route}</strong>
+                <span>{pathway.threshold}</span>
+                <p>{pathway.action}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="upwardCaseGrid">
+            {upwardCaseExamples.map((item) => (
+              <motion.div className={`upwardCaseCard ${item.colour}`} key={item.caseId} whileHover={{ y: -6 }}>
+                <div>
+                  <span>{item.caseId}</span>
+                  <b>{item.upwardRisk}</b>
+                </div>
+                <h3>{item.project}</h3>
+                <p><strong>Starting signal:</strong> {item.startingSignal}</p>
+                <p><strong>Current layer:</strong> {item.currentLayer}</p>
+                <p><strong>Next step:</strong> {item.nextStep}</p>
+                <strong className="upwardStatus">{item.status}</strong>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="upwardFlow">
+            {prosecuteUpwardOperatingModel.evidenceFlow.map((step, index) => (
+              <motion.div
+                className="upwardFlowStep"
+                key={step}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.035, type: "spring", stiffness: 130 }}
+              >
+                <span>{index + 1}</span>
+                <p>{step}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="upwardDueProcess">
+            <ShieldCheck size={22} />
+            <p>{prosecuteUpwardOperatingModel.dueProcessRule}</p>
+          </div>
+
+          <div className="forensicActions">
+            <button onClick={() => scrollToSection("#legalcase")}>
+              <Scale size={16} />
+              Open Legal Case Builder
+            </button>
+
+            <button onClick={() => scrollToSection("#ownership")}>
+              <Network size={16} />
+              Open Ownership Graph
+            </button>
+
+            <button onClick={() => scrollToSection("#warroom")}>
+              <Gauge size={16} />
+              Open War Room
+            </button>
+
+            <button onClick={() => launchWorkflow("recover", selectedProject)}>
+              <Scale size={16} />
+              Launch recovery workflow
+            </button>
+
+            <button
+              onClick={() => {
+                const content = `Prosecute Upward Memo
+
+Platform:
+${prosecuteUpwardOperatingModel.title}
+
+Principle:
+${prosecuteUpwardOperatingModel.principle}
+
+Warning:
+${prosecuteUpwardOperatingModel.warning}
+
+Prosecution logic:
+${prosecuteUpwardOperatingModel.prosecutionLogic.map((x, i) => `${i + 1}. ${x}`).join("\\n")}
+
+Escalation layers:
+${prosecuteUpwardOperatingModel.escalationLayers.map((x) => `- ${x.layer}: risk ${x.risk}/100, actors: ${x.actors}, evidence: ${x.evidence}`).join("\\n")}
+
+Case signals:
+${upwardCaseSignals.map((x) => `- ${x.signal}: severity ${x.severity}, evidence: ${x.evidence}, action: ${x.action}`).join("\\n")}
+
+Case pathways:
+${prosecuteUpwardOperatingModel.casePathways.map((x) => `- ${x.route}: ${x.action}`).join("\\n")}
+
+Due-process rule:
+${prosecuteUpwardOperatingModel.dueProcessRule}
+
+Recommendation:
+Do not stop at engineers, clerks, inspectors, or small contractors. Preserve records, protect witnesses, trace money, identify beneficial owners, map approval chronology, connect assets, and escalate upward only where evidence supports it.
+`;
+                downloadTextFile("prosecute_upward_memo.txt", content);
+                setLastExport("Prosecute upward memo downloaded");
+              }}
+            >
+              <Download size={16} />
+              Download upward prosecution memo
+            </button>
+          </div>
+        </div>
+
+
+        <div className="hundredDayCommandDashboard glass">
+          <div className="hundredDayHeader">
+            <div>
+              <p className="eyebrow">Module 18 execution command system</p>
+              <h2>{hundredDayOperatingModel.title}</h2>
+              <p>{hundredDayOperatingModel.purpose}</p>
+            </div>
+
+            <div className="hundredDayOrb">
+              <div className="hundredRing one"></div>
+              <div className="hundredRing two"></div>
+              <div className="hundredRing three"></div>
+              <GanttChart size={42} />
+              <strong>100 Days</strong>
+              <span>Publish, rank, inspect, freeze, recover, redesign</span>
+            </div>
+          </div>
+
+          <div className="hundredMission">
+            <Siren size={22} />
+            <p>{hundredDayOperatingModel.mission}</p>
+          </div>
+
+          <div className="hundredPhaseGrid">
+            {hundredDayOperatingModel.phases.map((phase, index) => (
+              <motion.div
+                className={`hundredPhaseCard ${phase.colour}`}
+                key={phase.phase}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -8, rotateX: 4, rotateY: -4 }}
+                transition={{ delay: index * 0.06 }}
+              >
+                <div className="hundredPhaseTop">
+                  <span>{phase.phase}</span>
+                  <b>{phase.progress}%</b>
+                </div>
+
+                <h3>{phase.title}</h3>
+                <p>{phase.action}</p>
+
+                <div className="hundredOwner">
+                  <Users size={15} />
+                  <span>{phase.owner}</span>
+                </div>
+
+                <div className="hundredMiniBars">
+                  <label>Progress <strong>{phase.progress}%</strong></label>
+                  <div className="bar"><i style={{ width: `${phase.progress}%` }}></i></div>
+
+                  <label>Execution risk <strong>{phase.risk}%</strong></label>
+                  <div className="bar dangerBar"><i style={{ width: `${phase.risk}%` }}></i></div>
+                </div>
+
+                <button
+                  onClick={() => {
+                    scrollToSection(phase.section);
+                    launchWorkflow(phase.workflow, selectedProject);
+                  }}
+                >
+                  Launch phase workflow <ChevronRight size={15} />
+                </button>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="hundredGanttPanel">
+            <div className="hundredGanttHeader">
+              <div>
+                <h3>Detailed 100-day Gantt execution chart</h3>
+                <p>Each row shows start day, duration, responsible owner, progress, risk, and linked reform workstream.</p>
+              </div>
+
+              <div className="hundredGanttScale">
+                {[1, 15, 30, 45, 60, 75, 90, 100].map((d) => (
+                  <span key={d}>Day {d}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="hundredGantt">
+              {hundredDayGanttRows.map((row, index) => {
+                const left = ((row.start - 1) / 100) * 100;
+                const width = (row.duration / 100) * 100;
+
+                return (
+                  <motion.div
+                    className="hundredGanttRow"
+                    key={`${row.lane}-${row.task}`}
+                    initial={{ opacity: 0, x: -18 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.045 }}
+                  >
+                    <div className="hundredGanttLabel">
+                      <strong>{row.lane}</strong>
+                      <span>{row.owner}</span>
+                    </div>
+
+                    <div className="hundredGanttTrack">
+                      <motion.div
+                        className={`hundredGanttBar ${row.colour}`}
+                        style={{ left: `${left}%`, width: `${width}%` }}
+                        initial={{ scaleX: 0, transformOrigin: "left" }}
+                        whileInView={{ scaleX: 1 }}
+                        transition={{ delay: 0.15 + index * 0.035, duration: 0.65 }}
+                      >
+                        <span>{row.task}</span>
+                        <b>{row.progress}%</b>
+                      </motion.div>
+
+                      <div
+                        className="hundredGanttProgress"
+                        style={{
+                          left: `${left}%`,
+                          width: `${width * (row.progress / 100)}%`
+                        }}
+                      ></div>
+                    </div>
+
+                    <div className="hundredGanttRisk">
+                      <b>{row.risk}</b>
+                      <span>risk</span>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            <div className="hundredMilestoneRail">
+              {hundredDayMilestones.map((m, index) => (
+                <motion.div
+                  className="hundredMilestone"
+                  key={m.day}
+                  style={{ left: `${m.day}%` }}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 + index * 0.05 }}
+                >
+                  <span>Day {m.day}</span>
+                  <strong>{m.label}</strong>
+                  <p>{m.status}</p>
+                  <b>{m.risk}</b>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          <div className="hundredAnalyticsGrid">
+            <div className="hundredChartCard">
+              <h3>Command progress versus target</h3>
+              <ResponsiveContainer width="100%" height={330}>
+                <ComposedChart data={hundredDayOperatingModel.commandMetrics}>
+                  <CartesianGrid strokeDasharray="3 3" opacity={0.16} />
+                  <XAxis dataKey="metric" />
+                  <YAxis />
+                  <Tooltip />
+                  <Legend />
+                  <Bar dataKey="current" name="Current progress" fill="#22d3ee" radius={[8, 8, 0, 0]} />
+                  <Line dataKey="target" name="100-day target" stroke="#22c55e" strokeWidth={3} />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="hundredChartCard">
+              <h3>Workstream readiness radar</h3>
+              <ResponsiveContainer width="100%" height={330}>
+                <RadarChart data={hundredDayWorkstreams}>
+                  <PolarGrid />
+                  <PolarAngleAxis dataKey="workstream" />
+                  <PolarRadiusAxis angle={30} domain={[0, 100]} />
+                  <Radar dataKey="value" name="Readiness" stroke="#a78bfa" fill="#a78bfa" fillOpacity={0.28} />
+                  <Tooltip />
+                </RadarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          <div className="hundredRiskControls">
+            {hundredDayOperatingModel.riskControls.map((control, index) => (
+              <motion.div
+                className="hundredRiskControl"
+                key={control.control}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -5 }}
+                transition={{ delay: index * 0.04 }}
+              >
+                <span>{index + 1}</span>
+                <h3>{control.control}</h3>
+                <p><strong>Purpose:</strong> {control.purpose}</p>
+                <p><strong>Trigger:</strong> {control.trigger}</p>
+                <p><strong>Action:</strong> {control.action}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="hundredPhaseFlow">
+            {hundredDayOperatingModel.phases.map((phase, index) => (
+              <motion.div
+                className={`hundredFlowStep ${phase.colour}`}
+                key={phase.phase}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.055, type: "spring", stiffness: 130 }}
+              >
+                <span>{phase.phase}</span>
+                <strong>{phase.title}</strong>
+                <p>{phase.deliverables.slice(0, 3).join(", ")}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="forensicActions">
+            <button onClick={() => scrollToSection("#execution")}>
+              <GanttChart size={16} />
+              Open 100-Day Plan
+            </button>
+
+            <button onClick={() => scrollToSection("#registry")}>
+              <Database size={16} />
+              Open Registry
+            </button>
+
+            <button onClick={() => scrollToSection("#warroom")}>
+              <Gauge size={16} />
+              Open War Room
+            </button>
+
+            <button onClick={() => scrollToSection("#budgetsim")}>
+              <BarChart3 size={16} />
+              Open Budget Simulator
+            </button>
+
+            <button
+              onClick={() => {
+                const content = `Practical 100-Day Action Plan Memo
+
+Title:
+${hundredDayOperatingModel.title}
+
+Mission:
+${hundredDayOperatingModel.mission}
+
+Principle:
+${hundredDayOperatingModel.principle}
+
+100-day phases:
+${hundredDayOperatingModel.phases.map((p) => `${p.phase}: ${p.title}
+Action: ${p.action}
+Owner: ${p.owner}
+Deliverables:
+${p.deliverables.map((d) => `- ${d}`).join("\\n")}
+Blockers:
+${p.blockers.map((b) => `- ${b}`).join("\\n")}`).join("\\n\\n")}
+
+Detailed Gantt workstreams:
+${hundredDayGanttRows.map((r) => `- ${r.lane}: ${r.task}, Day ${r.start}-${r.start + r.duration - 1}, owner: ${r.owner}, progress ${r.progress}%, risk ${r.risk}%`).join("\\n")}
+
+Milestones:
+${hundredDayMilestones.map((m) => `- Day ${m.day}: ${m.label}, ${m.status}, risk ${m.risk}%`).join("\\n")}
+
+Risk controls:
+${hundredDayOperatingModel.riskControls.map((c, i) => `${i + 1}. ${c.control}: ${c.action}`).join("\\n")}
+
+Recommendation:
+Use the first 100 days to publish all data, rank all risk, inspect the worst 500 projects, freeze suspicious payments, file recovery cases, publish ownership, blacklist repeat offenders, protect whistleblowers, and redesign the 2027 flood-control budget using risk modelling, open contracting, and independent technical review.
+`;
+                downloadTextFile("practical_100_day_action_plan_memo.txt", content);
+                setLastExport("100-day action plan memo downloaded");
+              }}
+            >
+              <Download size={16} />
+              Download 100-day action memo
             </button>
           </div>
         </div>
@@ -9825,6 +15774,74 @@ Launch field inspection, freeze payment if physical evidence is missing, and pre
       </section>
 
       <section id="execution" className="section execution">
+        <div className="executionCommandBanner glass">
+          <div>
+            <p className="eyebrow">100-day execution command</p>
+            <h2>{hundredDayOperatingModel.title}</h2>
+            <p>{hundredDayOperatingModel.mission}</p>
+          </div>
+          <div className="executionMiniStats">
+            {hundredDayMilestones.map((m) => (
+              <div key={m.day}>
+                <strong>Day {m.day}</strong>
+                <span>{m.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="hundredGanttPanel executionGanttPanel glass">
+          <div className="hundredGanttHeader">
+            <div>
+              <h3>Full implementation Gantt chart</h3>
+              <p>Operational workstreams across the first 100 days.</p>
+            </div>
+            <div className="hundredGanttScale">
+              {[1, 15, 30, 45, 60, 75, 90, 100].map((d) => (
+                <span key={d}>Day {d}</span>
+              ))}
+            </div>
+          </div>
+
+          <div className="hundredGantt">
+            {hundredDayGanttRows.map((row, index) => {
+              const left = ((row.start - 1) / 100) * 100;
+              const width = (row.duration / 100) * 100;
+
+              return (
+                <motion.div
+                  className="hundredGanttRow"
+                  key={`${row.lane}-${row.task}-execution`}
+                  initial={{ opacity: 0, x: -18 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.045 }}
+                >
+                  <div className="hundredGanttLabel">
+                    <strong>{row.lane}</strong>
+                    <span>{row.owner}</span>
+                  </div>
+                  <div className="hundredGanttTrack">
+                    <motion.div
+                      className={`hundredGanttBar ${row.colour}`}
+                      style={{ left: `${left}%`, width: `${width}%` }}
+                      initial={{ scaleX: 0, transformOrigin: "left" }}
+                      whileInView={{ scaleX: 1 }}
+                      transition={{ delay: 0.12 + index * 0.035, duration: 0.65 }}
+                    >
+                      <span>{row.task}</span>
+                      <b>{row.progress}%</b>
+                    </motion.div>
+                  </div>
+                  <div className="hundredGanttRisk">
+                    <b>{row.risk}</b>
+                    <span>risk</span>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+
         <div className="sectionHead">
           <p className="eyebrow">100-day command plan</p>
           <h2>From scandal response to permanent prevention</h2>
@@ -10406,6 +16423,822 @@ Launch field inspection, freeze payment if physical evidence is missing, and pre
                   <div className="geoProofRiskNote">
                     <AlertTriangle size={18} />
                     <p>{beneficialOwnershipOperatingModel.dashboardOutput}</p>
+                  </div>
+                </div>
+              )}
+
+
+              {modalModule.id === 8 && (
+                <div className="coaRealtimeSpecialBox">
+                  <p className="eyebrow">Real-Time COA Audit Design</p>
+                  <h3>{realtimeCoaAuditOperatingModel.title}</h3>
+                  <p>{realtimeCoaAuditOperatingModel.purpose}</p>
+
+                  <div className="coaAuditRule">
+                    <ClipboardCheck size={22} />
+                    <p><strong>{realtimeCoaAuditOperatingModel.auditRule}</strong> {realtimeCoaAuditOperatingModel.principle}</p>
+                  </div>
+
+                  <div className="coaAuditStageGrid modalCoaStageGrid">
+                    {realtimeCoaAuditOperatingModel.auditStages.map((stage) => (
+                      <div className={`coaAuditStageCard ${stage.colour}`} key={stage.stage}>
+                        <div className="coaStageTop">
+                          <span>{stage.icon}</span>
+                          <b>{stage.score}</b>
+                        </div>
+                        <h3>{stage.stage}</h3>
+                        <h4>{stage.title}</h4>
+                        <p>{stage.control}</p>
+                        <div className="coaStageDetail">
+                          <strong>Evidence</strong>
+                          <span>{stage.evidence}</span>
+                        </div>
+                        <div className="coaStageAction">
+                          <strong>{stage.action}</strong>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="technicalBudgetColumns">
+                    <div>
+                      <h4>Audit data fields</h4>
+                      {realtimeCoaAuditOperatingModel.auditDataFields.map((item) => (
+                        <div className="technicalBudgetLine" key={item}>
+                          <Database size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Live audit flow</h4>
+                      {realtimeCoaAuditOperatingModel.auditFlow.map((item, index) => (
+                        <div className="technicalBudgetFlowMini" key={item}>
+                          <span>{index + 1}</span>
+                          <p>{item}</p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>High-severity alerts</h4>
+                      {coaAuditAlerts.map((item) => (
+                        <div className="technicalBudgetLine dangerTechnicalBudgetLine" key={item.alert}>
+                          <AlertTriangle size={15} />
+                          <span>{item.alert}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="technicalBudgetDecisionCards">
+                    {realtimeCoaAuditOperatingModel.decisionRoutes.map((route) => (
+                      <div className={`technicalBudgetDecisionCard ${route.colour}`} key={route.route}>
+                        <strong>{route.route}</strong>
+                        <span>{route.threshold}</span>
+                        <p>{route.action}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+
+              {modalModule.id === 9 && (
+                <div className="assetRecoverySpecialBox">
+                  <p className="eyebrow">Asset Recovery Design</p>
+                  <h3>{assetRecoveryOperatingModel.title}</h3>
+                  <p>{assetRecoveryOperatingModel.purpose}</p>
+
+                  <div className="assetRecoveryRule">
+                    <Scale size={22} />
+                    <p><strong>{assetRecoveryOperatingModel.policyRule}</strong> {assetRecoveryOperatingModel.principle}</p>
+                  </div>
+
+                  <div className="assetRecoveryStageGrid modalAssetStageGrid">
+                    {assetRecoveryOperatingModel.recoveryStages.map((stage) => (
+                      <div className={`assetStageCard ${stage.colour}`} key={stage.stage}>
+                        <div className="assetStageTop">
+                          <span>{stage.icon}</span>
+                          <b>{stage.score}</b>
+                        </div>
+                        <h3>{stage.stage}</h3>
+                        <h4>{stage.title}</h4>
+                        <p>{stage.control}</p>
+                        <div className="assetStageOutput">
+                          <strong>Output</strong>
+                          <span>{stage.output}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="technicalBudgetColumns">
+                    <div>
+                      <h4>Recovery tools</h4>
+                      {assetRecoveryOperatingModel.recoveryTools.map((item) => (
+                        <div className="technicalBudgetLine" key={item}>
+                          <Scale size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Legally justified scope</h4>
+                      {assetRecoveryOperatingModel.legallyJustifiedScope.map((item) => (
+                        <div className="technicalBudgetLine" key={item}>
+                          <Users size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Asset red flags</h4>
+                      {assetRecoveryRedFlags.map((item) => (
+                        <div className="technicalBudgetLine dangerTechnicalBudgetLine" key={item.flag}>
+                          <AlertTriangle size={15} />
+                          <span>{item.flag}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="technicalBudgetDecisionCards">
+                    {assetRecoveryOperatingModel.decisionRoutes.map((route) => (
+                      <div className={`technicalBudgetDecisionCard ${route.colour}`} key={route.route}>
+                        <strong>{route.route}</strong>
+                        <span>{route.threshold}</span>
+                        <p>{route.action}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+
+              {modalModule.id === 10 && (
+                <div className="whistleblowerProtectionSpecialBox">
+                  <p className="eyebrow">Protected Disclosure Design</p>
+                  <h3>{whistleblowerProtectionOperatingModel.title}</h3>
+                  <p>{whistleblowerProtectionOperatingModel.purpose}</p>
+
+                  <div className="whistleblowerPolicyRule">
+                    <ShieldCheck size={22} />
+                    <p><strong>{whistleblowerProtectionOperatingModel.policyRule}</strong> {whistleblowerProtectionOperatingModel.principle}</p>
+                  </div>
+
+                  <div className="protectionStageGrid modalProtectionStageGrid">
+                    {whistleblowerProtectionOperatingModel.protectionStages.map((stage) => (
+                      <div className={`protectionStageCard ${stage.colour}`} key={stage.stage}>
+                        <div className="protectionStageTop">
+                          <span>{stage.icon}</span>
+                          <b>{stage.score}</b>
+                        </div>
+                        <h3>{stage.stage}</h3>
+                        <p>{stage.control}</p>
+                        <div className="protectionStageOutput">
+                          <strong>Output</strong>
+                          <span>{stage.output}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="technicalBudgetColumns">
+                    <div>
+                      <h4>Solution needs</h4>
+                      {whistleblowerProtectionOperatingModel.solutionNeeds.map((item) => (
+                        <div className="technicalBudgetLine" key={item}>
+                          <LockKeyhole size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Protected groups</h4>
+                      {whistleblowerProtectionOperatingModel.protectedGroups.map((item) => (
+                        <div className="technicalBudgetLine" key={item}>
+                          <Users size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h4>Retaliation signals</h4>
+                      {whistleblowerProtectionOperatingModel.retaliationSignals.map((item) => (
+                        <div className="technicalBudgetLine dangerTechnicalBudgetLine" key={item.signal}>
+                          <AlertTriangle size={15} />
+                          <span>{item.signal}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="complaintOutcomeGrid">
+                    {whistleblowerProtectionOperatingModel.complaintOutcomes.map((item) => (
+                      <div className={`complaintOutcomeCard ${item.colour}`} key={item.outcome}>
+                        <strong>{item.outcome}</strong>
+                        <p>{item.meaning}</p>
+                        <span>{item.publicStatus}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+
+              {modalModule.id === 11 && (
+                <div className="engineeringBoardSpecialBox">
+                  <p className="eyebrow">Independent Technical Board Design</p>
+                  <h3>{independentEngineeringBoardOperatingModel.title}</h3>
+                  <p>{independentEngineeringBoardOperatingModel.purpose}</p>
+
+                  <div className="engineeringPolicyRule">
+                    <Landmark size={22} />
+                    <p><strong>{independentEngineeringBoardOperatingModel.policyRule}</strong> {independentEngineeringBoardOperatingModel.vulnerability}</p>
+                  </div>
+
+                  <div className="boardCompositionCloud">
+                    <h3>Board composition</h3>
+                    <div>
+                      {independentEngineeringBoardOperatingModel.boardComposition.map((item) => (
+                        <span key={item}>{item}</span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="engineeringStageGrid modalEngineeringStageGrid">
+                    {independentEngineeringBoardOperatingModel.decisionStages.map((stage) => (
+                      <div className={`engineeringStageCard ${stage.colour}`} key={stage.stage}>
+                        <div className="engineeringStageTop">
+                          <span>{stage.icon}</span>
+                          <b>{stage.score}</b>
+                        </div>
+                        <h3>{stage.stage}</h3>
+                        <p>{stage.control}</p>
+                        <div className="engineeringStageOutput">
+                          <strong>Output</strong>
+                          <span>{stage.output}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="engineeringControlsGrid modalEngineeringControlsGrid">
+                    <div>
+                      <h3>Independence checks</h3>
+                      {independentEngineeringBoardOperatingModel.independenceChecks.map((item) => (
+                        <div className="engineeringControlLine" key={item}>
+                          <ShieldCheck size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h3>Technical criteria</h3>
+                      {independentEngineeringBoardOperatingModel.technicalReviewCriteria.map((item) => (
+                        <div className="engineeringControlLine" key={item}>
+                          <ClipboardCheck size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="engineeringRouteGrid">
+                    {independentEngineeringBoardOperatingModel.decisionRoutes.map((route) => (
+                      <div className={`engineeringRouteCard ${route.colour}`} key={route.route}>
+                        <strong>{route.route}</strong>
+                        <span>{route.threshold}</span>
+                        <p>{route.action}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+
+              {modalModule.id === 12 && (
+                <div className="integratedFloodSpecialBox">
+                  <p className="eyebrow">Integrated Flood Management Design</p>
+                  <h3>{integratedFloodManagementOperatingModel.title}</h3>
+                  <p>{integratedFloodManagementOperatingModel.purpose}</p>
+
+                  <div className="integratedFloodRule">
+                    <Leaf size={22} />
+                    <p><strong>{integratedFloodManagementOperatingModel.policyRule}</strong></p>
+                  </div>
+
+                  <div className="integratedMeasuresCloud">
+                    <h3>Integrated measures</h3>
+                    <div>
+                      {integratedFloodManagementOperatingModel.integratedMeasures.map((item) => (
+                        <span key={item}>{item}</span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="modalIntegratedLayerGrid">
+                    {integratedFloodManagementOperatingModel.systemLayers.map((layer) => (
+                      <div className={`modalIntegratedLayerCard ${layer.colour}`} key={layer.layer}>
+                        <div>
+                          <span>{layer.icon}</span>
+                          <b>{layer.score}</b>
+                        </div>
+                        <h3>{layer.layer}</h3>
+                        <p>{layer.role}</p>
+                        <small>{layer.evidence}</small>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="integratedRouteGrid">
+                    {integratedFloodManagementOperatingModel.decisionRoutes.map((route) => (
+                      <div className={`integratedRouteCard ${route.colour}`} key={route.route}>
+                        <strong>{route.route}</strong>
+                        <span>{route.threshold}</span>
+                        <p>{route.action}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="integratedControlsGrid modalIntegratedControlsGrid">
+                    <div>
+                      <h3>Risk-reduction metrics</h3>
+                      {integratedFloodManagementOperatingModel.riskReductionMetrics.map((item) => (
+                        <div className="integratedControlLine" key={item}>
+                          <Activity size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h3>Anti-corruption controls</h3>
+                      {integratedFloodManagementOperatingModel.antiCorruptionControls.map((item) => (
+                        <div className="integratedControlLine" key={item}>
+                          <ShieldCheck size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="integratedWhyBox">
+                    <Leaf size={22} />
+                    <p>{integratedFloodManagementOperatingModel.whyItMatters}</p>
+                  </div>
+                </div>
+              )}
+
+
+              {modalModule.id === 13 && (
+                <div className="citizenAuditSpecialBox">
+                  <p className="eyebrow">Citizen Science Audit Design</p>
+                  <h3>{citizenScienceAuditOperatingModel.title}</h3>
+                  <p>{citizenScienceAuditOperatingModel.purpose}</p>
+
+                  <div className="citizenAuditRule">
+                    <Eye size={22} />
+                    <p><strong>{citizenScienceAuditOperatingModel.publicRule}</strong></p>
+                  </div>
+
+                  <div className="citizenReportTypeGrid modalCitizenReportGrid">
+                    {citizenAuditReportTypes.map((item) => (
+                      <div className={`citizenReportTypeCard ${item.colour}`} key={item.type}>
+                        <div className="citizenReportIcon">{item.icon}</div>
+                        <div className="citizenReportTop">
+                          <strong>{item.type}</strong>
+                          <b>{item.severity}</b>
+                        </div>
+                        <p>{item.evidence}</p>
+                        <span>{item.action}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="citizenModalColumns">
+                    <div>
+                      <h3>Evidence required</h3>
+                      {citizenScienceAuditOperatingModel.evidenceRequired.map((item) => (
+                        <div className="citizenModalLine" key={item}>
+                          <CheckCircle2 size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h3>Public safeguards</h3>
+                      {citizenScienceAuditOperatingModel.publicSafeguards.map((item) => (
+                        <div className="citizenModalLine" key={item}>
+                          <ShieldCheck size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="citizenTriageRouteGrid modalCitizenTriageGrid">
+                    {citizenScienceAuditOperatingModel.triageRules.map((rule) => (
+                      <div className={`citizenTriageRoute ${rule.colour}`} key={rule.route}>
+                        <strong>{rule.route}</strong>
+                        <span>{rule.trigger}</span>
+                        <p>{rule.action}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="citizenAuditFlow">
+                    {citizenScienceAuditOperatingModel.reportFlow.map((step, index) => (
+                      <div className="citizenAuditFlowStep" key={step}>
+                        <span>{index + 1}</span>
+                        <p>{step}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="citizenLedgerBanner">
+                    <Database size={22} />
+                    <p>{citizenScienceAuditOperatingModel.ledgerConnection}</p>
+                  </div>
+                </div>
+              )}
+
+
+              {modalModule.id === 14 && (
+                <div className="openContractingSpecialBox">
+                  <p className="eyebrow">Open Contracting Data Design</p>
+                  <h3>{openContractingOperatingModel.title}</h3>
+                  <p>{openContractingOperatingModel.purpose}</p>
+
+                  <div className="openContractingRule">
+                    <Database size={22} />
+                    <p><strong>{openContractingOperatingModel.publicRule}</strong></p>
+                  </div>
+
+                  <div className="openDataFieldGrid modalOpenDataFieldGrid">
+                    {openContractingFieldMatrix.map((item) => (
+                      <div className="openDataFieldCard" key={item.field}>
+                        <div className="openDataFieldTop">
+                          <strong>{item.field}</strong>
+                          <b>{item.riskValue}</b>
+                        </div>
+                        <p>{item.use}</p>
+                        <span>Completeness {item.completeness}%</span>
+                        <div className="bar">
+                          <i style={{ width: `${item.completeness}%` }}></i>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="openModalColumns">
+                    <div>
+                      <h3>Data standards</h3>
+                      {openContractingOperatingModel.dataStandards.map((item) => (
+                        <div className="openModalLine" key={item}>
+                          <CheckCircle2 size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h3>Governance rules</h3>
+                      {openContractingOperatingModel.governanceRules.map((item) => (
+                        <div className="openModalLine" key={item}>
+                          <ShieldCheck size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="openDataAnomalyGrid modalOpenAnomalyGrid">
+                    {openContractingOperatingModel.anomalyUseCases.map((item) => (
+                      <div className={`openDataAnomalyCard ${item.colour}`} key={item.pattern}>
+                        <div>
+                          <strong>{item.pattern}</strong>
+                          <b>{item.severity}</b>
+                        </div>
+                        <p>{item.signal}</p>
+                        <span>{item.users}</span>
+                        <em>{item.action}</em>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="openDataFlow">
+                    {openContractingOperatingModel.openDataFlow.map((step, index) => (
+                      <div className="openDataFlowStep" key={step}>
+                        <span>{index + 1}</span>
+                        <p>{step}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+
+              {modalModule.id === 15 && (
+                <div className="aiCorruptionSpecialBox">
+                  <p className="eyebrow">AI Corruption Pattern Detection Design</p>
+                  <h3>{aiCorruptionOperatingModel.title}</h3>
+                  <p>{aiCorruptionOperatingModel.purpose}</p>
+
+                  <div className="aiOversightRule">
+                    <ShieldCheck size={22} />
+                    <p><strong>{aiCorruptionOperatingModel.humanOversightRule}</strong></p>
+                  </div>
+
+                  <div className="aiFlagGrid modalAiFlagGrid">
+                    {aiCorruptionOperatingModel.aiFlags.map((flag, index) => (
+                      <div className="aiFlagCard" key={flag}>
+                        <span>{index + 1}</span>
+                        <p>{flag}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="aiModelLayerGrid modalAiLayerGrid">
+                    {aiCorruptionOperatingModel.modelLayers.map((layer, index) => (
+                      <div className={`aiModelLayerCard ${layer.colour}`} key={layer.layer}>
+                        <div className="aiModelLayerTop">
+                          <Brain size={18} />
+                          <span>Layer {index + 1}</span>
+                        </div>
+                        <h3>{layer.layer}</h3>
+                        <p><strong>Method:</strong> {layer.method}</p>
+                        <p><strong>Detects:</strong> {layer.detects}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="aiModalColumns">
+                    <div>
+                      <h3>Analytics flow</h3>
+                      {aiCorruptionOperatingModel.analyticsFlow.map((item, index) => (
+                        <div className="aiModalLine" key={item}>
+                          <span>{index + 1}</span>
+                          <p>{item}</p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h3>Governance controls</h3>
+                      {aiCorruptionOperatingModel.governanceControls.map((item) => (
+                        <div className="aiModalGuard" key={item}>
+                          <ShieldCheck size={15} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="aiAlertGrid modalAiAlertGrid">
+                    {aiCorruptionAlerts.slice(0, 4).map((item) => (
+                      <div className={`aiAlertCard ${item.colour}`} key={item.alert}>
+                        <div className="aiAlertTop">
+                          <span>{item.model}</span>
+                          <b>{item.severity}</b>
+                        </div>
+                        <h3>{item.alert}</h3>
+                        <p>{item.signal}</p>
+                        <em>Affected: {item.affected}</em>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+
+              {modalModule.id === 16 && (
+                <div className="floodImpactSpecialBox">
+                  <p className="eyebrow">Flood-Control Impact Measurement Design</p>
+                  <h3>{floodImpactOperatingModel.title}</h3>
+                  <p>{floodImpactOperatingModel.purpose}</p>
+
+                  <div className="impactFundingRule">
+                    <AlertTriangle size={22} />
+                    <p><strong>{floodImpactOperatingModel.fundingRule}</strong></p>
+                  </div>
+
+                  <div className="impactMetricGrid modalImpactMetricGrid">
+                    {floodImpactOperatingModel.impactMetrics.map((metric, index) => (
+                      <div className="impactMetricCard" key={metric}>
+                        <span>{index + 1}</span>
+                        <p>{metric}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="impactDecisionGrid">
+                    {floodImpactOperatingModel.decisionRules.map((rule) => (
+                      <div className={`impactDecisionCard ${rule.colour}`} key={rule.route}>
+                        <strong>{rule.route}</strong>
+                        <span>{rule.threshold}</span>
+                        <p>{rule.action}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="impactModalColumns">
+                    <div>
+                      <h3>Measurement flow</h3>
+                      {floodImpactOperatingModel.measurementFlow.map((item, index) => (
+                        <div className="impactModalLine" key={item}>
+                          <span>{index + 1}</span>
+                          <p>{item}</p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h3>Evidence checklist</h3>
+                      {floodImpactEvidenceChecklist.map((item) => (
+                        <div className="impactModalEvidence" key={item.evidence}>
+                          <Activity size={15} />
+                          <span><strong>{item.evidence}:</strong> {item.readiness}% ready</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="impactProjectGrid modalImpactProjectGrid">
+                    {floodImpactProjects.slice(0, 4).map((item) => (
+                      <div className={`impactProjectCard ${item.colour}`} key={item.project}>
+                        <div className="impactProjectTop">
+                          <span>{item.decision}</span>
+                          <b>{item.impactScore}</b>
+                        </div>
+                        <h3>{item.project}</h3>
+                        <p>{item.reason}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+
+              {modalModule.id === 17 && (
+                <div className="prosecuteUpwardSpecialBox">
+                  <p className="eyebrow">Upward Prosecution Design</p>
+                  <h3>{prosecuteUpwardOperatingModel.title}</h3>
+                  <p>{prosecuteUpwardOperatingModel.purpose}</p>
+
+                  <div className="upwardWarning">
+                    <AlertTriangle size={22} />
+                    <p>{prosecuteUpwardOperatingModel.warning}</p>
+                  </div>
+
+                  <div className="upwardLayerGrid modalUpwardLayerGrid">
+                    {prosecuteUpwardOperatingModel.escalationLayers.map((layer, index) => (
+                      <div className={`upwardLayerCard ${layer.colour}`} key={layer.layer}>
+                        <div className="upwardLayerTop">
+                          <span>{index + 1}</span>
+                          <b>{layer.risk}</b>
+                        </div>
+                        <h3>{layer.layer}</h3>
+                        <p><strong>Actors:</strong> {layer.actors}</p>
+                        <p><strong>Evidence:</strong> {layer.evidence}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="upwardPathwayGrid">
+                    {prosecuteUpwardOperatingModel.casePathways.map((pathway) => (
+                      <div className={`upwardPathwayCard ${pathway.colour}`} key={pathway.route}>
+                        <strong>{pathway.route}</strong>
+                        <span>{pathway.threshold}</span>
+                        <p>{pathway.action}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="upwardModalColumns">
+                    <div>
+                      <h3>Prosecution logic</h3>
+                      {prosecuteUpwardOperatingModel.prosecutionLogic.map((item, index) => (
+                        <div className="upwardModalLine" key={item}>
+                          <span>{index + 1}</span>
+                          <p>{item}</p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div>
+                      <h3>Evidence flow</h3>
+                      {prosecuteUpwardOperatingModel.evidenceFlow.map((item, index) => (
+                        <div className="upwardModalLine" key={item}>
+                          <span>{index + 1}</span>
+                          <p>{item}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="upwardDueProcess">
+                    <ShieldCheck size={22} />
+                    <p>{prosecuteUpwardOperatingModel.dueProcessRule}</p>
+                  </div>
+                </div>
+              )}
+
+
+              {modalModule.id === 18 && (
+                <div className="hundredDaySpecialBox">
+                  <p className="eyebrow">100-Day Execution Design</p>
+                  <h3>{hundredDayOperatingModel.title}</h3>
+                  <p>{hundredDayOperatingModel.purpose}</p>
+
+                  <div className="hundredMission">
+                    <GanttChart size={22} />
+                    <p>{hundredDayOperatingModel.mission}</p>
+                  </div>
+
+                  <div className="hundredPhaseGrid modalHundredPhaseGrid">
+                    {hundredDayOperatingModel.phases.map((phase) => (
+                      <div className={`hundredPhaseCard ${phase.colour}`} key={phase.phase}>
+                        <div className="hundredPhaseTop">
+                          <span>{phase.phase}</span>
+                          <b>{phase.progress}%</b>
+                        </div>
+                        <h3>{phase.title}</h3>
+                        <p>{phase.action}</p>
+
+                        <div className="hundredOwner">
+                          <Users size={15} />
+                          <span>{phase.owner}</span>
+                        </div>
+
+                        <h4>Deliverables</h4>
+                        {phase.deliverables.slice(0, 4).map((item) => (
+                          <div className="hundredModalLine" key={item}>
+                            <CheckCircle2 size={15} />
+                            <span>{item}</span>
+                          </div>
+                        ))}
+
+                        <h4>Blockers</h4>
+                        {phase.blockers.slice(0, 3).map((item) => (
+                          <div className="hundredModalLine warning" key={item}>
+                            <AlertTriangle size={15} />
+                            <span>{item}</span>
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="hundredGanttPanel modalHundredGantt">
+                    <h3>Modal Gantt overview</h3>
+                    <div className="hundredGantt">
+                      {hundredDayGanttRows.map((row, index) => {
+                        const left = ((row.start - 1) / 100) * 100;
+                        const width = (row.duration / 100) * 100;
+
+                        return (
+                          <div className="hundredGanttRow" key={`${row.lane}-${row.task}-modal`}>
+                            <div className="hundredGanttLabel">
+                              <strong>{row.lane}</strong>
+                              <span>{row.owner}</span>
+                            </div>
+                            <div className="hundredGanttTrack">
+                              <div
+                                className={`hundredGanttBar ${row.colour}`}
+                                style={{ left: `${left}%`, width: `${width}%` }}
+                              >
+                                <span>{row.task}</span>
+                                <b>{row.progress}%</b>
+                              </div>
+                            </div>
+                            <div className="hundredGanttRisk">
+                              <b>{row.risk}</b>
+                              <span>risk</span>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="hundredRiskControls">
+                    {hundredDayOperatingModel.riskControls.map((control, index) => (
+                      <div className="hundredRiskControl" key={control.control}>
+                        <span>{index + 1}</span>
+                        <h3>{control.control}</h3>
+                        <p><strong>Trigger:</strong> {control.trigger}</p>
+                        <p><strong>Action:</strong> {control.action}</p>
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}
